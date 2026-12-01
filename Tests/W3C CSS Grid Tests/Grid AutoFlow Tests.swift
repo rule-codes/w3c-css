@@ -1,0 +1,12 @@
+import Testing
+import W3C_CSS_Grid
+import W3C_CSS_Shared
+
+@Suite struct `Grid AutoFlow Tests` {
+    @Test func `auto-flow stands on the side of its direction`() {
+        #expect(Grid.autoFlow(.row, .dense, .fr(1)).description == "auto-flow dense / 1fr")
+        #expect(Grid.autoFlow(.column, nil, .fr(1)).description == "1fr / auto-flow")
+        #expect(Grid.explicit([.fr(1)], .autoFlow(.row)).description == "auto-flow / 1fr")
+        #expect(Grid.explicit([.fr(1)], .autoFlow(.column, .dense)).description == "1fr / auto-flow dense")
+    }
+}

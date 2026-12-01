@@ -1,0 +1,39 @@
+public import W3C_CSS_Shared
+public import W3C_CSS_Values
+
+public enum AnimationRangeStart: Property, LengthPercentageConvertible {
+
+    case normal
+
+    case lengthPercentage(LengthPercentage)
+
+    case namedRange(TimelineRangeName, Percentage? = nil)
+
+    case global(Global)
+}
+
+extension AnimationRangeStart {
+    public static let property: String = "animation-range-start"
+}
+
+extension AnimationRangeStart: CustomStringConvertible {
+
+    public var description: String {
+        switch self {
+        case .normal:
+            return "normal"
+
+        case .lengthPercentage(let lp):
+            return lp.description
+
+        case .namedRange(let name, let percentage):
+            guard let percentage else {
+                return name.rawValue
+            }
+            return "\(name.rawValue) \(percentage)"
+
+        case .global(let global):
+            return global.description
+        }
+    }
+}

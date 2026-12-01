@@ -1,0 +1,14 @@
+import Testing
+import W3C_CSS_Shared
+import W3C_CSS_Transforms
+import W3C_CSS_Values
+
+@Suite struct `Transform Sum Tests` {
+    @Test func `none adds nothing and a keyword stands for the whole value`() {
+        #expect((Transform.none + .none).description == "none")
+        #expect((Transform.global(.inherit) + .rotate(.deg(10))).description == "inherit")
+        #expect((Transform.rotate(.deg(10)) + .global(.inherit)).description == "inherit")
+        #expect((Transform.rotate(.deg(10)) + .none).description == "rotate(10deg)")
+        #expect((Transform.rotate(.deg(10)) + .rotate(.deg(20))).description == "rotate(10deg) rotate(20deg)")
+    }
+}
