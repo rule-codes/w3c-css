@@ -1,6 +1,6 @@
+public import W3C_CSSOM
 public import W3C_CSS_Shared
 public import W3C_CSS_Syntax
-public import W3C_CSSOM
 
 extension W3C.CSS.Rule {
     /// The `@keyframes` rule: a named animation and its keyframes, each made with `keyframe`.

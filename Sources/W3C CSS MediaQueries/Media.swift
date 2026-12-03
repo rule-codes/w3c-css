@@ -85,8 +85,10 @@ extension Media.Query: CustomStringConvertible {
         switch self {
         case .condition(let condition):
             return condition.description
+
         case .type(.all, nil, let condition?):
             return condition.description
+
         case .type(let type, let modifier, let condition):
             let head = (modifier.map { $0.rawValue + " " } ?? "") + type.rawValue
             return head + (condition.map { " and " + $0.withoutOr } ?? "")
@@ -105,13 +107,16 @@ extension Media.Query: CustomStringConvertible {
         switch (self, other) {
         case (.condition(let lhs), .condition(let rhs)):
             return .condition(lhs.and(rhs))
+
         case (.type(let type, let modifier, let lhs), .condition(let rhs)),
             (.condition(let rhs), .type(let type, let modifier, let lhs)):
             return .type(type, modifier, joined(lhs, rhs))
+
         case (.type(let type, .not, let lhs), .type(let otherType, .not, let rhs)) where type == otherType:
             // not (t and a) and not (t and b) is not (t and (a or b)).
             guard let lhs, let rhs else { return .type(type, .not) }
             return .type(type, .not, .or([lhs, rhs]))
+
         case (.type(let type, let modifier, let lhs), .type(_, let otherModifier, let rhs)):
             return .type(type, modifier ?? otherModifier, joined(lhs, rhs))
         }
@@ -153,10 +158,12 @@ extension Media {
     }
 
     public func only() -> Media {
-        Media(queries.map { query in
-            guard case .type(let type, nil, let condition) = query else { return query }
-            return .type(type, .only, condition)
-        })
+        Media(
+            queries.map { query in
+                guard case .type(let type, nil, let condition) = query else { return query }
+                return .type(type, .only, condition)
+            }
+        )
     }
 
     /// Where either holds: the two query lists as one.

@@ -1,9 +1,9 @@
 import Testing
-import W3C_CSS_Shared
-import W3C_CSS_Variables
-import W3C_CSS_Values
 import W3C_CSS_Images
 import W3C_CSS_Masking
+import W3C_CSS_Shared
+import W3C_CSS_Values
+import W3C_CSS_Variables
 
 @Suite struct `Mask Image Tests` {
     @Test func `a mask takes an image held in a custom property`() {

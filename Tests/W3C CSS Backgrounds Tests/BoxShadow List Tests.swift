@@ -1,8 +1,8 @@
 import Testing
-import W3C_CSS_Shared
-import W3C_CSS_Variables
-import W3C_CSS_Values
 import W3C_CSS_Backgrounds
+import W3C_CSS_Shared
+import W3C_CSS_Values
+import W3C_CSS_Variables
 
 @Suite struct `BoxShadow List Tests` {
     @Test func `a list of shadows holds a variable`() {

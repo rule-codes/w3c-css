@@ -1,6 +1,5 @@
-public import W3C_CSS_Values
-
 public import W3C_CSS_Shared
+public import W3C_CSS_Values
 public import W3C_CSS_Variables
 
 public protocol ColorConvertible {

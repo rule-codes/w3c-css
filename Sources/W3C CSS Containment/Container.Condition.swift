@@ -63,8 +63,10 @@ extension Container.Condition: CustomStringConvertible {
     var inParens: String {
         switch self {
         case .not: "(" + description + ")"
+
         case .and(let conditions), .or(let conditions):
             conditions.count == 1 ? conditions[0].inParens : "(" + description + ")"
+
         default: description
         }
     }

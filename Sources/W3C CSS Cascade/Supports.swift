@@ -29,6 +29,7 @@ extension Supports.Condition: CustomStringConvertible {
         switch self {
         case .declaration(let declaration):
             "(\(declaration.name.text): \(declaration.value)\(declaration.isImportant ? " !important" : ""))"
+
         case .selector(let selector): "selector(\(selector))"
         case .fontTech(let technology): "font-tech(\(technology.rawValue))"
         case .fontFormat(let format): "font-format(\(format.rawValue))"

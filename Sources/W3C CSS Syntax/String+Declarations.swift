@@ -13,7 +13,9 @@ extension String {
     /// The rules of a block, each on a line of its own and every line indented by two spaces.
     init(rules: [W3C.CSS.Rule]) {
         self = rules.reduce(into: "") { text, rule in
-            text += "\n" + rule.description.split(separator: "\n", omittingEmptySubsequences: false)
+            text +=
+                "\n"
+                + rule.description.split(separator: "\n", omittingEmptySubsequences: false)
                 .map { "  " + $0 }.joined(separator: "\n")
         }
     }

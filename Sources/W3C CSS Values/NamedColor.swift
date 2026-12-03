@@ -30,7 +30,7 @@ public enum NamedColor: String, Sendable, Hashable, CaseIterable {
 
     case transparent
 
-    case currentColor = "currentColor"
+    case currentColor
 }
 
 extension NamedColor: CustomStringConvertible {

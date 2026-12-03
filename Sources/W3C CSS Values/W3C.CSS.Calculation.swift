@@ -90,8 +90,10 @@ extension W3C.CSS.Calculation {
         case .frequency(let value): value.description
         case .resolution(let value): value.description
         case .flex(let value): value.description
+
         case .environment(let variable, let fallback):
             fallback.map { "env(\(variable.rawValue), \($0.argument))" } ?? "env(\(variable.rawValue))"
+
         case .anchor(let anchor): anchor.description
         case .anchorSize(let size): size.description
         case .substitution(let substitution): substitution.description
@@ -101,6 +103,7 @@ extension W3C.CSS.Calculation {
         case .quotient(let left, let right): "\(left.term) / \(right.term)"
         case .minimum(let values): "min(\(values.map(\.argument).joined(separator: ", ")))"
         case .maximum(let values): "max(\(values.map(\.argument).joined(separator: ", ")))"
+
         case .clamp(let minimum, let preferred, let maximum):
             "clamp(\(minimum.argument), \(preferred.argument), \(maximum.argument))"
         }

@@ -1,7 +1,7 @@
 import Testing
 import W3C_CSS_Shared
-import W3C_CSS_Variables
 import W3C_CSS_Values
+import W3C_CSS_Variables
 
 @Suite struct `Calculation Fallback Tests` {
     @Test func `a variable states the value to use where it is not set`() {

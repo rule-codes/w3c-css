@@ -1,5 +1,5 @@
-public import W3C_CSS_Variables
 public import W3C_CSS_Shared
+public import W3C_CSS_Variables
 
 public indirect enum Color: Sendable, Hashable {
 

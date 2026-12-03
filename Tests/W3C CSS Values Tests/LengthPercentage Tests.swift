@@ -52,7 +52,9 @@ extension `LengthPercentage Tests` {
             let full = W3C.CSS.Calculation.percentage(100)
             #expect(LengthPercentage.calculation(.difference(full, .length(20, .px))).description == "calc(100% - 20px)")
             #expect(LengthPercentage.calculation(.sum(.length(50, .vh), .length(2, .em))).description == "calc(50vh + 2em)")
-            #expect(LengthPercentage.calculation(.maximum([.length(8, .px), .environment(.safeAreaInsetBottom, fallback: .length(0, .px))])).description == "max(8px, env(safe-area-inset-bottom, 0px))")
+            #expect(
+                LengthPercentage.calculation(.maximum([.length(8, .px), .environment(.safeAreaInsetBottom, fallback: .length(0, .px))])).description == "max(8px, env(safe-area-inset-bottom, 0px))"
+            )
         }
     }
 }

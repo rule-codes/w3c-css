@@ -1,7 +1,7 @@
 import Testing
+import W3C_CSS_Color
 import W3C_CSS_Shared
 import W3C_CSS_Values
-import W3C_CSS_Color
 
 @Suite struct `Opacity Calculation Tests` {
     @Test func `opacity takes a variable with a fallback and a calculation`() {

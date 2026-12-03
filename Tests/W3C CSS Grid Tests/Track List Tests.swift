@@ -1,8 +1,8 @@
 import Testing
-import W3C_CSS_Shared
-import W3C_CSS_Variables
-import W3C_CSS_Values
 import W3C_CSS_Grid
+import W3C_CSS_Shared
+import W3C_CSS_Values
+import W3C_CSS_Variables
 
 @Suite struct `Track List Tests` {
     @Test func `a track is a calculation or a variable`() {

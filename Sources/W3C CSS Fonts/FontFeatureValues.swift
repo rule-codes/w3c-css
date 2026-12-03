@@ -82,8 +82,11 @@ extension FontFeatureValues {
     }
 
     public func characterVariant(_ features: KeyValuePairs<String, (Int, Int?)>) -> FontFeatureValues {
-        naming("character-variant", features.map { name, values in
-            (name, values.1.map { "\(values.0) \($0)" } ?? String(values.0))
-        })
+        naming(
+            "character-variant",
+            features.map { name, values in
+                (name, values.1.map { "\(values.0) \($0)" } ?? String(values.0))
+            }
+        )
     }
 }
