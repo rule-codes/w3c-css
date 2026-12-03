@@ -315,7 +315,7 @@ extension `Media Tests` {
         @Test func `predefined device queries`() {
             #expect(
                 Media.retina.rawValue
-                    == "@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi)"
+                    == "@media (min-resolution: 2dppx)"
             )
             #expect(Media.smallMobile.rawValue == "@media only screen and (max-width: 320px)")
             #expect(

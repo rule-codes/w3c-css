@@ -316,3 +316,13 @@ extension `Performance Tests` {
         }
     }
 }
+
+extension `Color Tests` {
+    @Suite
+    struct `Color - light-dark` {
+        @Test func `light-dark holds the light colour first and the dark colour second`() {
+            let color = W3C_CSS_Values::Color.lightDark(light: .hex("#ffffff"), dark: .hex("#000000"))
+            #expect(color.description == "light-dark(#ffffff, #000000)")
+        }
+    }
+}

@@ -33,6 +33,11 @@ public indirect enum Color: Sendable, Hashable {
 
     case transparent
 
+    /// `light-dark()` (CSS Color Level 5, section 13): the first colour where the element's used
+    /// colour scheme is light or unknown, the second where it is dark. The scheme comes from
+    /// `color-scheme`, so without it the light colour is used.
+    case lightDark(Color, Color)
+
     /// A custom property in place of the colour.
     case substitution(W3C.CSS.Substitution)
 }
@@ -93,6 +98,9 @@ extension Color: CustomStringConvertible {
         case .transparent:
             return "transparent"
 
+        case .lightDark(let light, let dark):
+            return "light-dark(\(light), \(dark))"
+
         case .substitution(let substitution):
             return substitution.description
         }
@@ -100,6 +108,10 @@ extension Color: CustomStringConvertible {
 }
 
 extension Color {
+
+    public static func lightDark(light: Color, dark: Color) -> Color {
+        .lightDark(light, dark)
+    }
 
     public static func hex(_ hex: String) -> Color {
         return .hex(HexColor(hex))

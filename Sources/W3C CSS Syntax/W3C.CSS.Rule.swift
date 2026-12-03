@@ -11,12 +11,20 @@ extension W3C.CSS {
 }
 
 extension W3C.CSS.Rule {
-    public static func style(_ selectors: W3C.CSS.Selector.List, _ declarations: [Declaration]) -> Self {
-        .style(.init(selectors, declarations))
+    public static func style(
+        _ selectors: W3C.CSS.Selector.List,
+        _ declarations: [Declaration],
+        rules: [W3C.CSS.Rule] = []
+    ) -> Self {
+        .style(.init(selectors, declarations, rules: rules))
     }
 
-    public static func style(_ selector: W3C.CSS.Selector, _ declarations: [Declaration]) -> Self {
-        .style(.init([selector], declarations))
+    public static func style(
+        _ selector: W3C.CSS.Selector,
+        _ declarations: [Declaration],
+        rules: [W3C.CSS.Rule] = []
+    ) -> Self {
+        .style(.init([selector], declarations, rules: rules))
     }
 }
 

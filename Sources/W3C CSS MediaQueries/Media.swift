@@ -183,10 +183,8 @@ extension Media {
 
     public static let portrait = orientation(.portrait)
 
-    public static let retina = Media([
-        .condition(.feature("-webkit-min-device-pixel-ratio", "2")),
-        .condition(.feature("min-resolution", "192dpi")),
-    ])
+    /// Two device pixels to a CSS pixel or more (Media Queries Level 4, section 5.3).
+    public static let retina = minResolution(.dppx(2))
 
     public static let smallMobile = Media([.type(.screen, .only, .feature("max-width", "320px"))])
 

@@ -34,6 +34,16 @@ import W3C_CSS_Syntax
         #expect(frames.description == "@keyframes arrive {\n  from { opacity: 0; }\n}")
     }
 
+    @Test func `a style rule writes its nested rules after its declarations, indented`() {
+        let hovered = W3C.CSS.Rule.qualified(.init("&:hover", [Self.hidden]))
+        let dark = W3C.CSS.Rule.at(.init("media", "(prefers-color-scheme: dark)", .declarations([Self.hidden])))
+        let rule = W3C.CSS.Rule.style(.type("a"), [Self.red], rules: [hovered, dark])
+        #expect(
+            rule.description
+                == "a { color: red;\n  &:hover { display: none; }\n  @media (prefers-color-scheme: dark) { display: none; }\n}"
+        )
+    }
+
     @Test func `an important declaration is marked once`() {
         #expect(Self.hidden.important.description == "display:none!important")
         #expect(Self.hidden.important.important.description == "display:none!important")
