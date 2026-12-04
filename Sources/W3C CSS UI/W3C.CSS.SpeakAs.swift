@@ -10,10 +10,9 @@ extension W3C.CSS {
 
         public init(
             mode: SpeakingMode = .normal,
-            digits: Bool = false,
             punctuation: PunctuationMode = .auto
         ) {
-            self = .options(Options(mode: mode, digits: digits, punctuation: punctuation))
+            self = .options(Options(mode: mode, digits: false, punctuation: punctuation))
         }
     }
 }

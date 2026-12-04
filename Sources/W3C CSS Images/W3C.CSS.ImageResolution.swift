@@ -12,16 +12,16 @@ extension W3C.CSS {
 
         case global(Global)
 
-        public init(source: Source, snap: Bool = false) {
+        public init(source: Source) {
             switch source {
             case .fromImage:
-                self = .fromImage(snap: snap)
+                self = .fromImage()
 
             case .resolution(let resolution):
-                self = .resolution(resolution, snap: snap)
+                self = .resolution(resolution)
 
             case .fromImageWithFallback(let resolution):
-                self = .fromImageWithFallback(resolution, snap: snap)
+                self = .fromImageWithFallback(resolution)
             }
         }
     }
