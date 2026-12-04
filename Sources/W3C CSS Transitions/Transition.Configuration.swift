@@ -4,22 +4,22 @@ public import W3C_CSS_Values
 extension W3C.CSS.Transition {
     public struct Configuration: Sendable, Hashable, CustomStringConvertible {
 
-        public let property: Property
+        public let property: W3C.CSS.TransitionProperty
 
-        public let duration: Time
+        public let duration: W3C.CSS.Time
 
-        public let timingFunction: TimingFunction
+        public let timingFunction: W3C.CSS.TransitionTimingFunction
 
-        public let delay: Time?
+        public let delay: W3C.CSS.Time?
 
-        public let behavior: Behavior?
+        public let behavior: W3C.CSS.TransitionBehavior?
 
         public init(
-            property: Property,
-            duration: Time,
-            timingFunction: TimingFunction,
-            delay: Time? = nil,
-            behavior: Behavior? = nil
+            property: W3C.CSS.TransitionProperty,
+            duration: W3C.CSS.Time,
+            timingFunction: W3C.CSS.TransitionTimingFunction,
+            delay: W3C.CSS.Time? = nil,
+            behavior: W3C.CSS.TransitionBehavior? = nil
         ) {
             self.property = property
             self.duration = duration
