@@ -48,4 +48,3 @@ extension W3C.CSS.Namespace {
         W3C.CSS.Namespace(prefix: prefix, uri: uri)
     }
 }
-

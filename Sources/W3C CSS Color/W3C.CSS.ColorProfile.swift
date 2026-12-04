@@ -33,4 +33,3 @@ extension W3C.CSS.ColorProfile {
         return profile
     }
 }
-

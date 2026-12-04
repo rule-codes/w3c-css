@@ -17,4 +17,3 @@ extension W3C.CSS.AtRule {
         "@" + Self.identifier + (prelude.isEmpty ? "" : " " + prelude)
     }
 }
-

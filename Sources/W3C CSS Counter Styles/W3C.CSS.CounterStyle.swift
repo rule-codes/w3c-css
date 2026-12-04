@@ -83,4 +83,3 @@ extension W3C.CSS.CounterStyle {
         return style
     }
 }
-

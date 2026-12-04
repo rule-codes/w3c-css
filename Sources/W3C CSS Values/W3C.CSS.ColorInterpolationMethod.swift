@@ -37,4 +37,3 @@ extension W3C.CSS.ColorInterpolationMethod {
         return "in \(colorSpace) \(hueMethod)"
     }
 }
-

@@ -96,4 +96,3 @@ extension W3C.CSS.FontFace {
         return fontFace
     }
 }
-

@@ -75,4 +75,3 @@ extension W3C.CSS.Page {
         return setting("page-orientation", "\(value.rawValue)")
     }
 }
-

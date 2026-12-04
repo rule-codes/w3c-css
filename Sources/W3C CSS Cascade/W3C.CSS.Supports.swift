@@ -67,4 +67,3 @@ extension W3C.CSS.Import {
         return copy
     }
 }
-

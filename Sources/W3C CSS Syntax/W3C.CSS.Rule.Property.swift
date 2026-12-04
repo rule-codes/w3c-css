@@ -54,4 +54,3 @@ extension W3C.CSS.Rule.Property {
         setting("initial-value", value.description)
     }
 }
-

@@ -41,4 +41,3 @@ extension W3C.CSS.GridArea {
         }
     }
 }
-

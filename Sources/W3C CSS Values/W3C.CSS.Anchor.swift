@@ -27,4 +27,3 @@ extension W3C.CSS.Anchor: CustomStringConvertible {
         return "anchor(\(parts))"
     }
 }
-

@@ -75,4 +75,3 @@ extension W3C.CSS.WebkitMaskBoxImage {
         return "\(repeatStyle.horizontal.rawValue) \(vertical.rawValue)"
     }
 }
-

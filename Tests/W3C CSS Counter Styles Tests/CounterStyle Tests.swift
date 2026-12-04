@@ -15,5 +15,5 @@ extension W3C.CSS.CounterStyle {
             let style = W3C.CSS.CounterStyle("thumbs").system(.cyclic).symbols(["👍", "\""]).suffix(" ")
             #expect(style.description == #"@counter-style thumbs { system: cyclic; symbols: "👍" "\""; suffix: " "; }"#)
         }
-}
+    }
 }
