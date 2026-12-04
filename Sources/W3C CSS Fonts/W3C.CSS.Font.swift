@@ -5,9 +5,9 @@ import W3C_CSS_Values
 extension W3C.CSS {
     public enum Font: Property {
 
-        case style(Style?, Variant?, Weight?, FontFamily?, Size, LineHeight?)
+        case style(W3C.CSS.FontStyle?, Variant?, W3C.CSS.FontWeight?, FontFamily?, W3C.CSS.FontSize, LineHeight?)
 
-        case custom(FontFamily?, Size, weight: Weight? = nil, style: Style? = nil)
+        case custom(FontFamily?, W3C.CSS.FontSize, weight: W3C.CSS.FontWeight? = nil, style: W3C.CSS.FontStyle? = nil)
 
         case caption, icon, menu, messageBox, smallCaption, statusBar
 
@@ -18,11 +18,11 @@ extension W3C.CSS {
 extension W3C.CSS.Font {
     public static let property: String = "font"
 
-    public static func system(size: Size) -> W3C.CSS.Font {
+    public static func system(size: W3C.CSS.FontSize) -> W3C.CSS.Font {
         .custom(.generic(.systemUi), size)
     }
 
-    public static func custom(_ family: String, size: Size) -> W3C.CSS.Font {
+    public static func custom(_ family: String, size: W3C.CSS.FontSize) -> W3C.CSS.Font {
         .custom(.family(.specific(family)), size)
     }
 
@@ -96,12 +96,4 @@ extension W3C.CSS.Font {
             return value.description
         }
     }
-
-    public typealias Style = W3C.CSS.FontStyle
-
-    public typealias Weight = W3C.CSS.FontWeight
-
-    public typealias Size = W3C.CSS.FontSize
-
-    public typealias Stretch = W3C.CSS.FontStretch
 }

@@ -15,7 +15,7 @@ extension W3C.CSS.MaskBorder {
 
         public let `repeat`: Repeat?
 
-        public let mode: Mode?
+        public let mode: W3C.CSS.MaskBorderMode?
 
         public init(
             source: Source,
@@ -23,7 +23,7 @@ extension W3C.CSS.MaskBorder {
             width: Width? = nil,
             outset: Outset? = nil,
             repeat: Repeat? = nil,
-            mode: Mode? = nil
+            mode: W3C.CSS.MaskBorderMode? = nil
         ) {
             self.source = source
             self.slice = slice
@@ -153,7 +153,7 @@ extension W3C.CSS.MaskBorder.Configuration {
         }
     }
 
-    private func modeDescription(_ mode: W3C.CSS.MaskBorder.Mode) -> String {
+    private func modeDescription(_ mode: W3C.CSS.MaskBorderMode) -> String {
         switch mode {
         case .alpha: return "alpha"
         case .luminance: return "luminance"

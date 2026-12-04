@@ -12,11 +12,11 @@ extension W3C.CSS {
         case global(Global)
 
         public init(
-            property: Property = .all,
-            duration: Time = .zero,
-            timingFunction: TimingFunction = .ease,
-            delay: Time? = nil,
-            behavior: Behavior? = nil
+            property: W3C.CSS.TransitionProperty = .all,
+            duration: W3C.CSS.Time = .zero,
+            timingFunction: W3C.CSS.TransitionTimingFunction = .ease,
+            delay: W3C.CSS.Time? = nil,
+            behavior: W3C.CSS.TransitionBehavior? = nil
         ) {
             self = .config(
                 Configuration(
@@ -33,15 +33,6 @@ extension W3C.CSS {
 
 extension W3C.CSS.Transition {
     public static let property: String = "transition"
-
-    public typealias Property = W3C.CSS.TransitionProperty
-
-    public typealias TimingFunction = W3C.CSS.TransitionTimingFunction
-
-    public typealias Behavior = W3C.CSS.TransitionBehavior
-
-    public typealias Time = W3C.CSS.Time
-
 }
 
 extension W3C.CSS.Transition.Configuration {
@@ -79,10 +70,10 @@ extension W3C.CSS.Transition: CustomStringConvertible {
 extension W3C.CSS.Transition {
 
     public static func all(
-        duration: Time,
-        timingFunction: TimingFunction = .ease,
-        delay: Time? = nil,
-        behavior: Behavior? = nil
+        duration: W3C.CSS.Time,
+        timingFunction: W3C.CSS.TransitionTimingFunction = .ease,
+        delay: W3C.CSS.Time? = nil,
+        behavior: W3C.CSS.TransitionBehavior? = nil
     ) -> W3C.CSS.Transition {
         .config(
             Configuration(
@@ -106,10 +97,10 @@ extension W3C.CSS.Transition {
 
     public static func custom(
         _ propertyName: W3C.CSS.Declaration.Name,
-        duration: Time,
-        timingFunction: TimingFunction = .ease,
-        delay: Time? = nil,
-        behavior: Behavior? = nil
+        duration: W3C.CSS.Time,
+        timingFunction: W3C.CSS.TransitionTimingFunction = .ease,
+        delay: W3C.CSS.Time? = nil,
+        behavior: W3C.CSS.TransitionBehavior? = nil
     ) -> W3C.CSS.Transition {
         .config(
             Configuration(

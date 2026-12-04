@@ -15,7 +15,7 @@ extension W3C.CSS {
             _ width: Width? = nil,
             _ outset: Outset? = nil,
             _ repeat: Repeat? = nil,
-            _ mode: Mode? = nil
+            _ mode: W3C.CSS.MaskBorderMode? = nil
         ) {
             self = .config(
                 Configuration(
@@ -34,7 +34,7 @@ extension W3C.CSS {
             slice: Slice,
             width: Width? = nil,
             repeat: Repeat? = nil,
-            mode: Mode? = nil
+            mode: W3C.CSS.MaskBorderMode? = nil
         ) {
             self = .config(
                 Configuration(
@@ -52,7 +52,6 @@ extension W3C.CSS {
 extension W3C.CSS.MaskBorder {
     public static let property: String = "mask-border"
 
-    public typealias Mode = W3C.CSS.MaskBorderMode
 }
 
 extension W3C.CSS.MaskBorder: CustomStringConvertible {
