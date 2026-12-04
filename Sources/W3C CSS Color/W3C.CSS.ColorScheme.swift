@@ -6,7 +6,7 @@ extension W3C.CSS {
 
         case normal
 
-        case schemes([ColorSchemeValue], only: Bool)
+        case schemes([ColorSchemeValue], override: Override)
 
         case global(Global)
     }
@@ -37,9 +37,9 @@ extension W3C.CSS.ColorScheme: CustomStringConvertible {
         case .normal:
             return "normal"
 
-        case .schemes(let schemes, let only):
+        case .schemes(let schemes, let override):
             let schemeList = schemes.map { $0.description }.joined(separator: " ")
-            return only ? "only \(schemeList)" : schemeList
+            return override == .forbidden ? "only \(schemeList)" : schemeList
 
         case .global(let global):
             return global.description
@@ -49,8 +49,8 @@ extension W3C.CSS.ColorScheme: CustomStringConvertible {
 
 extension W3C.CSS.ColorScheme {
 
-    public static func scheme(_ scheme: W3C.CSS.ColorSchemeValue, only: Bool = false) -> W3C.CSS.ColorScheme {
-        .schemes([scheme], only: only)
+    public static func scheme(_ scheme: W3C.CSS.ColorSchemeValue, override: Override = .allowed) -> W3C.CSS.ColorScheme {
+        .schemes([scheme], override: override)
     }
 
     public static let light: W3C.CSS.ColorScheme = .scheme(.light)

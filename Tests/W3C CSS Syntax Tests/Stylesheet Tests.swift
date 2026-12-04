@@ -71,7 +71,7 @@ extension W3C.CSS.Rule {
         }
 
         @Test func `a custom property rule keeps its descriptors in order, escaped`() {
-            let property = W3C.CSS.Rule.Property.define("--gap").syntax(.length).inherits(false).initialValue("0px")
+            let property = W3C.CSS.Rule.Property.define("--gap").syntax(.length).inherits(.notInherited).initialValue("0px")
             #expect(property.description == #"@property --gap { syntax: "<length>"; inherits: false; initial-value: 0px; }"#)
         }
 

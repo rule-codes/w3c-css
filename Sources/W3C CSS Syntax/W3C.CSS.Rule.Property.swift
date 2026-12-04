@@ -34,8 +34,8 @@ extension W3C.CSS.Rule.Property {
         setting("syntax", W3C.CSSOM.String(customSyntax).description)
     }
 
-    public func inherits(_ value: Bool) -> W3C.CSS.Rule.Property {
-        setting("inherits", value ? "true" : "false")
+    public func inherits(_ value: Inheritance) -> W3C.CSS.Rule.Property {
+        setting("inherits", value == .inherited ? "true" : "false")
     }
 
     public func initialValue(_ value: String) -> W3C.CSS.Rule.Property {

@@ -4,12 +4,12 @@ public import W3C_CSS_Values
 extension W3C.CSS {
     public enum TextIndent: Property {
 
-        case indent(value: LengthPercentage, eachLine: Bool, hanging: Bool)
+        case indent(value: LengthPercentage, keywords: Keywords)
 
         case global(Global)
 
-        public init(value: LengthPercentage, eachLine: Bool = false, hanging: Bool = false) {
-            self = .indent(value: value, eachLine: eachLine, hanging: hanging)
+        public init(value: LengthPercentage, _ keywords: Keywords = []) {
+            self = .indent(value: value, keywords: keywords)
         }
     }
 }
@@ -18,14 +18,14 @@ extension W3C.CSS.TextIndent {
     public static let property: String = "text-indent"
     public var description: String {
         switch self {
-        case .indent(let value, let eachLine, let hanging):
+        case .indent(let value, let keywords):
             var result = value.description
 
-            if hanging {
+            if keywords.contains(.hanging) {
                 result += " hanging"
             }
 
-            if eachLine {
+            if keywords.contains(.eachLine) {
                 result += " each-line"
             }
 
@@ -43,35 +43,23 @@ extension W3C.CSS.TextIndent {
         W3C.CSS.TextIndent(value: .px(0))
     }
 
-    public static func em(
-        _ value: Double,
-        eachLine: Bool = false,
-        hanging: Bool = false
-    ) -> W3C.CSS.TextIndent {
-        W3C.CSS.TextIndent(value: .em(value), eachLine: eachLine, hanging: hanging)
+    public static func em(_ value: Double, _ keywords: Keywords = []) -> W3C.CSS.TextIndent {
+        W3C.CSS.TextIndent(value: .em(value), keywords)
     }
 
-    public static func px(
-        _ value: Double,
-        eachLine: Bool = false,
-        hanging: Bool = false
-    ) -> W3C.CSS.TextIndent {
-        W3C.CSS.TextIndent(value: .px(value), eachLine: eachLine, hanging: hanging)
+    public static func px(_ value: Double, _ keywords: Keywords = []) -> W3C.CSS.TextIndent {
+        W3C.CSS.TextIndent(value: .px(value), keywords)
     }
 
-    public static func percentage(
-        _ value: W3C.CSS.Percentage,
-        eachLine: Bool = false,
-        hanging: Bool = false
-    ) -> W3C.CSS.TextIndent {
-        W3C.CSS.TextIndent(value: .percentage(value), eachLine: eachLine, hanging: hanging)
+    public static func percentage(_ value: W3C.CSS.Percentage, _ keywords: Keywords = []) -> W3C.CSS.TextIndent {
+        W3C.CSS.TextIndent(value: .percentage(value), keywords)
     }
 
     public static func hanging(_ value: W3C.CSS.LengthPercentage) -> W3C.CSS.TextIndent {
-        W3C.CSS.TextIndent(value: value, hanging: true)
+        W3C.CSS.TextIndent(value: value, .hanging)
     }
 
     public static func eachLine(_ value: W3C.CSS.LengthPercentage) -> W3C.CSS.TextIndent {
-        W3C.CSS.TextIndent(value: value, eachLine: true)
+        W3C.CSS.TextIndent(value: value, .eachLine)
     }
 }

@@ -19,18 +19,6 @@ extension W3C.CSS {
             )
         }
 
-        public init(auto: Bool = true) {
-            self =
-                auto
-                ? .auto
-                : .sides(
-                    top: .length(.px(0)),
-                    right: .length(.px(0)),
-                    bottom: .length(.px(0)),
-                    left: .length(.px(0))
-                )
-        }
-
         public init(vertical: LengthPercentage, horizontal: LengthPercentage) {
             self = .sides(
                 top: .lengthPercentage(vertical),

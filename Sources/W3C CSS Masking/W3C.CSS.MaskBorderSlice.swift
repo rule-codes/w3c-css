@@ -4,21 +4,21 @@ public import W3C_CSS_Values
 extension W3C.CSS {
     public enum MaskBorderSlice: Property {
 
-        case all(SliceValue, fill: Bool)
+        case all(SliceValue, fill: Middle)
 
-        case verticalHorizontal(SliceValue, SliceValue, fill: Bool)
+        case verticalHorizontal(SliceValue, SliceValue, fill: Middle)
 
-        case topHorizontalBottom(SliceValue, SliceValue, SliceValue, fill: Bool)
+        case topHorizontalBottom(SliceValue, SliceValue, SliceValue, fill: Middle)
 
-        case topRightBottomLeft(SliceValue, SliceValue, SliceValue, SliceValue, fill: Bool)
+        case topRightBottomLeft(SliceValue, SliceValue, SliceValue, SliceValue, fill: Middle)
 
         case global(Global)
 
-        public init(_ value: SliceValue, fill: Bool = false) {
+        public init(_ value: SliceValue, middle fill: Middle = .discarded) {
             self = .all(value, fill: fill)
         }
 
-        public init(_ vertical: SliceValue, _ horizontal: SliceValue, fill: Bool = false) {
+        public init(_ vertical: SliceValue, _ horizontal: SliceValue, middle fill: Middle = .discarded) {
             self = .verticalHorizontal(vertical, horizontal, fill: fill)
         }
 
@@ -26,7 +26,7 @@ extension W3C.CSS {
             _ top: SliceValue,
             _ horizontal: SliceValue,
             _ bottom: SliceValue,
-            fill: Bool = false
+            middle fill: Middle = .discarded
         ) {
             self = .topHorizontalBottom(top, horizontal, bottom, fill: fill)
         }
@@ -36,7 +36,7 @@ extension W3C.CSS {
             _ right: SliceValue,
             _ bottom: SliceValue,
             _ left: SliceValue,
-            fill: Bool = false
+            middle fill: Middle = .discarded
         ) {
             self = .topRightBottomLeft(top, right, bottom, left, fill: fill)
         }
@@ -46,12 +46,12 @@ extension W3C.CSS {
 extension W3C.CSS.MaskBorderSlice {
     public static let property: String = "mask-border-slice"
 
-    public static func number(_ number: W3C.CSS.Number, fill: Bool = false) -> W3C.CSS.MaskBorderSlice {
-        return W3C.CSS.MaskBorderSlice(.number(number), fill: fill)
+    public static func number(_ number: W3C.CSS.Number, middle fill: Middle = .discarded) -> W3C.CSS.MaskBorderSlice {
+        return W3C.CSS.MaskBorderSlice(.number(number), middle: fill)
     }
 
-    public static func percentage(_ value: W3C.CSS.Percentage, fill: Bool = false) -> W3C.CSS.MaskBorderSlice {
-        return W3C.CSS.MaskBorderSlice(.percentage(value), fill: fill)
+    public static func percentage(_ value: W3C.CSS.Percentage, middle fill: Middle = .discarded) -> W3C.CSS.MaskBorderSlice {
+        return W3C.CSS.MaskBorderSlice(.percentage(value), middle: fill)
     }
 
     public static let `default` = W3C.CSS.MaskBorderSlice(.number(0))
@@ -82,7 +82,7 @@ extension W3C.CSS.MaskBorderSlice: CustomStringConvertible {
         }
     }
 
-    private func combineWithFill(_ values: String, _ fill: Bool) -> String {
-        return fill ? "\(values) fill" : values
+    private func combineWithFill(_ values: String, _ fill: Middle) -> String {
+        return fill == .fill ? "\(values) fill" : values
     }
 }
