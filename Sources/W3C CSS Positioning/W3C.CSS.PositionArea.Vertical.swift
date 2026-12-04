@@ -24,7 +24,7 @@ extension W3C.CSS.PositionArea {
 
 extension W3C.CSS.PositionArea.Vertical {
 
-    fileprivate var physical: W3C.CSS.PositionArea.Physical {
+    var physical: W3C.CSS.PositionArea.Physical {
         switch self {
         case .top: return .top
         case .bottom: return .bottom
