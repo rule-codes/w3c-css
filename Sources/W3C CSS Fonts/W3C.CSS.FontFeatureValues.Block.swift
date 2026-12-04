@@ -1,5 +1,5 @@
 public import W3C_CSS_Shared
-public import W3C_CSS_Syntax
+import W3C_CSS_Syntax
 
 extension W3C.CSS.FontFeatureValues {
     /// One feature value block, such as `@styleset`, and the names it gives to feature values.

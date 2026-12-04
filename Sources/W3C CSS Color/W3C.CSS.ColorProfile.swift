@@ -1,6 +1,6 @@
 public import W3C_CSS_Shared
 public import W3C_CSS_Syntax
-public import W3C_CSS_Values
+import W3C_CSS_Values
 
 extension W3C.CSS {
     /// The `@color-profile` rule (CSS Color Level 5, section 12): a profile's name and its descriptors.
