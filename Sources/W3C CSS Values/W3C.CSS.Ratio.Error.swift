@@ -1,4 +1,4 @@
-import Formatter
+public import Formatter
 public import W3C
 public import W3C_CSS_Shared
 

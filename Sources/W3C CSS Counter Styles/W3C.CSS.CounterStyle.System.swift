@@ -1,5 +1,5 @@
 public import W3C_CSS_Shared
-import W3C_CSS_Syntax
+public import W3C_CSS_Syntax
 
 extension W3C.CSS.CounterStyle {
     public enum System: String, Hashable, Sendable {
