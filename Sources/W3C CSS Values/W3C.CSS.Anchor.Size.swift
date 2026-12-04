@@ -19,3 +19,11 @@ extension W3C.CSS.Anchor {
         }
     }
 }
+
+extension W3C.CSS.Anchor.Size: CustomStringConvertible {
+    public var description: String {
+        var parts = [name?.description, dimension?.rawValue].compactMap { $0 }.joined(separator: " ")
+        if let fallback { parts += parts.isEmpty ? fallback.description : ", \(fallback)" }
+        return "anchor-size(\(parts))"
+    }
+}

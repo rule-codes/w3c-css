@@ -14,3 +14,21 @@ extension W3C.CSS.Keyframes {
         case timelineRange(String, Int)
     }
 }
+
+extension W3C.CSS.Keyframes.KeyframeSelector {
+    public var rawValue: String {
+        switch self {
+        case .from:
+            return "from"
+
+        case .to:
+            return "to"
+
+        case .percentage(let value):
+            return "\(value)%"
+
+        case .timelineRange(let name, let value):
+            return "\(W3C.CSSOM.Ident(name)) \(value)%"
+        }
+    }
+}

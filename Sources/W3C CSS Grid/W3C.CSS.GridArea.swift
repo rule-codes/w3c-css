@@ -42,11 +42,3 @@ extension W3C.CSS.GridArea {
     }
 }
 
-extension W3C.CSS.GridAreaCoordinates {
-    public var description: String {
-        guard let rowEnd, let columnEnd else {
-            return "\(rowStart) / \(columnStart)"
-        }
-        return "\(rowStart) / \(columnStart) / \(rowEnd) / \(columnEnd)"
-    }
-}

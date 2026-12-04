@@ -35,3 +35,27 @@ extension W3C.CSS.Rule.Property {
         case gradient = "<gradient>"
     }
 }
+
+extension W3C.CSS.Rule.Property.SyntaxType {
+
+    public static func oneOrMore(_ type: W3C.CSS.Rule.Property.SyntaxType) -> String {
+        "\(type.rawValue)+"
+    }
+
+    public static func zeroOrMore(_ type: W3C.CSS.Rule.Property.SyntaxType) -> String {
+        "\(type.rawValue)*"
+    }
+
+    public static func list(_ type: W3C.CSS.Rule.Property.SyntaxType) -> String {
+        "\(type.rawValue)#"
+    }
+
+    public static func either(_ type1: W3C.CSS.Rule.Property.SyntaxType, _ type2: W3C.CSS.Rule.Property.SyntaxType) -> String {
+        "\(type1.rawValue) | \(type2.rawValue)"
+    }
+
+    public static func any(_ types: W3C.CSS.Rule.Property.SyntaxType...) -> String {
+        let typeList = types.map { $0.rawValue }.joined(separator: " | ")
+        return "[ \(typeList) ]+"
+    }
+}

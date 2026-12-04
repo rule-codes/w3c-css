@@ -1,6 +1,6 @@
-public import W3C_CSS_Images
+import W3C_CSS_Images
 public import W3C_CSS_Shared
-public import W3C_CSS_Values
+import W3C_CSS_Values
 
 extension W3C.CSS.MaskBorder {
     public struct Slice: Sendable, Hashable {
@@ -36,5 +36,16 @@ extension W3C.CSS.MaskBorder {
             self.left = left
             self.fill = fill
         }
+    }
+}
+
+extension W3C.CSS.MaskBorder.Slice {
+
+    public static func slice(_ value: Double) -> W3C.CSS.MaskBorder.Slice {
+        return W3C.CSS.MaskBorder.Slice(.number(.init(value)))
+    }
+
+    public static func percentage(_ value: W3C.CSS.Percentage) -> W3C.CSS.MaskBorder.Slice {
+        return W3C.CSS.MaskBorder.Slice(.percentage(value))
     }
 }

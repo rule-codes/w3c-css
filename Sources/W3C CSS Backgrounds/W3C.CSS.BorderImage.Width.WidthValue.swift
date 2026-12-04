@@ -13,3 +13,19 @@ extension W3C.CSS.BorderImage.Width {
         case lengthPercentage(W3C.CSS.LengthPercentage)
     }
 }
+
+extension W3C.CSS.BorderImage.Width.WidthValue {
+
+    public var description: String {
+        switch self {
+        case .auto:
+            return "auto"
+
+        case .number(let number):
+            return number.description
+
+        case .lengthPercentage(let lengthPercentage):
+            return lengthPercentage.description
+        }
+    }
+}

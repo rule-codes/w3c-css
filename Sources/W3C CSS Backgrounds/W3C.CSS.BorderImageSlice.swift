@@ -47,19 +47,6 @@ extension W3C.CSS.BorderImageSlice {
     public static let property: String = "border-image-slice"
 }
 
-extension W3C.CSS.BorderImageSlice.SliceValue {
-
-    public var description: String {
-        switch self {
-        case .number(let number):
-            return number.description
-
-        case .percentage(let percentage):
-            return percentage.description
-        }
-    }
-}
-
 extension W3C.CSS.BorderImageSlice {
 
     public static func number(_ value: W3C.CSS.Number, fill: Bool = false) -> W3C.CSS.BorderImageSlice {

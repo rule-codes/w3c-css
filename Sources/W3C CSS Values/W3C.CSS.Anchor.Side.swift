@@ -16,3 +16,22 @@ extension W3C.CSS.Anchor {
         case percentage(W3C.CSS.Percentage)
     }
 }
+
+extension W3C.CSS.Anchor.Side: CustomStringConvertible {
+    public var description: String {
+        switch self {
+        case .inside: "inside"
+        case .outside: "outside"
+        case .top: "top"
+        case .left: "left"
+        case .right: "right"
+        case .bottom: "bottom"
+        case .start: "start"
+        case .end: "end"
+        case .selfStart: "self-start"
+        case .selfEnd: "self-end"
+        case .center: "center"
+        case .percentage(let percentage): percentage.description
+        }
+    }
+}

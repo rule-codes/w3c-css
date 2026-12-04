@@ -10,3 +10,16 @@ extension W3C.CSS.PositionTry {
         case calc(String)
     }
 }
+
+extension W3C.CSS.PositionTry.AnchorValue {
+
+    public var rawValue: String {
+        switch self {
+        case .anchor(let edge):
+            return "anchor(\(edge))"
+
+        case .calc(let expression):
+            return "calc(\(expression))"
+        }
+    }
+}

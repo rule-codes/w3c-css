@@ -9,3 +9,16 @@ extension W3C.CSS.BorderImageSlice {
         case percentage(W3C.CSS.Percentage)
     }
 }
+
+extension W3C.CSS.BorderImageSlice.SliceValue {
+
+    public var description: String {
+        switch self {
+        case .number(let number):
+            return number.description
+
+        case .percentage(let percentage):
+            return percentage.description
+        }
+    }
+}

@@ -11,55 +11,6 @@ extension W3C.CSS {
     }
 }
 
-extension W3C.CSS.BorderWidth.Values {
-
-    private enum Pattern {
-        case all
-        case verticalHorizontal
-        case topHorizontalBottom
-        case fourSides
-    }
-}
-
-extension W3C.CSS.BorderWidth.Values {
-
-    public var description: String {
-        switch pattern {
-        case .all:
-            return top.description
-
-        case .verticalHorizontal:
-            return "\(top.description) \(right.description)"
-
-        case .topHorizontalBottom:
-            return "\(top.description) \(right.description) \(bottom.description)"
-
-        case .fourSides:
-            return
-                "\(top.description) \(right.description) \(bottom.description) \(left.description)"
-        }
-    }
-}
-
-extension W3C.CSS.BorderWidth.Width {
-
-    public var description: String {
-        switch self {
-        case .thin:
-            return "thin"
-
-        case .medium:
-            return "medium"
-
-        case .thick:
-            return "thick"
-
-        case .length(let length):
-            return length.description
-        }
-    }
-}
-
 extension W3C.CSS.BorderWidth {
     public static let property: String = "border-width"
 

@@ -37,3 +37,14 @@ extension W3C.CSS.BorderImage {
         }
     }
 }
+
+extension W3C.CSS.BorderImage.Slice {
+
+    public static func slice(_ value: W3C.CSS.Number) -> W3C.CSS.BorderImage.Slice {
+        return W3C.CSS.BorderImage.Slice(.number(value))
+    }
+
+    public static func percentage(_ value: W3C.CSS.Percentage) -> W3C.CSS.BorderImage.Slice {
+        return W3C.CSS.BorderImage.Slice(.percentage(value))
+    }
+}

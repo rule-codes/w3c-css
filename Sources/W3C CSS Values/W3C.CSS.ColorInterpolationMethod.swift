@@ -38,14 +38,3 @@ extension W3C.CSS.ColorInterpolationMethod {
     }
 }
 
-extension W3C.CSS.ColorInterpolationMethod.RectangularColorSpace {
-    public var description: String { rawValue }
-}
-
-extension W3C.CSS.ColorInterpolationMethod.PolarColorSpace {
-    public var description: String { rawValue }
-}
-
-extension W3C.CSS.ColorInterpolationMethod.HueInterpolationMethod {
-    public var description: String { rawValue }
-}

@@ -11,3 +11,22 @@ extension W3C.CSS.CounterStyle {
         case infinite
     }
 }
+
+extension W3C.CSS.CounterStyle.Range {
+    public var description: String {
+        switch self {
+        case .specific(let min, let max):
+            return "\(min) \(max)"
+
+        case .auto:
+            return "auto"
+
+        case .infinite:
+            return "infinite"
+        }
+    }
+
+    public var rawValue: String {
+        description
+    }
+}

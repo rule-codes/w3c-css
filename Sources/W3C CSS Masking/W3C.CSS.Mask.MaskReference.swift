@@ -1,7 +1,7 @@
 public import W3C_CSS_Images
 import W3C_CSS_Positioning
 public import W3C_CSS_Shared
-public import W3C_CSS_Values
+import W3C_CSS_Values
 
 extension W3C.CSS.Mask {
     public enum MaskReference: Sendable, Hashable, CustomStringConvertible {
@@ -12,5 +12,21 @@ extension W3C.CSS.Mask {
 
         /// Any image: a gradient, or an image held in a custom property.
         case image(W3C.CSS.Image)
+    }
+}
+
+extension W3C.CSS.Mask.MaskReference {
+
+    public var description: String {
+        switch self {
+        case .none:
+            return "none"
+
+        case .url(let url):
+            return url.description
+
+        case .image(let image):
+            return image.description
+        }
     }
 }

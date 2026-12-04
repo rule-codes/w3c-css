@@ -32,3 +32,18 @@ extension W3C.CSS.BorderImage {
         }
     }
 }
+
+extension W3C.CSS.BorderImage.Width {
+
+    public static func number(_ number: W3C.CSS.Number) -> W3C.CSS.BorderImage.Width {
+        return W3C.CSS.BorderImage.Width(.number(number))
+    }
+
+    public static let auto = W3C.CSS.BorderImage.Width(.auto)
+}
+
+extension W3C.CSS.BorderImage.Width: W3C.CSS.LengthConvertible {
+    public static func length(_ length: W3C.CSS.Length) -> W3C.CSS.BorderImage.Width {
+        W3C.CSS.BorderImage.Width(.length(length))
+    }
+}

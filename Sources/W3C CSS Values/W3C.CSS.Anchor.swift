@@ -20,25 +20,6 @@ extension W3C.CSS {
     }
 }
 
-extension W3C.CSS.Anchor.Side: CustomStringConvertible {
-    public var description: String {
-        switch self {
-        case .inside: "inside"
-        case .outside: "outside"
-        case .top: "top"
-        case .left: "left"
-        case .right: "right"
-        case .bottom: "bottom"
-        case .start: "start"
-        case .end: "end"
-        case .selfStart: "self-start"
-        case .selfEnd: "self-end"
-        case .center: "center"
-        case .percentage(let percentage): percentage.description
-        }
-    }
-}
-
 extension W3C.CSS.Anchor: CustomStringConvertible {
     public var description: String {
         var parts = name.map { "\($0) \(side)" } ?? side.description
@@ -47,38 +28,3 @@ extension W3C.CSS.Anchor: CustomStringConvertible {
     }
 }
 
-extension W3C.CSS.Anchor.Size: CustomStringConvertible {
-    public var description: String {
-        var parts = [name?.description, dimension?.rawValue].compactMap { $0 }.joined(separator: " ")
-        if let fallback { parts += parts.isEmpty ? fallback.description : ", \(fallback)" }
-        return "anchor-size(\(parts))"
-    }
-}
-
-extension W3C.CSS.AnchorConvertible {
-    /// The edge of an anchor element: `anchor(--bar bottom)`.
-    public static func anchor(_ anchor: W3C.CSS.Anchor) -> Self {
-        .calc(.anchor(anchor))
-    }
-
-    /// The edge of an anchor element, with the value to use where the anchor cannot be found.
-    public static func anchor(_ name: W3C.CSSOM.DashedIdent? = nil, _ side: W3C.CSS.Anchor.Side, fallback: W3C.CSS.LengthPercentage? = nil) -> Self {
-        .calc(.anchor(.init(name, side, fallback: fallback)))
-    }
-}
-
-extension W3C.CSS.AnchorSizeConvertible {
-    /// One dimension of an anchor element: `anchor-size(--bar width)`.
-    public static func anchorSize(_ size: W3C.CSS.Anchor.Size) -> Self {
-        .calc(.anchorSize(size))
-    }
-
-    /// One dimension of an anchor element, with the value to use where the anchor cannot be found.
-    public static func anchorSize(
-        _ name: W3C.CSSOM.DashedIdent? = nil,
-        _ dimension: W3C.CSS.Anchor.Size.Dimension? = nil,
-        fallback: W3C.CSS.LengthPercentage? = nil
-    ) -> Self {
-        .calc(.anchorSize(.init(name, dimension, fallback: fallback)))
-    }
-}

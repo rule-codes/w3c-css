@@ -76,18 +76,3 @@ extension W3C.CSS.WebkitMaskBoxImage {
     }
 }
 
-extension W3C.CSS.WebkitMaskBoxImage.EdgeOffset.OffsetValue {
-    public var description: String {
-        switch self {
-        case .number(let number):
-            return number.description
-
-        case .length(let length):
-            return length.description
-
-        case .percentage(let percentage):
-            return percentage.description
-        }
-    }
-}
-

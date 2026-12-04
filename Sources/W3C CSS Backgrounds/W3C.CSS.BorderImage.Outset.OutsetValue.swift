@@ -9,3 +9,16 @@ extension W3C.CSS.BorderImage.Outset {
         case length(W3C.CSS.Length)
     }
 }
+
+extension W3C.CSS.BorderImage.Outset.OutsetValue {
+
+    public var description: String {
+        switch self {
+        case .number(let number):
+            return number.description
+
+        case .length(let length):
+            return length.description
+        }
+    }
+}

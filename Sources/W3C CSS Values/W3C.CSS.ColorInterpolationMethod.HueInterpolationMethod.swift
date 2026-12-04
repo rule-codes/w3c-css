@@ -12,3 +12,7 @@ extension W3C.CSS.ColorInterpolationMethod {
         case decreasing = "decreasing hue"
     }
 }
+
+extension W3C.CSS.ColorInterpolationMethod.HueInterpolationMethod {
+    public var description: String { rawValue }
+}

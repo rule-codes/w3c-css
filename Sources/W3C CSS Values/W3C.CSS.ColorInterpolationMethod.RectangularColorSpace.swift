@@ -26,3 +26,7 @@ extension W3C.CSS.ColorInterpolationMethod {
         case xyzD65 = "xyz-d65"
     }
 }
+
+extension W3C.CSS.ColorInterpolationMethod.RectangularColorSpace {
+    public var description: String { rawValue }
+}

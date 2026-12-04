@@ -47,3 +47,33 @@ extension W3C.CSS.BorderWidth {
         }
     }
 }
+
+extension W3C.CSS.BorderWidth.Values {
+
+    private enum Pattern {
+        case all
+        case verticalHorizontal
+        case topHorizontalBottom
+        case fourSides
+    }
+}
+
+extension W3C.CSS.BorderWidth.Values {
+
+    public var description: String {
+        switch pattern {
+        case .all:
+            return top.description
+
+        case .verticalHorizontal:
+            return "\(top.description) \(right.description)"
+
+        case .topHorizontalBottom:
+            return "\(top.description) \(right.description) \(bottom.description)"
+
+        case .fourSides:
+            return
+                "\(top.description) \(right.description) \(bottom.description) \(left.description)"
+        }
+    }
+}

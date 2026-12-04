@@ -1,4 +1,4 @@
-public import W3C_CSS_Images
+import W3C_CSS_Images
 public import W3C_CSS_Shared
 public import W3C_CSS_Values
 
@@ -31,5 +31,15 @@ extension W3C.CSS.MaskBorder {
             self.bottom = bottom
             self.left = left
         }
+    }
+}
+
+extension W3C.CSS.MaskBorder.Outset {
+    public static func length(_ length: W3C.CSS.Length) -> W3C.CSS.MaskBorder.Outset {
+        .init(.length(length))
+    }
+
+    public static func number(_ number: W3C.CSS.Number) -> W3C.CSS.MaskBorder.Outset {
+        return W3C.CSS.MaskBorder.Outset(.number(number))
     }
 }

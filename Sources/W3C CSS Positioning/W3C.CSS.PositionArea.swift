@@ -59,34 +59,3 @@ extension W3C.CSS.PositionArea {
 
 }
 
-extension W3C.CSS.PositionArea.Vertical {
-
-    fileprivate var physical: W3C.CSS.PositionArea.Physical {
-        switch self {
-        case .top: return .top
-        case .bottom: return .bottom
-        case .center: return .center
-        case .spanTop: return .spanTop
-        case .spanBottom: return .spanBottom
-        case .yStart: return .yStart
-        case .yEnd: return .yEnd
-        case .spanAll: return .spanAll
-        }
-    }
-}
-
-extension W3C.CSS.PositionArea.Horizontal {
-
-    fileprivate var physical: W3C.CSS.PositionArea.Physical {
-        switch self {
-        case .left: return .left
-        case .right: return .right
-        case .center: return .center
-        case .spanLeft: return .spanLeft
-        case .spanRight: return .spanRight
-        case .xStart: return .xStart
-        case .xEnd: return .xEnd
-        case .spanAll: return .spanAll
-        }
-    }
-}

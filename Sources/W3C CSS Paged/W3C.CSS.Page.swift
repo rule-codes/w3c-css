@@ -76,29 +76,3 @@ extension W3C.CSS.Page {
     }
 }
 
-extension W3C.CSS.Page.PageSize {
-    public var rawValue: String {
-        switch self {
-        case .a3, .a4, .a5, .b4, .b5, .letter, .legal, .ledger, .auto:
-            return rawValueEnum
-
-        case .custom(let width, let height):
-            return "\(width) \(height)"
-        }
-    }
-
-    private var rawValueEnum: String {
-        switch self {
-        case .a3: return "A3"
-        case .a4: return "A4"
-        case .a5: return "A5"
-        case .b4: return "B4"
-        case .b5: return "B5"
-        case .letter: return "letter"
-        case .legal: return "legal"
-        case .ledger: return "ledger"
-        case .auto: return "auto"
-        case .custom: return ""
-        }
-    }
-}

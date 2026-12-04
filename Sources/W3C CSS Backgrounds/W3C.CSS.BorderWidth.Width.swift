@@ -13,3 +13,22 @@ extension W3C.CSS.BorderWidth {
         case length(W3C.CSS.Length)
     }
 }
+
+extension W3C.CSS.BorderWidth.Width {
+
+    public var description: String {
+        switch self {
+        case .thin:
+            return "thin"
+
+        case .medium:
+            return "medium"
+
+        case .thick:
+            return "thick"
+
+        case .length(let length):
+            return length.description
+        }
+    }
+}

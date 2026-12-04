@@ -57,19 +57,6 @@ extension W3C.CSS.MaskBorderSlice {
     public static let `default` = W3C.CSS.MaskBorderSlice(.number(0))
 }
 
-extension W3C.CSS.MaskBorderSlice.SliceValue {
-
-    public var description: String {
-        switch self {
-        case .number(let number):
-            return number.description
-
-        case .percentage(let percentage):
-            return percentage.description
-        }
-    }
-}
-
 extension W3C.CSS.MaskBorderSlice: CustomStringConvertible {
 
     public var description: String {

@@ -21,3 +21,19 @@ extension W3C.CSS.PositionArea {
         case spanAll
     }
 }
+
+extension W3C.CSS.PositionArea.Horizontal {
+
+    fileprivate var physical: W3C.CSS.PositionArea.Physical {
+        switch self {
+        case .left: return .left
+        case .right: return .right
+        case .center: return .center
+        case .spanLeft: return .spanLeft
+        case .spanRight: return .spanRight
+        case .xStart: return .xStart
+        case .xEnd: return .xEnd
+        case .spanAll: return .spanAll
+        }
+    }
+}

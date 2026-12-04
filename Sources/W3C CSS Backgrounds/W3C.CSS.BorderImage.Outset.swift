@@ -32,3 +32,16 @@ extension W3C.CSS.BorderImage {
         }
     }
 }
+
+extension W3C.CSS.BorderImage.Outset {
+
+    public static func number(_ number: W3C.CSS.Number) -> W3C.CSS.BorderImage.Outset {
+        return W3C.CSS.BorderImage.Outset(.number(number))
+    }
+}
+
+extension W3C.CSS.BorderImage.Outset: W3C.CSS.LengthConvertible {
+    public static func length(_ length: W3C.CSS.Length) -> W3C.CSS.BorderImage.Outset {
+        W3C.CSS.BorderImage.Outset(.length(length))
+    }
+}

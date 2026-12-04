@@ -6,3 +6,12 @@ extension W3C.CSS.Namespace {
         case url(String)
     }
 }
+
+extension W3C.CSS.Namespace.NamespaceURI {
+
+    var value: String {
+        switch self {
+        case .url(let url): url
+        }
+    }
+}

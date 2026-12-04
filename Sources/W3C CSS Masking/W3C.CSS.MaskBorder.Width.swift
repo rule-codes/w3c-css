@@ -1,4 +1,4 @@
-public import W3C_CSS_Images
+import W3C_CSS_Images
 public import W3C_CSS_Shared
 public import W3C_CSS_Values
 
@@ -32,4 +32,18 @@ extension W3C.CSS.MaskBorder {
             self.left = left
         }
     }
+}
+
+extension W3C.CSS.MaskBorder.Width {
+    public static func lengthPercentage(
+        _ value: W3C.CSS.LengthPercentage
+    ) -> W3C.CSS.MaskBorder.Width {
+        .init(.lengthPercentage(value))
+    }
+
+    public static func number(_ number: W3C.CSS.Number) -> W3C.CSS.MaskBorder.Width {
+        return W3C.CSS.MaskBorder.Width(.number(number))
+    }
+
+    public static let auto = W3C.CSS.MaskBorder.Width(.auto)
 }

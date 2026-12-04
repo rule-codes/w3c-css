@@ -14,32 +14,6 @@ extension W3C.CSS {
     }
 }
 
-extension W3C.CSS.Supports.Condition: CustomStringConvertible {
-    public var description: String {
-        switch self {
-        case .declaration(let declaration):
-            "(\(declaration.name.text): \(declaration.value)\(declaration.isImportant ? " !important" : ""))"
-
-        case .selector(let selector): "selector(\(selector))"
-        case .fontTech(let technology): "font-tech(\(technology.rawValue))"
-        case .fontFormat(let format): "font-format(\(format.rawValue))"
-        case .not(let condition): "not " + condition.inParens
-        case .and(let conditions): conditions.map(\.inParens).joined(separator: " and ")
-        case .or(let conditions): conditions.map(\.inParens).joined(separator: " or ")
-        }
-    }
-
-    /// The condition where a `<supports-in-parens>` goes: a feature as it is, anything else in parentheses.
-    var inParens: String {
-        switch self {
-        case .declaration, .selector, .fontTech, .fontFormat: description
-        case .and(let conditions) where conditions.count == 1: conditions[0].inParens
-        case .or(let conditions) where conditions.count == 1: conditions[0].inParens
-        default: "(" + description + ")"
-        }
-    }
-}
-
 extension W3C.CSS.Supports {
     public static let identifier: String = "supports"
 

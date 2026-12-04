@@ -12,3 +12,7 @@ extension W3C.CSS.ColorInterpolationMethod {
         case oklch
     }
 }
+
+extension W3C.CSS.ColorInterpolationMethod.PolarColorSpace {
+    public var description: String { rawValue }
+}
