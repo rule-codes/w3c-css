@@ -14,6 +14,8 @@ extension Geometry.Ball where N == 2, Scalar == Double, Space == W3C.CSS.Space {
 }
 
 extension Geometry.Ball.Context {
+    // swift-linter:disable:next raw concept
+    // REASON: CSS text for the clip-path property (a basic shape such as `circle(...)`), not a file path.
     public var clipPath: String? {
         guard circle.radius.underlying >= 0 else { return nil }
         return

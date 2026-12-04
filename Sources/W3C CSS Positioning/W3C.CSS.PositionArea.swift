@@ -31,19 +31,19 @@ extension W3C.CSS.PositionArea {
             return "none"
 
         case .physical(let v, let h):
-            return "\(v.rawValue) \(h.rawValue)"
+            return [v, h].map { physical in physical.rawValue }.joined(separator: " ")
 
         case .logical(let v, let h):
-            return "\(v.rawValue) \(h.rawValue)"
+            return [v, h].map { logical in logical.rawValue }.joined(separator: " ")
 
         case .selfLogical(let v, let h):
-            return "\(v.rawValue) \(h.rawValue)"
+            return [v, h].map { selfLogical in selfLogical.rawValue }.joined(separator: " ")
 
         case .startEnd(let v, let h):
-            return "\(v.rawValue) \(h.rawValue)"
+            return [v, h].map { startEnd in startEnd.rawValue }.joined(separator: " ")
 
         case .selfStartEnd(let v, let h):
-            return "\(v.rawValue) \(h.rawValue)"
+            return [v, h].map { selfStartEnd in selfStartEnd.rawValue }.joined(separator: " ")
 
         case .single(let keyword):
             return keyword.rawValue

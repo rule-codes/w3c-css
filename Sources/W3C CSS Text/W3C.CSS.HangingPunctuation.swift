@@ -37,7 +37,7 @@ extension W3C.CSS.HangingPunctuation: CustomStringConvertible {
             return "none"
 
         case .options(let options):
-            return options.map { $0.rawValue }.joined(separator: " ")
+            return options.map { hangingPunctuationOption in hangingPunctuationOption.rawValue }.joined(separator: " ")
 
         case .global(let global):
             return global.description

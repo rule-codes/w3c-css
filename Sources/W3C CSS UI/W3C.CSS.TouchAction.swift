@@ -34,7 +34,7 @@ extension W3C.CSS.TouchAction: CustomStringConvertible {
             if values.isEmpty {
                 return "auto"
             }
-            return values.map { $0.rawValue }.joined(separator: " ")
+            return values.map { touchActionValue in touchActionValue.rawValue }.joined(separator: " ")
 
         case .global(let global):
             return global.description

@@ -41,7 +41,7 @@ extension W3C.CSS.FontVariantLigatures: CustomStringConvertible {
             return "none"
 
         case .options(let options):
-            return options.map { $0.rawValue }.joined(separator: " ")
+            return options.map { ligatureOption in ligatureOption.rawValue }.joined(separator: " ")
 
         case .global(let global):
             return global.description

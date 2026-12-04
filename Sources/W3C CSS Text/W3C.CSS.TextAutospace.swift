@@ -37,7 +37,7 @@ extension W3C.CSS.TextAutospace: CustomStringConvertible {
             return "none"
 
         case .options(let options):
-            return options.map { $0.rawValue }.joined(separator: " ")
+            return options.map { textAutospaceOption in textAutospaceOption.rawValue }.joined(separator: " ")
 
         case .global(let global):
             return global.description

@@ -12,6 +12,8 @@ extension Geometry.Ellipse where Scalar == Double, Space == W3C.CSS.Space {
 }
 
 extension Geometry.Ellipse.Context {
+    // swift-linter:disable:next raw concept
+    // REASON: CSS text for the clip-path property (a basic shape such as `circle(...)`), not a file path.
     public var clipPath: String? {
         guard ellipse.semiMajor.underlying >= 0, ellipse.semiMinor.underlying >= 0 else {
             return nil

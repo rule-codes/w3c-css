@@ -11,9 +11,13 @@ extension W3C.CSS.PositionTry {
     }
 }
 
-extension W3C.CSS.PositionTry.AnchorValue {
+extension W3C.CSS.PositionTry.AnchorValue: CustomStringConvertible {
 
     public var rawValue: String {
+        description
+    }
+
+    public var description: String {
         switch self {
         case .anchor(let edge):
             return "anchor(\(edge))"

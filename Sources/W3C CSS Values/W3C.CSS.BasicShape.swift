@@ -86,8 +86,8 @@ extension W3C.CSS.BasicShape: CustomStringConvertible {
 
         case .polygon(let fillRule, let points):
             var result = "polygon("
-            if let rule = fillRule {
-                result += "\(rule.rawValue), "
+            if let fillRule {
+                result += "\(fillRule.rawValue), "
             }
             let pointsStr = points.map { "\($0.x) \($0.y)" }.joined(separator: ", ")
             result += pointsStr + ")"
@@ -95,8 +95,8 @@ extension W3C.CSS.BasicShape: CustomStringConvertible {
 
         case .path(let fillRule, let pathData):
             var result = "path("
-            if let rule = fillRule {
-                result += "\(rule.rawValue), "
+            if let fillRule {
+                result += "\(fillRule.rawValue), "
             }
             result += W3C.CSSOM.String(pathData).description + ")"
             return result

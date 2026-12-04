@@ -42,10 +42,10 @@ extension W3C.CSS.Container.Condition {
 extension W3C.CSS.Container.Condition: CustomStringConvertible {
     public var description: String {
         switch self {
-        case .size(let feature, let comparison): "(" + comparison.serialized(feature.rawValue) + ")"
+        case .size(let sizeFeature, let comparison): "(" + comparison.serialized(sizeFeature.rawValue) + ")"
         case .aspectRatio(let comparison): "(" + comparison.serialized + ")"
         case .orientation(let orientation): "(orientation: \(orientation.rawValue))"
-        case .scrollState(let state): "scroll-state(\(state.rawValue))"
+        case .scrollState(let state): "scroll-state(\(state.description))"
         case .style(let declaration): "style(\(declaration.name.text): \(declaration.value))"
         case .not(let condition): "not " + condition.inParens
         case .and(let conditions): conditions.map(\.inParens).joined(separator: " and ")

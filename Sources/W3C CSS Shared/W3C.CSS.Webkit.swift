@@ -6,13 +6,15 @@ extension W3C.CSS {
         public init(_ base: Base) {
             self.base = base
         }
-
-        public static var property: String { "-webkit-" + Base.property }
-
-        public static func global(_ global: Global) -> Self {
-            .init(.global(global))
-        }
-
-        public var description: String { base.description }
     }
+}
+
+extension W3C.CSS.Webkit {
+    public static var property: String { "-webkit-" + Base.property }
+
+    public static func global(_ global: W3C.CSS.Global) -> Self {
+        .init(.global(global))
+    }
+
+    public var description: String { base.description }
 }

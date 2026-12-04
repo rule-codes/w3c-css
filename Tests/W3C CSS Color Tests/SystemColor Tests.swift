@@ -191,7 +191,7 @@ extension `SystemColor Tests` {
     struct `SystemColor - Edge Cases` {
         @Test func `empty raw value`() {
             let color = W3C.CSS.SystemColor(rawValue: "")
-            #expect(color.rawValue.isEmpty)
+            #expect(color.rawValue == "")
             #expect(color.description.isEmpty)
         }
 

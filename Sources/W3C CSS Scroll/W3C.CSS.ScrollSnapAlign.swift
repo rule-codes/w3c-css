@@ -22,7 +22,7 @@ extension W3C.CSS.ScrollSnapAlign {
             return alignment.rawValue
 
         case .blockInline(let block, let inline):
-            return "\(block.rawValue) \(inline.rawValue)"
+            return [block, inline].map { alignment in alignment.rawValue }.joined(separator: " ")
 
         case .global(let global):
             return global.description

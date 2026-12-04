@@ -31,7 +31,7 @@ extension W3C.CSS.PositionVisibility {
             return "no-overflow"
 
         case .combined(let conditions):
-            return conditions.map { $0.rawValue }.joined(separator: " ")
+            return conditions.map { condition in condition.rawValue }.joined(separator: " ")
 
         case .global(let global):
             return global.description

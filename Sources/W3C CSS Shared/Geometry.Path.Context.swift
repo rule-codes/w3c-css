@@ -13,6 +13,8 @@ extension Geometry.Path where Scalar == Double, Space == W3C.CSS.Space {
 }
 
 extension Geometry.Path.Context {
+    // swift-linter:disable:next raw concept
+    // REASON: CSS text for the clip-path property (a basic shape such as `circle(...)`), not a file path.
     public var clipPath: String {
         var d = ""
 

@@ -21,8 +21,12 @@ extension W3C.CSS.Page {
     }
 }
 
-extension W3C.CSS.Page.Size {
+extension W3C.CSS.Page.Size: CustomStringConvertible {
     public var rawValue: String {
+        description
+    }
+
+    public var description: String {
         switch self {
         case .a3, .a4, .a5, .b4, .b5, .letter, .legal, .ledger, .auto:
             return rawValueEnum

@@ -182,8 +182,8 @@ extension `AbsoluteSize Tests` {
                 .xxSmall, .xSmall, .small, .medium,
                 .large, .xLarge, .xxLarge, .xxxLarge,
             ]
-            for size in allSizes {
-                #expect(!size.rawValue.contains(where: { $0.isUppercase }))
+            for absoluteSize in allSizes {
+                #expect(!absoluteSize.rawValue.contains(where: { $0.isUppercase }))
             }
         }
 

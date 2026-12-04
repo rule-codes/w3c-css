@@ -43,7 +43,7 @@ extension W3C.CSS.FontVariantEastAsian: CustomStringConvertible {
             return value.rawValue
 
         case .combined(let values):
-            return values.map { $0.rawValue }.joined(separator: " ")
+            return values.map { eastAsianVariantValue in eastAsianVariantValue.rawValue }.joined(separator: " ")
 
         case .global(let global):
             return global.description

@@ -30,11 +30,11 @@ extension W3C.CSS.WebkitMaskComposite {
 
     public var description: String {
         switch self {
-        case .operation(let operation):
-            return operation.rawValue
+        case .operation(let compositeOperation):
+            return compositeOperation.rawValue
 
         case .multiple(let operations):
-            return operations.map { $0.rawValue }.joined(separator: ", ")
+            return operations.map { compositeOperation in compositeOperation.rawValue }.joined(separator: ", ")
 
         case .global(let global):
             return global.description

@@ -22,7 +22,7 @@ extension W3C.CSS.OverscrollBehavior {
             return value.rawValue
 
         case .horizontalVertical(let x, let y):
-            return "\(x.rawValue) \(y.rawValue)"
+            return [x, y].map { value in value.rawValue }.joined(separator: " ")
 
         case .global(let global):
             return global.description

@@ -28,11 +28,11 @@ extension W3C.CSS.PositionTryFallbacks {
         case .none:
             return "none"
 
-        case .tactic(let tactic):
-            return tactic.rawValue
+        case .tactic(let tryTactic):
+            return tryTactic.rawValue
 
         case .tactics(let tactics):
-            return tactics.map { $0.rawValue }.joined(separator: ", ")
+            return tactics.map { tryTactic in tryTactic.rawValue }.joined(separator: ", ")
 
         case .positionArea(let area):
             return area.description
@@ -57,8 +57,8 @@ extension W3C.CSS.PositionTryFallbacks.FallbackOption {
 
     var description: String {
         switch self {
-        case .tactic(let tactic):
-            return tactic.rawValue
+        case .tactic(let tryTactic):
+            return tryTactic.rawValue
 
         case .positionArea(let area):
             return area.description

@@ -134,8 +134,8 @@ extension `RelativeSize Tests` {
     struct `RelativeSize - Edge Cases` {
         @Test func `no uppercase in raw values`() {
             let allSizes = W3C.CSS.RelativeSize.allCases
-            for size in allSizes {
-                #expect(!size.rawValue.contains(where: { $0.isUppercase }))
+            for relativeSize in allSizes {
+                #expect(!relativeSize.rawValue.contains(where: { $0.isUppercase }))
             }
         }
 

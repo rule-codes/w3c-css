@@ -16,7 +16,10 @@ extension W3C.CSS {
 
     public typealias Ellipse = W3C.CSS.Geometry.Ellipse
 
-    public typealias Line = W3C.CSS.Geometry.Line.Segment
+    public typealias Segment = W3C.CSS.Geometry.Line.Segment
+
+    @available(*, deprecated, renamed: "Segment")
+    public typealias Line = W3C.CSS.Segment
 
     public typealias Polygon = W3C.CSS.Geometry.Polygon
 
@@ -47,5 +50,8 @@ extension W3C.CSS {
 
 extension W3C.CSS {
 
-    public typealias EdgeInsets = W3C.CSS.Geometry.Insets
+    public typealias Insets = W3C.CSS.Geometry.Insets
+
+    @available(*, deprecated, renamed: "Insets")
+    public typealias EdgeInsets = W3C.CSS.Insets
 }
