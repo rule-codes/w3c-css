@@ -66,10 +66,6 @@ extension W3C.CSS.TransformFunction {
         .scale(sx: .number(W3C.CSS.Number(value)))
     }
 
-    public static func scale(_ value: Int) -> Self {
-        .scale(sx: .number(W3C.CSS.Number(value)))
-    }
-
     public static func matrix(
         a: Double,
         b: Double,
@@ -88,22 +84,7 @@ extension W3C.CSS.TransformFunction {
         )
     }
 
-    public static func matrix(a: Int, b: Int, c: Int, d: Int, tx: Int, ty: Int) -> Self {
-        .matrix(
-            a: W3C.CSS.Number(a),
-            b: W3C.CSS.Number(b),
-            c: W3C.CSS.Number(c),
-            d: W3C.CSS.Number(d),
-            tx: W3C.CSS.Number(tx),
-            ty: W3C.CSS.Number(ty)
-        )
-    }
-
     public static func rotate3d(x: Double, y: Double, z: Double, angle: W3C.CSS.Angle) -> Self {
-        .rotate3d(x: W3C.CSS.Number(x), y: W3C.CSS.Number(y), z: W3C.CSS.Number(z), angle: angle)
-    }
-
-    public static func rotate3d(x: Int, y: Int, z: Int, angle: W3C.CSS.Angle) -> Self {
         .rotate3d(x: W3C.CSS.Number(x), y: W3C.CSS.Number(y), z: W3C.CSS.Number(z), angle: angle)
     }
 
@@ -111,15 +92,7 @@ extension W3C.CSS.TransformFunction {
         .scale3d(sx: W3C.CSS.Number(sx), sy: W3C.CSS.Number(sy), sz: W3C.CSS.Number(sz))
     }
 
-    public static func scale3d(sx: Int, sy: Int, sz: Int) -> Self {
-        .scale3d(sx: W3C.CSS.Number(sx), sy: W3C.CSS.Number(sy), sz: W3C.CSS.Number(sz))
-    }
-
     public static func scaleX(_ factor: Double) -> Self {
-        .scaleX(W3C.CSS.Number(factor))
-    }
-
-    public static func scaleX(_ factor: Int) -> Self {
         .scaleX(W3C.CSS.Number(factor))
     }
 
@@ -127,17 +100,10 @@ extension W3C.CSS.TransformFunction {
         .scaleY(W3C.CSS.Number(factor))
     }
 
-    public static func scaleY(_ factor: Int) -> Self {
-        .scaleY(W3C.CSS.Number(factor))
-    }
-
     public static func scaleZ(_ factor: Double) -> Self {
         .scaleZ(W3C.CSS.Number(factor))
     }
 
-    public static func scaleZ(_ factor: Int) -> Self {
-        .scaleZ(W3C.CSS.Number(factor))
-    }
 }
 
 extension W3C.CSS.TransformFunction: CustomStringConvertible {
