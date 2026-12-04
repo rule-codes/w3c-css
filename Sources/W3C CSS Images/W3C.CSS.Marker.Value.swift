@@ -1,7 +1,7 @@
 public import W3C_CSS_Shared
 
 extension W3C.CSS.Marker {
-    public enum MarkerValue: Sendable, Hashable, CustomStringConvertible {
+    public enum Value: Sendable, Hashable, CustomStringConvertible {
 
         case none
 

@@ -1,13 +1,13 @@
 public import W3C_CSS_Shared
 
 extension W3C.CSS.Namespace {
-    public enum NamespaceURI: Hashable, Sendable {
+    public enum URI: Hashable, Sendable {
 
         case url(String)
     }
 }
 
-extension W3C.CSS.Namespace.NamespaceURI {
+extension W3C.CSS.Namespace.URI {
 
     var value: String {
         switch self {

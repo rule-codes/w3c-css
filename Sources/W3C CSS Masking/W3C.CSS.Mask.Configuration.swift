@@ -6,7 +6,7 @@ import W3C_CSS_Values
 extension W3C.CSS.Mask {
     public struct Configuration: Sendable, Hashable, CustomStringConvertible {
 
-        public let reference: MaskReference
+        public let reference: Reference
 
         public let position: Position?
 
@@ -23,7 +23,7 @@ extension W3C.CSS.Mask {
         public let mode: MaskingMode?
 
         public init(
-            _ reference: MaskReference,
+            _ reference: Reference,
             position: Position? = nil,
             size: Size? = nil,
             repeat: RepeatStyle? = nil,

@@ -5,17 +5,17 @@ public import W3C_CSS_Values
 extension W3C.CSS.MaskBorder {
     public struct Slice: Sendable, Hashable {
 
-        public let top: SliceValue
+        public let top: Value
 
-        public let right: SliceValue?
+        public let right: Value?
 
-        public let bottom: SliceValue?
+        public let bottom: Value?
 
-        public let left: SliceValue?
+        public let left: Value?
 
         public let fill: Bool
 
-        public init(_ value: SliceValue, fill: Bool = false) {
+        public init(_ value: Value, fill: Bool = false) {
             self.top = value
             self.right = nil
             self.bottom = nil
@@ -24,10 +24,10 @@ extension W3C.CSS.MaskBorder {
         }
 
         public init(
-            _ top: SliceValue,
-            _ right: SliceValue,
-            _ bottom: SliceValue,
-            _ left: SliceValue,
+            _ top: Value,
+            _ right: Value,
+            _ bottom: Value,
+            _ left: Value,
             fill: Bool = false
         ) {
             self.top = top

@@ -28,7 +28,7 @@ extension W3C.CSS.Namespace {
 
     public var description: String { rule.description }
 
-    public static func `default`(_ uri: NamespaceURI) -> W3C.CSS.Namespace {
+    public static func `default`(_ uri: URI) -> W3C.CSS.Namespace {
         W3C.CSS.Namespace(uri: uri.value)
     }
 
@@ -38,7 +38,7 @@ extension W3C.CSS.Namespace {
         W3C.CSS.Namespace(uri: uri)
     }
 
-    public static func prefixed(_ prefix: String, _ uri: NamespaceURI) -> W3C.CSS.Namespace {
+    public static func prefixed(_ prefix: String, _ uri: URI) -> W3C.CSS.Namespace {
         W3C.CSS.Namespace(prefix: prefix, uri: uri.value)
     }
 

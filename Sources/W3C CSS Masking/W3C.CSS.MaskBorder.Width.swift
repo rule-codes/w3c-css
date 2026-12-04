@@ -5,15 +5,15 @@ public import W3C_CSS_Values
 extension W3C.CSS.MaskBorder {
     public struct Width: Sendable, Hashable, W3C.CSS.LengthPercentageConvertible {
 
-        public let top: WidthValue
+        public let top: Value
 
-        public let right: WidthValue?
+        public let right: Value?
 
-        public let bottom: WidthValue?
+        public let bottom: Value?
 
-        public let left: WidthValue?
+        public let left: Value?
 
-        public init(_ value: WidthValue) {
+        public init(_ value: Value) {
             self.top = value
             self.right = nil
             self.bottom = nil
@@ -21,10 +21,10 @@ extension W3C.CSS.MaskBorder {
         }
 
         public init(
-            _ top: WidthValue,
-            _ right: WidthValue,
-            _ bottom: WidthValue,
-            _ left: WidthValue
+            _ top: Value,
+            _ right: Value,
+            _ bottom: Value,
+            _ left: Value
         ) {
             self.top = top
             self.right = right

@@ -1,8 +1,9 @@
+import W3C_CSS_Images
 public import W3C_CSS_Shared
 public import W3C_CSS_Values
 
-extension W3C.CSS.BorderImage.Slice {
-    public enum SliceValue: Sendable, Hashable, CustomStringConvertible {
+extension W3C.CSS.MaskBorder.Slice {
+    public enum Value: Sendable, Hashable, CustomStringConvertible {
 
         case number(W3C.CSS.Number)
 
@@ -10,7 +11,7 @@ extension W3C.CSS.BorderImage.Slice {
     }
 }
 
-extension W3C.CSS.BorderImage.Slice.SliceValue {
+extension W3C.CSS.MaskBorder.Slice.Value {
 
     public var description: String {
         switch self {

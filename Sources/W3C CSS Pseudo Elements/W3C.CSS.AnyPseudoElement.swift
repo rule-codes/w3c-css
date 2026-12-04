@@ -6,7 +6,7 @@ extension W3C.CSS {
         private let _description: String
         private let _hashValue: Int
 
-        public init<Element: CSSPseudoElement>(_ element: Element) {
+        public init<Element: PseudoElement>(_ element: Element) {
             self._description = element.description
             self._hashValue = element.hashValue
         }

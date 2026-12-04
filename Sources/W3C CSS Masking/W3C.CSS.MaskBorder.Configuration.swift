@@ -144,7 +144,7 @@ extension W3C.CSS.MaskBorder.Configuration {
             "\(repeatValueDescription(`repeat`.horizontal)) \(repeatValueDescription(vertical))"
     }
 
-    private func repeatValueDescription(_ value: W3C.CSS.MaskBorder.Repeat.RepeatValue) -> String {
+    private func repeatValueDescription(_ value: W3C.CSS.MaskBorder.Repeat.Value) -> String {
         switch value {
         case .stretch: return "stretch"
         case .repeat: return "repeat"

@@ -3,7 +3,7 @@ public import W3C_CSS_Selectors
 public import W3C_CSS_Shared
 
 extension W3C.CSS.Selector.Pseudo.Element {
-    public struct Marker: W3C.CSS.CSSPseudoElement {
+    public struct Marker: W3C.CSS.PseudoElement {
         public init() {}
     }
 }

@@ -34,11 +34,11 @@ extension W3C.CSS.Page {
         W3C.CSS.Page(selector: W3C.CSSOM.Ident(name).description)
     }
 
-    public func size(_ value: PageSize) -> W3C.CSS.Page {
+    public func size(_ value: Size) -> W3C.CSS.Page {
         return setting("size", "\(value.rawValue)")
     }
 
-    public func size(_ value: PageSize, _ orientation: PageOrientation) -> W3C.CSS.Page {
+    public func size(_ value: Size, _ orientation: Orientation) -> W3C.CSS.Page {
         return setting("size", "\(value.rawValue) \(orientation.rawValue)")
     }
 
@@ -71,7 +71,7 @@ extension W3C.CSS.Page {
         return setting("margin-left", "\(value)")
     }
 
-    public func pageOrientation(_ value: PageOrientation) -> W3C.CSS.Page {
+    public func pageOrientation(_ value: Orientation) -> W3C.CSS.Page {
         return setting("page-orientation", "\(value.rawValue)")
     }
 }

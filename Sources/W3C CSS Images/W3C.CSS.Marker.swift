@@ -3,9 +3,9 @@ public import W3C_CSS_Shared
 extension W3C.CSS {
     public enum Marker: Property {
 
-        case all(MarkerValue)
+        case all(Value)
 
-        case individual(start: MarkerValue?, mid: MarkerValue?, end: MarkerValue?)
+        case individual(start: Value?, mid: Value?, end: Value?)
 
         case global(Global)
     }
@@ -16,7 +16,7 @@ extension W3C.CSS.Marker {
 
 }
 
-extension W3C.CSS.Marker.MarkerValue {
+extension W3C.CSS.Marker.Value {
     public var description: String {
         switch self {
         case .none:
@@ -70,22 +70,22 @@ extension W3C.CSS.Marker {
     }
 
     public static func positions(
-        start: MarkerValue? = nil,
-        mid: MarkerValue? = nil,
-        end: MarkerValue? = nil
+        start: Value? = nil,
+        mid: Value? = nil,
+        end: Value? = nil
     ) -> Self {
         .individual(start: start, mid: mid, end: end)
     }
 
-    public static func start(_ value: MarkerValue) -> Self {
+    public static func start(_ value: Value) -> Self {
         .individual(start: value, mid: nil, end: nil)
     }
 
-    public static func mid(_ value: MarkerValue) -> Self {
+    public static func mid(_ value: Value) -> Self {
         .individual(start: nil, mid: value, end: nil)
     }
 
-    public static func end(_ value: MarkerValue) -> Self {
+    public static func end(_ value: Value) -> Self {
         .individual(start: nil, mid: nil, end: value)
     }
 }

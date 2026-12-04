@@ -4,7 +4,7 @@ public import W3C_CSS_Shared
 import W3C_CSS_Values
 
 extension W3C.CSS.Mask {
-    public enum MaskReference: Sendable, Hashable, CustomStringConvertible {
+    public enum Reference: Sendable, Hashable, CustomStringConvertible {
 
         case none
 
@@ -15,7 +15,7 @@ extension W3C.CSS.Mask {
     }
 }
 
-extension W3C.CSS.Mask.MaskReference {
+extension W3C.CSS.Mask.Reference {
 
     public var description: String {
         switch self {

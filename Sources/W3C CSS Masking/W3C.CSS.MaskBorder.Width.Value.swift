@@ -1,8 +1,9 @@
+import W3C_CSS_Images
 public import W3C_CSS_Shared
 public import W3C_CSS_Values
 
-extension W3C.CSS.BorderImage.Width {
-    public enum WidthValue: Sendable, Hashable, CustomStringConvertible,
+extension W3C.CSS.MaskBorder.Width {
+    public enum Value: Sendable, Hashable, CustomStringConvertible,
         W3C.CSS.LengthPercentageConvertible
     {
 
@@ -14,7 +15,7 @@ extension W3C.CSS.BorderImage.Width {
     }
 }
 
-extension W3C.CSS.BorderImage.Width.WidthValue {
+extension W3C.CSS.MaskBorder.Width.Value {
 
     public var description: String {
         switch self {
@@ -24,8 +25,8 @@ extension W3C.CSS.BorderImage.Width.WidthValue {
         case .number(let number):
             return number.description
 
-        case .lengthPercentage(let lengthPercentage):
-            return lengthPercentage.description
+        case .lengthPercentage(let length):
+            return length.description
         }
     }
 }

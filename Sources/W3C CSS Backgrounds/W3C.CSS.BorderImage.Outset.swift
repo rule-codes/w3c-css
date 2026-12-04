@@ -4,15 +4,15 @@ public import W3C_CSS_Values
 extension W3C.CSS.BorderImage {
     public struct Outset: Sendable, Hashable {
 
-        public let top: OutsetValue
+        public let top: Value
 
-        public let right: OutsetValue?
+        public let right: Value?
 
-        public let bottom: OutsetValue?
+        public let bottom: Value?
 
-        public let left: OutsetValue?
+        public let left: Value?
 
-        public init(_ value: OutsetValue) {
+        public init(_ value: Value) {
             self.top = value
             self.right = nil
             self.bottom = nil
@@ -20,10 +20,10 @@ extension W3C.CSS.BorderImage {
         }
 
         public init(
-            _ top: OutsetValue,
-            _ right: OutsetValue,
-            _ bottom: OutsetValue,
-            _ left: OutsetValue
+            _ top: Value,
+            _ right: Value,
+            _ bottom: Value,
+            _ left: Value
         ) {
             self.top = top
             self.right = right

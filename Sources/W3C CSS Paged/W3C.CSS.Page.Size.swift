@@ -3,7 +3,7 @@ import W3C_CSS_Syntax
 public import W3C_CSS_Values
 
 extension W3C.CSS.Page {
-    public enum PageSize: Hashable, Sendable {
+    public enum Size: Hashable, Sendable {
 
         case a3
         case a4
@@ -21,7 +21,7 @@ extension W3C.CSS.Page {
     }
 }
 
-extension W3C.CSS.Page.PageSize {
+extension W3C.CSS.Page.Size {
     public var rawValue: String {
         switch self {
         case .a3, .a4, .a5, .b4, .b5, .letter, .legal, .ledger, .auto:

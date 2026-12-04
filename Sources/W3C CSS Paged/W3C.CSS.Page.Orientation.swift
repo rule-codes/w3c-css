@@ -3,7 +3,7 @@ import W3C_CSS_Syntax
 import W3C_CSS_Values
 
 extension W3C.CSS.Page {
-    public enum PageOrientation: String, Hashable, Sendable {
+    public enum Orientation: String, Hashable, Sendable {
         case portrait
         case landscape
     }
