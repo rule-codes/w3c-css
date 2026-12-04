@@ -5,7 +5,7 @@ extension W3C.CSS {
     public struct NthOfType: PseudoClass {
         public let description: String
 
-        public init(_ n: Int) {
+        public init(_ n: some BinaryInteger) {
             self.description = ":nth-of-type(\(n))"
         }
 

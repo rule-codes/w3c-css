@@ -29,7 +29,7 @@ extension W3C.CSS {
 
         // swift-linter:disable:next throwing wrapper init
         // REASON: an overload that converts its arguments to Double; init(_:_:) of two Doubles holds the invariant.
-        public init(_ width: Int, _ height: Int) throws(Error) {
+        public init(_ width: some BinaryInteger, _ height: some BinaryInteger) throws(Error) {
             try self.init(Double(width), Double(height))
         }
 
@@ -41,7 +41,7 @@ extension W3C.CSS {
 
         // swift-linter:disable:next throwing wrapper init
         // REASON: an overload that converts its arguments to Double; init(_:_:) of two Doubles holds the invariant.
-        public init(_ value: Int) throws(Error) {
+        public init(_ value: some BinaryInteger) throws(Error) {
             try self.init(Double(value))
         }
     }

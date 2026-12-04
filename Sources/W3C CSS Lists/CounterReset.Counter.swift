@@ -9,10 +9,18 @@ extension W3C.CSS.CounterReset {
 
         public let value: Int?
 
-        public init(name: W3C.CSSOM.CustomIdent, reversed: Bool = false, value: Int? = nil) {
+        public init(name: W3C.CSSOM.CustomIdent, reversed: Bool = false, value: (some BinaryInteger)? = Int?.none) {
             self.name = name
             self.reversed = reversed
-            self.value = value
+            self.value = value.map { value in Int(value) }
         }
+    }
+}
+
+extension W3C.CSS.CounterReset.Counter {
+    @available(*, deprecated, message: "leave value out for no value, or pass the value itself")
+    @_disfavoredOverload
+    public init(name: W3C.CSSOM.CustomIdent, reversed: Bool, value: Int?) {
+        self.init(name: name, reversed: reversed, value: value.map { value in value })
     }
 }

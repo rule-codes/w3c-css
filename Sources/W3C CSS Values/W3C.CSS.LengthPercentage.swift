@@ -29,19 +29,19 @@ extension W3C.CSS.LengthPercentage {
 
     public static let auto: W3C.CSS.LengthPercentage = .length(.auto)
 
-    public static func px(_ value: Int) -> W3C.CSS.LengthPercentage {
+    public static func px(_ value: some BinaryInteger) -> W3C.CSS.LengthPercentage {
         return .length(.px(Double(value)))
     }
 
-    public static func em(_ value: Int) -> W3C.CSS.LengthPercentage {
+    public static func em(_ value: some BinaryInteger) -> W3C.CSS.LengthPercentage {
         return .length(.em(Double(value)))
     }
 
-    public static func rem(_ value: Int) -> W3C.CSS.LengthPercentage {
+    public static func rem(_ value: some BinaryInteger) -> W3C.CSS.LengthPercentage {
         return .length(.rem(Double(value)))
     }
 
-    public static func percentage(_ value: Int) -> W3C.CSS.LengthPercentage {
+    public static func percentage(_ value: some BinaryInteger) -> W3C.CSS.LengthPercentage {
         return .percentage(W3C.CSS.Percentage(value))
     }
 }

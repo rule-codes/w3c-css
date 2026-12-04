@@ -1,3 +1,4 @@
+public import Ordinal
 public import W3C_CSS_Shared
 public import W3C_CSS_Syntax
 public import W3C_CSS_Values
@@ -29,7 +30,16 @@ extension W3C.CSS.FontPaletteValues {
         return palette
     }
 
-    public func basePalette(_ index: Int) -> W3C.CSS.FontPaletteValues {
+    /// The palette at `index` in the font, counted from 0.
+    public func basePalette(_ index: Ordinal) -> W3C.CSS.FontPaletteValues {
+        var palette = self
+        palette = palette.setting("base-palette", index.description)
+        return palette
+    }
+
+    @available(*, deprecated, message: "rewrite: basePalette(Ordinal(UInt(clamping: $0)))")
+    @_disfavoredOverload
+    public func basePalette(_ index: some BinaryInteger) -> W3C.CSS.FontPaletteValues {
         var palette = self
         palette = palette.setting("base-palette", String(index))
         return palette

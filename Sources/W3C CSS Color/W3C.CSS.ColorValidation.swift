@@ -9,27 +9,27 @@ extension W3C.CSS {
 extension W3C.CSS.ColorValidation {
 
     public static func validateRGB(
-        _ red: Int,
-        _ green: Int,
-        _ blue: Int
+        _ red: some BinaryInteger,
+        _ green: some BinaryInteger,
+        _ blue: some BinaryInteger
     ) -> (red: Int, green: Int, blue: Int) {
         return (
-            Swift.min(255, Swift.max(0, red)),
-            Swift.min(255, Swift.max(0, green)),
-            Swift.min(255, Swift.max(0, blue))
+            Swift.min(255, Swift.max(0, Int(clamping: red))),
+            Swift.min(255, Swift.max(0, Int(clamping: green))),
+            Swift.min(255, Swift.max(0, Int(clamping: blue)))
         )
     }
 
     public static func validateRGBA(
-        _ red: Int,
-        _ green: Int,
-        _ blue: Int,
+        _ red: some BinaryInteger,
+        _ green: some BinaryInteger,
+        _ blue: some BinaryInteger,
         _ alpha: Double
     ) -> (red: Int, green: Int, blue: Int, alpha: Double) {
         return (
-            Swift.min(255, Swift.max(0, red)),
-            Swift.min(255, Swift.max(0, green)),
-            Swift.min(255, Swift.max(0, blue)),
+            Swift.min(255, Swift.max(0, Int(clamping: red))),
+            Swift.min(255, Swift.max(0, Int(clamping: green))),
+            Swift.min(255, Swift.max(0, Int(clamping: blue))),
             Swift.min(1.0, Swift.max(0.0, alpha))
         )
     }
@@ -87,15 +87,15 @@ extension W3C.CSS.ColorValidation {
 
 extension W3C.CSS.Color.Property {
 
-    public static func validatedRGB(_ red: Int, _ green: Int, _ blue: Int) -> W3C.CSS.Color.Property {
+    public static func validatedRGB(_ red: some BinaryInteger, _ green: some BinaryInteger, _ blue: some BinaryInteger) -> W3C.CSS.Color.Property {
         let validated = W3C.CSS.ColorValidation.validateRGB(red, green, blue)
         return .rgb(validated.red, validated.green, validated.blue)
     }
 
     public static func validatedRGBA(
-        _ red: Int,
-        _ green: Int,
-        _ blue: Int,
+        _ red: some BinaryInteger,
+        _ green: some BinaryInteger,
+        _ blue: some BinaryInteger,
         _ alpha: Double
     ) -> W3C.CSS.Color.Property {
         let validated = W3C.CSS.ColorValidation.validateRGBA(red, green, blue, alpha)

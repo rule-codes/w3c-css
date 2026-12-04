@@ -13,7 +13,7 @@ extension W3C.CSS {
             self = .fr(number)
         }
 
-        public init(_ number: Int) {
+        public init(_ number: some BinaryInteger) {
             self = .fr(Double(number))
         }
     }

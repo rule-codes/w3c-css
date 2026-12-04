@@ -6,9 +6,9 @@ extension W3C.CSS.Selector {
         public var step: Int
         public var offset: Int
 
-        public init(step: Int = 0, offset: Int) {
-            self.step = step
-            self.offset = offset
+        public init(step: some BinaryInteger = Int(0), offset: some BinaryInteger) {
+            self.step = Int(step)
+            self.offset = Int(offset)
         }
     }
 }

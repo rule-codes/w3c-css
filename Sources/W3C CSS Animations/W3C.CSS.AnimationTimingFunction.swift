@@ -1,3 +1,4 @@
+public import Cardinal
 public import W3C_CSS_Easing
 public import W3C_CSS_Shared
 import W3C_CSS_Values
@@ -41,10 +42,19 @@ extension W3C.CSS.AnimationTimingFunction {
     }
 
     public static func steps(
-        _ count: Int,
+        _ count: Cardinal,
         _ position: W3C.CSS.StepPosition? = nil
     ) -> W3C.CSS.AnimationTimingFunction {
-        return .function(.steps(count, position))
+        return .function(.steps(Int(clamping: count), position))
+    }
+
+    @available(*, deprecated, message: "rewrite: steps(Cardinal(UInt(clamping: $0)), $1)")
+    @_disfavoredOverload
+    public static func steps(
+        _ count: some BinaryInteger,
+        _ position: W3C.CSS.StepPosition? = nil
+    ) -> W3C.CSS.AnimationTimingFunction {
+        return .function(.steps(Int(count), position))
     }
 }
 

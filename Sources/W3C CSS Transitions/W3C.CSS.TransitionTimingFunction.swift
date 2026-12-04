@@ -1,3 +1,4 @@
+public import Cardinal
 public import W3C_CSS_Easing
 public import W3C_CSS_Shared
 import W3C_CSS_Values
@@ -76,7 +77,13 @@ extension W3C.CSS.TransitionTimingFunction {
         .init(W3C.CSS.EasingFunction.cubicBezier(x1, y1, x2, y2))
     }
 
-    public static func steps(count: Int, position: W3C.CSS.StepPosition = .end) -> W3C.CSS.TransitionTimingFunction {
-        .init(W3C.CSS.EasingFunction.steps(count, position))
+    public static func steps(count: Cardinal, position: W3C.CSS.StepPosition = .end) -> W3C.CSS.TransitionTimingFunction {
+        .init(W3C.CSS.EasingFunction.steps(Int(clamping: count), position))
+    }
+
+    @available(*, deprecated, message: "rewrite: steps(count: Cardinal(UInt(clamping: $0)), position: $1)")
+    @_disfavoredOverload
+    public static func steps(count: some BinaryInteger, position: W3C.CSS.StepPosition = .end) -> W3C.CSS.TransitionTimingFunction {
+        .init(W3C.CSS.EasingFunction.steps(Int(count), position))
     }
 }

@@ -1,19 +1,20 @@
+public import Cardinal
 public import W3C_CSS_Shared
 
 extension W3C.CSS {
     public struct GridLine: Sendable, Hashable, CustomStringConvertible {
         private let type: LineType
 
-        public init(_ number: Int) {
-            self.type = .number(number)
+        public init(_ number: some BinaryInteger) {
+            self.type = .number(Int(number))
         }
 
         public init(_ name: String) {
             self.type = .name(name)
         }
 
-        public init(span: Int) {
-            self.type = .span(span)
+        public init(span: Cardinal) {
+            self.type = .span(Int(clamping: span))
         }
 
         public init(span name: String) {
@@ -39,8 +40,15 @@ extension W3C.CSS.GridLine {
 
 extension W3C.CSS.GridLine {
 
-    public static func end(_ number: Int) -> W3C.CSS.GridLine {
+    @available(*, deprecated, message: "rewrite: GridLine.init(span: Cardinal(UInt(clamping: $0)))")
+    @_disfavoredOverload
+    public init(span: some BinaryInteger) {
+        self.type = .span(Int(span))
+    }
 
+    public static func end(_ number: some BinaryInteger) -> W3C.CSS.GridLine {
+
+        let number = Int(number)
         let value = number > 0 ? -number : number
         return W3C.CSS.GridLine(value)
     }

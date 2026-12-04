@@ -10,22 +10,22 @@ extension W3C.CSS {
 
 extension W3C.CSS.ColorConvertible {
 
-    public static func rgb(_ red: Int, _ green: Int, _ blue: Int) -> Self {
+    public static func rgb(_ red: some BinaryInteger, _ green: some BinaryInteger, _ blue: some BinaryInteger) -> Self {
         return .color(
             .rgb(
-                red: Swift.min(255, Swift.max(0, red)),
-                green: Swift.min(255, Swift.max(0, green)),
-                blue: Swift.min(255, Swift.max(0, blue))
+                red: Swift.min(255, Swift.max(0, Int(clamping: red))),
+                green: Swift.min(255, Swift.max(0, Int(clamping: green))),
+                blue: Swift.min(255, Swift.max(0, Int(clamping: blue)))
             )
         )
     }
 
-    public static func rgba(_ red: Int, _ green: Int, _ blue: Int, _ alpha: Double) -> Self {
+    public static func rgba(_ red: some BinaryInteger, _ green: some BinaryInteger, _ blue: some BinaryInteger, _ alpha: Double) -> Self {
         return .color(
             .rgba(
-                red: Swift.min(255, Swift.max(0, red)),
-                green: Swift.min(255, Swift.max(0, green)),
-                blue: Swift.min(255, Swift.max(0, blue)),
+                red: Swift.min(255, Swift.max(0, Int(clamping: red))),
+                green: Swift.min(255, Swift.max(0, Int(clamping: green))),
+                blue: Swift.min(255, Swift.max(0, Int(clamping: blue))),
                 alpha: Swift.min(1.0, Swift.max(0.0, alpha))
             )
         )
@@ -126,11 +126,11 @@ extension W3C.CSS.ColorConvertible {
 
 extension W3C.CSS.ColorConvertible {
 
-    public static func rgb(red: Int, green: Int, blue: Int) -> Self {
+    public static func rgb(red: some BinaryInteger, green: some BinaryInteger, blue: some BinaryInteger) -> Self {
         .rgb(red, green, blue)
     }
 
-    public static func rgba(red: Int, green: Int, blue: Int, alpha: Double) -> Self {
+    public static func rgba(red: some BinaryInteger, green: some BinaryInteger, blue: some BinaryInteger, alpha: Double) -> Self {
         .rgba(red, green, blue, alpha)
     }
 

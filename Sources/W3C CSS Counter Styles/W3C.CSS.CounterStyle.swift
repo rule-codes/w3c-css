@@ -1,3 +1,4 @@
+public import Cardinal
 public import W3C_CSS_Shared
 public import W3C_CSS_Syntax
 
@@ -61,11 +62,19 @@ extension W3C.CSS.CounterStyle {
 
     public func range(_ range: Range) -> W3C.CSS.CounterStyle {
         var style = self
-        style = style.setting("range", range.rawValue)
+        style = style.setting("range", range.description)
         return style
     }
 
-    public func pad(length: Int, symbol: String) -> W3C.CSS.CounterStyle {
+    public func pad(length: Cardinal, symbol: String) -> W3C.CSS.CounterStyle {
+        var style = self
+        style = style.setting("pad", "\(length) \(W3C.CSSOM.String(symbol))")
+        return style
+    }
+
+    @available(*, deprecated, message: "rewrite: pad(length: Cardinal(UInt(clamping: $0)), symbol: $1)")
+    @_disfavoredOverload
+    public func pad(length: some BinaryInteger, symbol: String) -> W3C.CSS.CounterStyle {
         var style = self
         style = style.setting("pad", "\(length) \(W3C.CSSOM.String(symbol))")
         return style

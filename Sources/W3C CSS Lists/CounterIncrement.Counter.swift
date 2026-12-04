@@ -7,9 +7,17 @@ extension W3C.CSS.CounterIncrement {
 
         public let value: Int?
 
-        public init(name: W3C.CSSOM.CustomIdent, value: Int? = nil) {
+        public init(name: W3C.CSSOM.CustomIdent, value: (some BinaryInteger)? = Int?.none) {
             self.name = name
-            self.value = value
+            self.value = value.map { value in Int(value) }
         }
+    }
+}
+
+extension W3C.CSS.CounterIncrement.Counter {
+    @available(*, deprecated, message: "leave value out for no value, or pass the value itself")
+    @_disfavoredOverload
+    public init(name: W3C.CSSOM.CustomIdent, value: Int?) {
+        self.init(name: name, value: value.map { value in value })
     }
 }

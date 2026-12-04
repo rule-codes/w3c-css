@@ -14,7 +14,7 @@ extension W3C.CSS {
             self = .literal(value)
         }
 
-        public init(_ value: Int) {
+        public init(_ value: some BinaryInteger) {
             self = .literal(Double(value))
         }
     }

@@ -39,16 +39,16 @@ extension W3C.CSS.ScrollbarColor {
     }
 
     public static func rgb(
-        thumbR: Int,
-        thumbG: Int,
-        thumbB: Int,
-        trackR: Int,
-        trackG: Int,
-        trackB: Int
+        thumbR: some BinaryInteger,
+        thumbG: some BinaryInteger,
+        thumbB: some BinaryInteger,
+        trackR: some BinaryInteger,
+        trackG: some BinaryInteger,
+        trackB: some BinaryInteger
     ) -> Self {
         .colors(
-            thumb: .rgb(thumbR, thumbG, thumbB),
-            track: .rgb(trackR, trackG, trackB)
+            thumb: .rgb(Int(thumbR), Int(thumbG), Int(thumbB)),
+            track: .rgb(Int(trackR), Int(trackG), Int(trackB))
         )
     }
 }

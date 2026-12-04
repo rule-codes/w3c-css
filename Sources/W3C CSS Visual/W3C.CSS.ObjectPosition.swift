@@ -78,7 +78,7 @@ extension W3C.CSS.ObjectPosition {
         .twoValues(.keyword(.center), y)
     }
 
-    public static func px(_ value: Int) -> W3C.CSS.ObjectPosition {
+    public static func px(_ value: some BinaryInteger) -> W3C.CSS.ObjectPosition {
         .oneValue(.px(Double(value)))
     }
 
