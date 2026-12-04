@@ -9,9 +9,11 @@ import W3C_CSS_Syntax
     }
 }
 
-@Suite struct `CounterStyle Rule Tests` {
-    @Test func `descriptors keep their order and strings are escaped`() {
-        let style = W3C.CSS.CounterStyle("thumbs").system(.cyclic).symbols(["👍", "\""]).suffix(" ")
-        #expect(style.description == #"@counter-style thumbs { system: cyclic; symbols: "👍" "\""; suffix: " "; }"#)
-    }
+extension W3C.CSS.CounterStyle {
+    @Suite struct Rules {
+        @Test func `descriptors keep their order and strings are escaped`() {
+            let style = W3C.CSS.CounterStyle("thumbs").system(.cyclic).symbols(["👍", "\""]).suffix(" ")
+            #expect(style.description == #"@counter-style thumbs { system: cyclic; symbols: "👍" "\""; suffix: " "; }"#)
+        }
+}
 }

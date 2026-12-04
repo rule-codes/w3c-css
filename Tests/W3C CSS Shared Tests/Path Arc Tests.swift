@@ -2,7 +2,7 @@ import Geometry
 import Testing
 import W3C_CSS_Shared
 
-@Suite struct `Path Arc Tests` {
+@Suite struct `Arc Tests` {
     typealias Path = W3C.CSS.Path
 
     @Test func `an arc is an SVG arc, not a straight line`() {
