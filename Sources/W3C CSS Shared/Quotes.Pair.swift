@@ -1,4 +1,4 @@
-extension Quotes {
+extension W3C.CSS.Quotes {
     public struct Pair: Sendable, Hashable {
         let first: String
         let second: String

@@ -19,12 +19,12 @@ extension `Image Tests` {
             url: String,
             expected: String
         ) {
-            let image = Image.url(W3C.CSSOM.Url(url))
+            let image = W3C.CSS.Image.url(W3C.CSSOM.Url(url))
             #expect(image.description == expected)
         }
 
         @Test func `url image handles quoted input`() {
-            let imageWithQuotes = Image.url(#""path/to/image.jpg""#)
+            let imageWithQuotes = W3C.CSS.Image.url(#""path/to/image.jpg""#)
             #expect(imageWithQuotes.description == #"url("\"path/to/image.jpg\"")"#)
         }
     }
@@ -34,12 +34,12 @@ extension `Image Tests` {
     @Suite
     struct `Image - Linear Gradient` {
         @Test func `linear gradient without direction renders correctly`() {
-            let linearGradient = Image.gradient(
-                Gradient.linear(
+            let linearGradient = W3C.CSS.Image.gradient(
+                W3C.CSS.Gradient.linear(
                     direction: nil,
                     colorStops: [
-                        Gradient.ColorStop(Color.named(.red)),
-                        Gradient.ColorStop(Color.named(.blue)),
+                        W3C.CSS.Gradient.ColorStop(W3C.CSS.Color.named(.red)),
+                        W3C.CSS.Gradient.ColorStop(W3C.CSS.Color.named(.blue)),
                     ]
                 )
             )
@@ -47,25 +47,25 @@ extension `Image Tests` {
         }
 
         @Test func `linear gradient factory method without direction`() {
-            let linearGradient = Image.linearGradient([
-                Color.named(.red),
-                Color.named(.blue),
+            let linearGradient = W3C.CSS.Image.linearGradient([
+                W3C.CSS.Color.named(.red),
+                W3C.CSS.Color.named(.blue),
             ])
             #expect(linearGradient.description == "linear-gradient(red, blue)")
         }
 
         @Test func `linear gradient with side direction`() {
-            let linearGradientWithSide = Image.linearGradient(
+            let linearGradientWithSide = W3C.CSS.Image.linearGradient(
                 to: .right,
-                stops: [Color.named(.yellow), Color.named(.green)]
+                stops: [W3C.CSS.Color.named(.yellow), W3C.CSS.Color.named(.green)]
             )
             #expect(linearGradientWithSide.description == "linear-gradient(to right, yellow, green)")
         }
 
         @Test func `linear gradient with angle`() {
-            let linearGradientWithAngle = Image.linearGradient(
-                angle: Angle.deg(90),
-                stops: [Color.named(.yellow), Color.named(.green)]
+            let linearGradientWithAngle = W3C.CSS.Image.linearGradient(
+                angle: W3C.CSS.Angle.deg(90),
+                stops: [W3C.CSS.Color.named(.yellow), W3C.CSS.Color.named(.green)]
             )
             #expect(linearGradientWithAngle.description == "linear-gradient(90deg, yellow, green)")
         }
@@ -76,13 +76,13 @@ extension `Image Tests` {
     @Suite
     struct `Image - Radial Gradient` {
         @Test func `radial gradient renders correctly`() {
-            let radialOptions = Gradient.RadialOptions(shape: .circle)
-            let radialGradient = Image.gradient(
-                Gradient.radial(
+            let radialOptions = W3C.CSS.Gradient.RadialOptions(shape: .circle)
+            let radialGradient = W3C.CSS.Image.gradient(
+                W3C.CSS.Gradient.radial(
                     options: radialOptions,
                     colorStops: [
-                        Gradient.ColorStop(Color.named(.yellow)),
-                        Gradient.ColorStop(Color.named(.green)),
+                        W3C.CSS.Gradient.ColorStop(W3C.CSS.Color.named(.yellow)),
+                        W3C.CSS.Gradient.ColorStop(W3C.CSS.Color.named(.green)),
                     ]
                 )
             )
@@ -90,9 +90,9 @@ extension `Image Tests` {
         }
 
         @Test func `radial gradient factory method`() {
-            let radialGradient = Image.radialGradient([
-                Color.named(.orange),
-                Color.named(.purple),
+            let radialGradient = W3C.CSS.Image.radialGradient([
+                W3C.CSS.Color.named(.orange),
+                W3C.CSS.Color.named(.purple),
             ])
             #expect(radialGradient.description == "radial-gradient(orange, purple)")
         }
@@ -103,9 +103,9 @@ extension `Image Tests` {
     @Suite
     struct `Image - Conic Gradient` {
         @Test func `conic gradient factory method`() {
-            let conicGradient = Image.conicGradient(
-                from: Angle.deg(45),
-                stops: [Color.named(.red), Color.named(.yellow), Color.named(.blue)]
+            let conicGradient = W3C.CSS.Image.conicGradient(
+                from: W3C.CSS.Angle.deg(45),
+                stops: [W3C.CSS.Color.named(.red), W3C.CSS.Color.named(.yellow), W3C.CSS.Color.named(.blue)]
             )
             #expect(conicGradient.description == "conic-gradient(from 45deg, red, yellow, blue)")
         }
@@ -124,7 +124,7 @@ extension `Image Tests` {
             id: String,
             expected: String
         ) {
-            let element = Image.element(id: id)
+            let element = W3C.CSS.Image.element(id: id)
             #expect(element.description == expected)
         }
     }
@@ -134,8 +134,8 @@ extension `Image Tests` {
     @Suite
     struct `Image - Cross Fade` {
         @Test func `cross fade with URL images`() {
-            let crossFade = Image.crossFade(
-                percentage: Percentage(40),
+            let crossFade = W3C.CSS.Image.crossFade(
+                percentage: W3C.CSS.Percentage(40),
                 from: .url("old.jpg"),
                 to: .url("new.jpg")
             )
@@ -143,16 +143,16 @@ extension `Image Tests` {
         }
 
         @Test func `cross fade with gradient`() {
-            let linearGradient = Gradient.linear(
+            let linearGradient = W3C.CSS.Gradient.linear(
                 direction: nil,
                 colorStops: [
-                    Gradient.ColorStop(Color.named(.red)),
-                    Gradient.ColorStop(Color.named(.blue)),
+                    W3C.CSS.Gradient.ColorStop(W3C.CSS.Color.named(.red)),
+                    W3C.CSS.Gradient.ColorStop(W3C.CSS.Color.named(.blue)),
                 ]
             )
 
-            let crossFadeWithGradient = Image.crossFade(
-                percentage: Percentage(75),
+            let crossFadeWithGradient = W3C.CSS.Image.crossFade(
+                percentage: W3C.CSS.Percentage(75),
                 from: .url("image.jpg"),
                 to: .gradient(linearGradient)
             )
@@ -168,18 +168,18 @@ extension `Image Tests` {
     @Suite
     struct `Image - Image Set` {
         @Test func `image set with two items`() {
-            let imageSet = Image.imageSet(images: [
-                ImageSetItem(url: "image.png", resolution: "1x"),
-                ImageSetItem(url: "image-2x.png", resolution: "2x"),
+            let imageSet = W3C.CSS.Image.imageSet(images: [
+                W3C.CSS.ImageSetItem(url: "image.png", resolution: "1x"),
+                W3C.CSS.ImageSetItem(url: "image-2x.png", resolution: "2x"),
             ])
             #expect(imageSet.description == #"image-set(url("image.png") 1x, url("image-2x.png") 2x)"#)
         }
 
         @Test func `image set with multiple items`() {
-            let imageSetWithManyItems = Image.imageSet(images: [
-                ImageSetItem(url: "small.jpg", resolution: "1x"),
-                ImageSetItem(url: "medium.jpg", resolution: "2x"),
-                ImageSetItem(url: "large.jpg", resolution: "3x"),
+            let imageSetWithManyItems = W3C.CSS.Image.imageSet(images: [
+                W3C.CSS.ImageSetItem(url: "small.jpg", resolution: "1x"),
+                W3C.CSS.ImageSetItem(url: "medium.jpg", resolution: "2x"),
+                W3C.CSS.ImageSetItem(url: "large.jpg", resolution: "3x"),
             ])
             #expect(
                 imageSetWithManyItems.description
@@ -188,7 +188,7 @@ extension `Image Tests` {
         }
 
         @Test func `image set factory method`() {
-            let imageSet = Image.imageSet([
+            let imageSet = W3C.CSS.Image.imageSet([
                 (url: "image.png", resolution: "1x"),
                 (url: "image-2x.png", resolution: "2x"),
             ])
@@ -201,17 +201,17 @@ extension `Image Tests` {
     @Suite
     struct `Image - Paint Worklet` {
         @Test func `paint without arguments`() {
-            let paint = Image.paint(name: "myPaintWorklet")
+            let paint = W3C.CSS.Image.paint(name: "myPaintWorklet")
             #expect(paint.description == "paint(myPaintWorklet)")
         }
 
         @Test func `paint with arguments`() {
-            let paintWithArgs = Image.paint(name: "checkerboard", arguments: ["green", "10px"])
+            let paintWithArgs = W3C.CSS.Image.paint(name: "checkerboard", arguments: ["green", "10px"])
             #expect(paintWithArgs.description == "paint(checkerboard, green, 10px)")
         }
 
         @Test func `paint factory method`() {
-            let paint = Image.paint("checkboard", arguments: ["black", "white", "10px"])
+            let paint = W3C.CSS.Image.paint("checkboard", arguments: ["black", "white", "10px"])
             #expect(paint.description == "paint(checkboard, black, white, 10px)")
         }
     }
@@ -221,7 +221,7 @@ extension `Image Tests` {
     @Suite
     struct `Image - None Value` {
         @Test func `none image renders correctly`() {
-            let none = Image.none
+            let none = W3C.CSS.Image.none
             #expect(none.description == "none")
         }
     }
@@ -231,71 +231,71 @@ extension `Image Tests` {
     @Suite
     struct `Image - Hashable Conformance` {
         @Test func `equal URL images are equal`() {
-            #expect(Image.url("image.jpg") == Image.url("image.jpg"))
+            #expect(W3C.CSS.Image.url("image.jpg") == W3C.CSS.Image.url("image.jpg"))
         }
 
         @Test func `different URL images are not equal`() {
-            #expect(Image.url("image1.jpg") != Image.url("image2.jpg"))
+            #expect(W3C.CSS.Image.url("image1.jpg") != W3C.CSS.Image.url("image2.jpg"))
         }
 
         @Test func `equal gradients are equal`() {
-            let gradient1 = Gradient.linear(
+            let gradient1 = W3C.CSS.Gradient.linear(
                 direction: nil,
                 colorStops: [
-                    Gradient.ColorStop(Color.named(.red)),
-                    Gradient.ColorStop(Color.named(.blue)),
+                    W3C.CSS.Gradient.ColorStop(W3C.CSS.Color.named(.red)),
+                    W3C.CSS.Gradient.ColorStop(W3C.CSS.Color.named(.blue)),
                 ]
             )
-            let gradient2 = Gradient.linear(
+            let gradient2 = W3C.CSS.Gradient.linear(
                 direction: nil,
                 colorStops: [
-                    Gradient.ColorStop(Color.named(.red)),
-                    Gradient.ColorStop(Color.named(.blue)),
+                    W3C.CSS.Gradient.ColorStop(W3C.CSS.Color.named(.red)),
+                    W3C.CSS.Gradient.ColorStop(W3C.CSS.Color.named(.blue)),
                 ]
             )
-            #expect(Image.gradient(gradient1) == Image.gradient(gradient2))
+            #expect(W3C.CSS.Image.gradient(gradient1) == W3C.CSS.Image.gradient(gradient2))
         }
 
         @Test func `different gradients are not equal`() {
-            let gradient1 = Gradient.linear(
+            let gradient1 = W3C.CSS.Gradient.linear(
                 direction: nil,
                 colorStops: [
-                    Gradient.ColorStop(Color.named(.red)),
-                    Gradient.ColorStop(Color.named(.blue)),
+                    W3C.CSS.Gradient.ColorStop(W3C.CSS.Color.named(.red)),
+                    W3C.CSS.Gradient.ColorStop(W3C.CSS.Color.named(.blue)),
                 ]
             )
-            let gradient2 = Gradient.linear(
+            let gradient2 = W3C.CSS.Gradient.linear(
                 direction: .angle(.deg(45)),
                 colorStops: [
-                    Gradient.ColorStop(Color.named(.red)),
-                    Gradient.ColorStop(Color.named(.blue)),
+                    W3C.CSS.Gradient.ColorStop(W3C.CSS.Color.named(.red)),
+                    W3C.CSS.Gradient.ColorStop(W3C.CSS.Color.named(.blue)),
                 ]
             )
-            #expect(Image.gradient(gradient1) != Image.gradient(gradient2))
+            #expect(W3C.CSS.Image.gradient(gradient1) != W3C.CSS.Image.gradient(gradient2))
         }
 
         @Test func `equal paint worklets are equal`() {
-            #expect(Image.paint(name: "worklet1") == Image.paint(name: "worklet1"))
+            #expect(W3C.CSS.Image.paint(name: "worklet1") == W3C.CSS.Image.paint(name: "worklet1"))
         }
 
         @Test func `different paint worklets are not equal`() {
-            #expect(Image.paint(name: "worklet1") != Image.paint(name: "worklet2"))
+            #expect(W3C.CSS.Image.paint(name: "worklet1") != W3C.CSS.Image.paint(name: "worklet2"))
         }
 
         @Test func `different types are not equal`() {
-            #expect(Image.url("image.jpg") != Image.none)
-            let gradient = Gradient.linear(
+            #expect(W3C.CSS.Image.url("image.jpg") != W3C.CSS.Image.none)
+            let gradient = W3C.CSS.Gradient.linear(
                 direction: nil,
                 colorStops: [
-                    Gradient.ColorStop(Color.named(.red)),
-                    Gradient.ColorStop(Color.named(.blue)),
+                    W3C.CSS.Gradient.ColorStop(W3C.CSS.Color.named(.red)),
+                    W3C.CSS.Gradient.ColorStop(W3C.CSS.Color.named(.blue)),
                 ]
             )
-            #expect(Image.gradient(gradient) != Image.url("gradient.png"))
+            #expect(W3C.CSS.Image.gradient(gradient) != W3C.CSS.Image.url("gradient.png"))
         }
 
         @Test func `none values are equal`() {
-            #expect(Image.none == Image.none)
+            #expect(W3C.CSS.Image.none == W3C.CSS.Image.none)
         }
     }
 }
@@ -304,18 +304,18 @@ extension `Image Tests` {
     @Suite
     struct `Image - CSS Property Usage` {
         @Test func `image renders correctly in background-image property`() {
-            let backgroundImage = "background-image: \(Image.url("banner.jpg"))"
+            let backgroundImage = "background-image: \(W3C.CSS.Image.url("banner.jpg"))"
             #expect(backgroundImage == #"background-image: url("banner.jpg")"#)
         }
 
         @Test func `image renders correctly in border-image property`() {
             let borderImage =
-                "border-image: \(Image.linearGradient([Color.named(.red), Color.named(.blue)]))"
+                "border-image: \(W3C.CSS.Image.linearGradient([W3C.CSS.Color.named(.red), W3C.CSS.Color.named(.blue)]))"
             #expect(borderImage == "border-image: linear-gradient(red, blue)")
         }
 
         @Test func `image renders correctly in list-style-image property`() {
-            let listStyleImage = "list-style-image: \(Image.url("bullet.png"))"
+            let listStyleImage = "list-style-image: \(W3C.CSS.Image.url("bullet.png"))"
             #expect(listStyleImage == #"list-style-image: url("bullet.png")"#)
         }
     }
@@ -325,28 +325,28 @@ extension `Image Tests` {
     @Suite
     struct `Image - Edge Cases` {
         @Test func `empty URL string`() {
-            let image = Image.url("")
+            let image = W3C.CSS.Image.url("")
             #expect(image.description == #"url("")"#)
         }
 
         @Test func `URL with special characters`() {
-            let image = Image.url("path/to/image with spaces.jpg")
+            let image = W3C.CSS.Image.url("path/to/image with spaces.jpg")
             #expect(image.description == #"url("path/to/image with spaces.jpg")"#)
         }
 
         @Test func `paint worklet with no arguments array`() {
-            let paint = Image.paint(name: "simple")
+            let paint = W3C.CSS.Image.paint(name: "simple")
             #expect(paint.description == "paint(simple)")
         }
 
         @Test func `paint worklet with empty arguments array`() {
-            let paint = Image.paint(name: "simple", arguments: [])
+            let paint = W3C.CSS.Image.paint(name: "simple", arguments: [])
             #expect(paint.description == "paint(simple)")
         }
 
         @Test func `cross fade with 0 percent`() {
-            let crossFade = Image.crossFade(
-                percentage: Percentage(0),
+            let crossFade = W3C.CSS.Image.crossFade(
+                percentage: W3C.CSS.Percentage(0),
                 from: .url("old.jpg"),
                 to: .url("new.jpg")
             )
@@ -354,8 +354,8 @@ extension `Image Tests` {
         }
 
         @Test func `cross fade with 100 percent`() {
-            let crossFade = Image.crossFade(
-                percentage: Percentage(100),
+            let crossFade = W3C.CSS.Image.crossFade(
+                percentage: W3C.CSS.Percentage(100),
                 from: .url("old.jpg"),
                 to: .url("new.jpg")
             )
@@ -370,25 +370,25 @@ extension `Performance Tests` {
         @Test(.timeLimit(.minutes(1)))
         func `URL image creation 100K times`() {
             (0..<100_000).forEach { i in
-                _ = Image.url(W3C.CSSOM.Url("image\(i).jpg"))
+                _ = W3C.CSS.Image.url(W3C.CSSOM.Url("image\(i).jpg"))
             }
         }
 
         @Test(.timeLimit(.minutes(1)))
         func `gradient image creation 10K times`() {
             for _ in 0..<10_000 {
-                _ = Image.linearGradient([
-                    Color.named(.red),
-                    Color.named(.blue),
+                _ = W3C.CSS.Image.linearGradient([
+                    W3C.CSS.Color.named(.red),
+                    W3C.CSS.Color.named(.blue),
                 ])
             }
         }
 
         @Test(.timeLimit(.minutes(1)))
         func `image comparison 100K times`() {
-            let image1 = Image.url(W3C.CSSOM.Url("test.jpg"))
+            let image1 = W3C.CSS.Image.url(W3C.CSSOM.Url("test.jpg"))
             (0..<100_000).forEach { i in
-                _ = image1 == Image.url(W3C.CSSOM.Url("test\(i % 10).jpg"))
+                _ = image1 == W3C.CSS.Image.url(W3C.CSSOM.Url("test\(i % 10).jpg"))
             }
         }
     }

@@ -1,4 +1,6 @@
 import Testing
+public import W3C
+public import W3C_CSS_Shared
 
 @testable import W3C_CSS_Values
 
@@ -18,12 +20,12 @@ extension `Angle Tests` {
             value: Double,
             expected: String
         ) {
-            let angle = Angle.deg(value)
+            let angle = W3C.CSS.Angle.deg(value)
             #expect(angle.description == expected)
         }
 
         @Test func `degrees alternative constructor renders correctly`() {
-            let angle = Angle.degrees(45)
+            let angle = W3C.CSS.Angle.degrees(45)
             #expect(angle.description == "45deg")
         }
     }
@@ -42,12 +44,12 @@ extension `Angle Tests` {
             value: Double,
             expected: String
         ) {
-            let angle = Angle.rad(value)
+            let angle = W3C.CSS.Angle.rad(value)
             #expect(angle.description == expected)
         }
 
         @Test func `radians alternative constructor renders correctly`() {
-            let angle = Angle.radians(1.5708)
+            let angle = W3C.CSS.Angle.radians(1.5708)
             #expect(angle.description == "1.5708rad")
         }
     }
@@ -66,12 +68,12 @@ extension `Angle Tests` {
             value: Double,
             expected: String
         ) {
-            let angle = Angle.grad(value)
+            let angle = W3C.CSS.Angle.grad(value)
             #expect(angle.description == expected)
         }
 
         @Test func `gradians alternative constructor renders correctly`() {
-            let angle = Angle.gradians(100)
+            let angle = W3C.CSS.Angle.gradians(100)
             #expect(angle.description == "100grad")
         }
     }
@@ -90,7 +92,7 @@ extension `Angle Tests` {
             value: Double,
             expected: String
         ) {
-            let angle = Angle.turn(value)
+            let angle = W3C.CSS.Angle.turn(value)
             #expect(angle.description == expected)
         }
     }
@@ -100,7 +102,7 @@ extension `Angle Tests` {
     @Suite
     struct `Angle - Integer Literal` {
         @Test func `integer literal creates degree angle`() {
-            let angle: Angle = 90
+            let angle: W3C.CSS.Angle = 90
             #expect(angle.description == "90deg")
 
             if case .deg(let value) = angle {
@@ -116,7 +118,7 @@ extension `Angle Tests` {
     @Suite
     struct `Angle - Float Literal` {
         @Test func `float literal creates degree angle`() {
-            let angle: Angle = 45.5
+            let angle: W3C.CSS.Angle = 45.5
             #expect(angle.description == "45.5deg")
 
             if case .deg(let value) = angle {
@@ -132,32 +134,32 @@ extension `Angle Tests` {
     @Suite
     struct `Angle - Hashable Conformance` {
         @Test func `equal degree values are equal`() {
-            let deg1 = Angle.deg(45)
-            let deg2 = Angle.deg(45)
+            let deg1 = W3C.CSS.Angle.deg(45)
+            let deg2 = W3C.CSS.Angle.deg(45)
             #expect(deg1 == deg2)
         }
 
         @Test func `different degree values are not equal`() {
-            let deg1 = Angle.deg(45)
-            let deg3 = Angle.deg(90)
+            let deg1 = W3C.CSS.Angle.deg(45)
+            let deg3 = W3C.CSS.Angle.deg(90)
             #expect(deg1 != deg3)
         }
 
         @Test func `equal radian values are equal`() {
-            let rad1 = Angle.rad(1.5708)
-            let rad2 = Angle.rad(1.5708)
+            let rad1 = W3C.CSS.Angle.rad(1.5708)
+            let rad2 = W3C.CSS.Angle.rad(1.5708)
             #expect(rad1 == rad2)
         }
 
         @Test func `different units are not equal even if equivalent`() {
-            let rad1 = Angle.rad(1.5708)
-            let deg1 = Angle.deg(45)
+            let rad1 = W3C.CSS.Angle.rad(1.5708)
+            let deg1 = W3C.CSS.Angle.deg(45)
             #expect(rad1 != deg1)
         }
 
         @Test func `literal equals degree equivalent`() {
-            let literal: Angle = 45
-            let deg = Angle.deg(45)
+            let literal: W3C.CSS.Angle = 45
+            let deg = W3C.CSS.Angle.deg(45)
             #expect(literal == deg)
         }
     }
@@ -167,22 +169,22 @@ extension `Angle Tests` {
     @Suite
     struct `Angle - CSS Property Usage` {
         @Test func `angle renders correctly in transform rotate property`() {
-            let transform = "transform: rotate(\(Angle.deg(45)))"
+            let transform = "transform: rotate(\(W3C.CSS.Angle.deg(45)))"
             #expect(transform == "transform: rotate(45deg)")
         }
 
         @Test func `angle renders correctly in gradient property`() {
-            let gradient = "linear-gradient(\(Angle.deg(90)), blue, red)"
+            let gradient = "linear-gradient(\(W3C.CSS.Angle.deg(90)), blue, red)"
             #expect(gradient == "linear-gradient(90deg, blue, red)")
         }
 
         @Test func `radian angle renders correctly in transform property`() {
-            let transform = "transform: rotate(\(Angle.rad(1.5708)))"
+            let transform = "transform: rotate(\(W3C.CSS.Angle.rad(1.5708)))"
             #expect(transform == "transform: rotate(1.5708rad)")
         }
 
         @Test func `turn angle renders correctly in transform property`() {
-            let transform = "transform: rotate(\(Angle.turn(0.25)))"
+            let transform = "transform: rotate(\(W3C.CSS.Angle.turn(0.25)))"
             #expect(transform == "transform: rotate(0.25turn)")
         }
     }
@@ -192,32 +194,32 @@ extension `Angle Tests` {
     @Suite
     struct `Angle - Edge Cases` {
         @Test func `zero angle renders correctly`() {
-            #expect(Angle.deg(0).description == "0deg")
-            #expect(Angle.rad(0).description == "0rad")
-            #expect(Angle.grad(0).description == "0grad")
-            #expect(Angle.turn(0).description == "0turn")
+            #expect(W3C.CSS.Angle.deg(0).description == "0deg")
+            #expect(W3C.CSS.Angle.rad(0).description == "0rad")
+            #expect(W3C.CSS.Angle.grad(0).description == "0grad")
+            #expect(W3C.CSS.Angle.turn(0).description == "0turn")
         }
 
         @Test func `negative angles render correctly`() {
-            #expect(Angle.deg(-90).description == "-90deg")
-            #expect(Angle.rad(-1.5708).description == "-1.5708rad")
-            #expect(Angle.grad(-50).description == "-50grad")
-            #expect(Angle.turn(-0.5).description == "-0.5turn")
+            #expect(W3C.CSS.Angle.deg(-90).description == "-90deg")
+            #expect(W3C.CSS.Angle.rad(-1.5708).description == "-1.5708rad")
+            #expect(W3C.CSS.Angle.grad(-50).description == "-50grad")
+            #expect(W3C.CSS.Angle.turn(-0.5).description == "-0.5turn")
         }
 
         @Test func `very small angles preserve precision`() {
-            #expect(Angle.deg(0.001).description == "0.001deg")
-            #expect(Angle.rad(0.0001).description == "0.0001rad")
+            #expect(W3C.CSS.Angle.deg(0.001).description == "0.001deg")
+            #expect(W3C.CSS.Angle.rad(0.0001).description == "0.0001rad")
         }
 
         @Test func `very large angles render correctly`() {
-            #expect(Angle.deg(720).description == "720deg")
-            #expect(Angle.turn(10).description == "10turn")
+            #expect(W3C.CSS.Angle.deg(720).description == "720deg")
+            #expect(W3C.CSS.Angle.turn(10).description == "10turn")
         }
 
         @Test func `whole number decimals render without fractional part`() {
-            #expect(Angle.deg(90.0).description == "90deg")
-            #expect(Angle.turn(1.0).description == "1turn")
+            #expect(W3C.CSS.Angle.deg(90.0).description == "90deg")
+            #expect(W3C.CSS.Angle.turn(1.0).description == "1turn")
         }
     }
 }
@@ -228,15 +230,15 @@ extension `Performance Tests` {
         @Test(.timeLimit(.minutes(1)))
         func `angle creation 100K times`() {
             (0..<100_000).forEach { i in
-                _ = Angle.deg(Double(i))
+                _ = W3C.CSS.Angle.deg(Double(i))
             }
         }
 
         @Test(.timeLimit(.minutes(1)))
         func `angle comparison 100K times`() {
-            let angle1 = Angle.deg(45)
+            let angle1 = W3C.CSS.Angle.deg(45)
             (0..<100_000).forEach { i in
-                _ = Angle.deg(Double(i)) == angle1
+                _ = W3C.CSS.Angle.deg(Double(i)) == angle1
             }
         }
 
@@ -244,10 +246,10 @@ extension `Performance Tests` {
         func `angle unit variations 100K times`() {
             (0..<100_000).forEach { i in
                 let d = Double(i)
-                _ = Angle.deg(d)
-                _ = Angle.rad(d)
-                _ = Angle.grad(d)
-                _ = Angle.turn(d)
+                _ = W3C.CSS.Angle.deg(d)
+                _ = W3C.CSS.Angle.rad(d)
+                _ = W3C.CSS.Angle.grad(d)
+                _ = W3C.CSS.Angle.turn(d)
             }
         }
     }

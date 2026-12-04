@@ -13,7 +13,7 @@ extension W3C.CSS {
 extension W3C.CSS.Rule {
     public static func style(
         _ selectors: W3C.CSS.Selector.List,
-        _ declarations: [Declaration],
+        _ declarations: [W3C.CSS.Declaration],
         rules: [W3C.CSS.Rule] = []
     ) -> Self {
         .style(.init(selectors, declarations, rules: rules))
@@ -21,7 +21,7 @@ extension W3C.CSS.Rule {
 
     public static func style(
         _ selector: W3C.CSS.Selector,
-        _ declarations: [Declaration],
+        _ declarations: [W3C.CSS.Declaration],
         rules: [W3C.CSS.Rule] = []
     ) -> Self {
         .style(.init([selector], declarations, rules: rules))

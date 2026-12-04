@@ -1,8 +1,8 @@
-import W3C_CSS_Shared
+public import W3C_CSS_Shared
 
-extension BasicShape {
-    public enum ShapeRadius: Sendable, Hashable, LengthPercentageConvertible {
-        case lengthPercentage(LengthPercentage)
+extension W3C.CSS.BasicShape {
+    public enum ShapeRadius: Sendable, Hashable, W3C.CSS.LengthPercentageConvertible {
+        case lengthPercentage(W3C.CSS.LengthPercentage)
 
         case closestSide
 

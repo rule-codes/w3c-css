@@ -1,4 +1,6 @@
 import Testing
+public import W3C
+public import W3C_CSS_Shared
 
 @testable import W3C_CSS_Fonts
 
@@ -8,14 +10,14 @@ extension `GenericFamily Tests` {
     @Suite
     struct `GenericFamily - Traditional Families` {
         @Test(arguments: [
-            (GenericFamily.serif, "serif"),
+            (W3C.CSS.GenericFamily.serif, "serif"),
             (.sansSerif, "sans-serif"),
             (.monospace, "monospace"),
             (.cursive, "cursive"),
             (.fantasy, "fantasy"),
         ])
         func `traditional generic families have correct raw values`(
-            family: GenericFamily,
+            family: W3C.CSS.GenericFamily,
             expected: String
         ) {
             #expect(family.rawValue == expected)
@@ -28,14 +30,14 @@ extension `GenericFamily Tests` {
     @Suite
     struct `GenericFamily - UI-Related Families` {
         @Test(arguments: [
-            (GenericFamily.systemUi, "system-ui"),
+            (W3C.CSS.GenericFamily.systemUi, "system-ui"),
             (.uiSerif, "ui-serif"),
             (.uiSansSerif, "ui-sans-serif"),
             (.uiMonospace, "ui-monospace"),
             (.uiRounded, "ui-rounded"),
         ])
         func `UI-related generic families have correct raw values`(
-            family: GenericFamily,
+            family: W3C.CSS.GenericFamily,
             expected: String
         ) {
             #expect(family.rawValue == expected)
@@ -48,12 +50,12 @@ extension `GenericFamily Tests` {
     @Suite
     struct `GenericFamily - Special Purpose Families` {
         @Test(arguments: [
-            (GenericFamily.math, "math"),
+            (W3C.CSS.GenericFamily.math, "math"),
             (.emoji, "emoji"),
             (.fangsong, "fangsong"),
         ])
         func `special purpose generic families have correct raw values`(
-            family: GenericFamily,
+            family: W3C.CSS.GenericFamily,
             expected: String
         ) {
             #expect(family.rawValue == expected)
@@ -66,14 +68,14 @@ extension `GenericFamily Tests` {
     @Suite
     struct `GenericFamily - Hashable Conformance` {
         @Test func `equal generic families are equal`() {
-            let family1 = GenericFamily.sansSerif
-            let family2 = GenericFamily.sansSerif
+            let family1 = W3C.CSS.GenericFamily.sansSerif
+            let family2 = W3C.CSS.GenericFamily.sansSerif
             #expect(family1 == family2)
         }
 
         @Test func `different generic families are not equal`() {
-            let sansSerif = GenericFamily.sansSerif
-            let monospace = GenericFamily.monospace
+            let sansSerif = W3C.CSS.GenericFamily.sansSerif
+            let monospace = W3C.CSS.GenericFamily.monospace
             #expect(sansSerif != monospace)
         }
     }
@@ -83,19 +85,19 @@ extension `GenericFamily Tests` {
     @Suite
     struct `GenericFamily - RawRepresentable Conformance` {
         @Test(arguments: [
-            ("serif", GenericFamily.serif),
+            ("serif", W3C.CSS.GenericFamily.serif),
             ("sans-serif", .sansSerif),
             ("monospace", .monospace),
             ("system-ui", .systemUi),
             ("ui-serif", .uiSerif),
             ("math", .math),
         ])
-        func `generic family can be created from raw value`(rawValue: String, expected: GenericFamily) {
-            #expect(GenericFamily(rawValue: rawValue) == expected)
+        func `generic family can be created from raw value`(rawValue: String, expected: W3C.CSS.GenericFamily) {
+            #expect(W3C.CSS.GenericFamily(rawValue: rawValue) == expected)
         }
 
         @Test func `invalid raw value returns nil`() {
-            #expect(GenericFamily(rawValue: "invalid") == nil)
+            #expect(W3C.CSS.GenericFamily(rawValue: "invalid") == nil)
         }
     }
 }
@@ -105,37 +107,37 @@ extension `GenericFamily Tests` {
     struct `GenericFamily - CSS Specification` {
         @Test func `traditional families match CSS specification`() {
 
-            #expect(GenericFamily.serif.description == "serif")
+            #expect(W3C.CSS.GenericFamily.serif.description == "serif")
 
-            #expect(GenericFamily.sansSerif.description == "sans-serif")
+            #expect(W3C.CSS.GenericFamily.sansSerif.description == "sans-serif")
 
-            #expect(GenericFamily.monospace.description == "monospace")
+            #expect(W3C.CSS.GenericFamily.monospace.description == "monospace")
 
-            #expect(GenericFamily.cursive.description == "cursive")
+            #expect(W3C.CSS.GenericFamily.cursive.description == "cursive")
 
-            #expect(GenericFamily.fantasy.description == "fantasy")
+            #expect(W3C.CSS.GenericFamily.fantasy.description == "fantasy")
         }
 
         @Test func `UI families match CSS specification`() {
 
-            #expect(GenericFamily.systemUi.description == "system-ui")
+            #expect(W3C.CSS.GenericFamily.systemUi.description == "system-ui")
 
-            #expect(GenericFamily.uiSerif.description == "ui-serif")
+            #expect(W3C.CSS.GenericFamily.uiSerif.description == "ui-serif")
 
-            #expect(GenericFamily.uiSansSerif.description == "ui-sans-serif")
+            #expect(W3C.CSS.GenericFamily.uiSansSerif.description == "ui-sans-serif")
 
-            #expect(GenericFamily.uiMonospace.description == "ui-monospace")
+            #expect(W3C.CSS.GenericFamily.uiMonospace.description == "ui-monospace")
 
-            #expect(GenericFamily.uiRounded.description == "ui-rounded")
+            #expect(W3C.CSS.GenericFamily.uiRounded.description == "ui-rounded")
         }
 
         @Test func `special purpose families match CSS specification`() {
 
-            #expect(GenericFamily.math.description == "math")
+            #expect(W3C.CSS.GenericFamily.math.description == "math")
 
-            #expect(GenericFamily.emoji.description == "emoji")
+            #expect(W3C.CSS.GenericFamily.emoji.description == "emoji")
 
-            #expect(GenericFamily.fangsong.description == "fangsong")
+            #expect(W3C.CSS.GenericFamily.fangsong.description == "fangsong")
         }
     }
 }
@@ -144,22 +146,22 @@ extension `GenericFamily Tests` {
     @Suite
     struct `GenericFamily - CSS Property Usage` {
         @Test func `single generic family in font-family property`() {
-            let monoFont = "font-family: \(GenericFamily.monospace)"
+            let monoFont = "font-family: \(W3C.CSS.GenericFamily.monospace)"
             #expect(monoFont == "font-family: monospace")
         }
 
         @Test func `generic family as fallback in font-family property`() {
-            let fontsWithFallback = "font-family: 'Helvetica Neue', \(GenericFamily.sansSerif)"
+            let fontsWithFallback = "font-family: 'Helvetica Neue', \(W3C.CSS.GenericFamily.sansSerif)"
             #expect(fontsWithFallback == "font-family: 'Helvetica Neue', sans-serif")
         }
 
         @Test func `multiple generic families in font-family property`() {
-            let multipleFonts = "font-family: \(GenericFamily.uiSansSerif), \(GenericFamily.sansSerif)"
+            let multipleFonts = "font-family: \(W3C.CSS.GenericFamily.uiSansSerif), \(W3C.CSS.GenericFamily.sansSerif)"
             #expect(multipleFonts == "font-family: ui-sans-serif, sans-serif")
         }
 
         @Test func `system UI font stack`() {
-            let systemStack = "font-family: \(GenericFamily.systemUi), \(GenericFamily.sansSerif)"
+            let systemStack = "font-family: \(W3C.CSS.GenericFamily.systemUi), \(W3C.CSS.GenericFamily.sansSerif)"
             #expect(systemStack == "font-family: system-ui, sans-serif")
         }
     }
@@ -169,7 +171,7 @@ extension `GenericFamily Tests` {
     @Suite
     struct `GenericFamily - Edge Cases` {
         @Test func `all traditional families are distinct`() {
-            let traditionalFamilies: [GenericFamily] = [
+            let traditionalFamilies: [W3C.CSS.GenericFamily] = [
                 .serif, .sansSerif, .monospace, .cursive, .fantasy,
             ]
             for i in traditionalFamilies.indices {
@@ -180,7 +182,7 @@ extension `GenericFamily Tests` {
         }
 
         @Test func `all UI families are distinct`() {
-            let uiFamilies: [GenericFamily] = [
+            let uiFamilies: [W3C.CSS.GenericFamily] = [
                 .systemUi, .uiSerif, .uiSansSerif, .uiMonospace, .uiRounded,
             ]
             for i in uiFamilies.indices {
@@ -191,7 +193,7 @@ extension `GenericFamily Tests` {
         }
 
         @Test func `all special purpose families are distinct`() {
-            let specialFamilies: [GenericFamily] = [.math, .emoji, .fangsong]
+            let specialFamilies: [W3C.CSS.GenericFamily] = [.math, .emoji, .fangsong]
             for i in specialFamilies.indices {
                 for j in specialFamilies.indices where i != j {
                     #expect(specialFamilies[i] != specialFamilies[j])
@@ -200,7 +202,7 @@ extension `GenericFamily Tests` {
         }
 
         @Test func `raw values contain no uppercase characters`() {
-            let allFamilies: [GenericFamily] = [
+            let allFamilies: [W3C.CSS.GenericFamily] = [
                 .serif, .sansSerif, .monospace, .cursive, .fantasy,
                 .systemUi, .uiSerif, .uiSansSerif, .uiMonospace, .uiRounded,
                 .math, .emoji, .fangsong,
@@ -217,19 +219,19 @@ extension `GenericFamily Tests` {
     struct `GenericFamily - Common Font Stacks` {
         @Test func `modern system font stack`() {
 
-            let modernStack = "\(GenericFamily.systemUi), \(GenericFamily.sansSerif)"
+            let modernStack = "\(W3C.CSS.GenericFamily.systemUi), \(W3C.CSS.GenericFamily.sansSerif)"
             #expect(modernStack == "system-ui, sans-serif")
         }
 
         @Test func `monospace code font stack`() {
 
-            let codeStack = "\(GenericFamily.uiMonospace), \(GenericFamily.monospace)"
+            let codeStack = "\(W3C.CSS.GenericFamily.uiMonospace), \(W3C.CSS.GenericFamily.monospace)"
             #expect(codeStack == "ui-monospace, monospace")
         }
 
         @Test func `serif reading font stack`() {
 
-            let serifStack = "\(GenericFamily.uiSerif), \(GenericFamily.serif)"
+            let serifStack = "\(W3C.CSS.GenericFamily.uiSerif), \(W3C.CSS.GenericFamily.serif)"
             #expect(serifStack == "ui-serif, serif")
         }
     }
@@ -240,7 +242,7 @@ extension `Performance Tests` {
     struct `GenericFamily - Performance` {
         @Test(.timeLimit(.minutes(1)))
         func `generic family raw value access 100K times`() {
-            let families: [GenericFamily] = [
+            let families: [W3C.CSS.GenericFamily] = [
                 .serif, .sansSerif, .monospace, .systemUi, .math,
             ]
             (0..<100_000).forEach { i in
@@ -250,7 +252,7 @@ extension `Performance Tests` {
 
         @Test(.timeLimit(.minutes(1)))
         func `generic family description generation 100K times`() {
-            let family = GenericFamily.sansSerif
+            let family = W3C.CSS.GenericFamily.sansSerif
             for _ in 0..<100_000 {
                 _ = family.description
             }
@@ -258,8 +260,8 @@ extension `Performance Tests` {
 
         @Test(.timeLimit(.minutes(1)))
         func `generic family comparison 100K times`() {
-            let sansSerif = GenericFamily.sansSerif
-            let families: [GenericFamily] = [
+            let sansSerif = W3C.CSS.GenericFamily.sansSerif
+            let families: [W3C.CSS.GenericFamily] = [
                 .serif, .sansSerif, .monospace, .systemUi, .math,
             ]
             (0..<100_000).forEach { i in

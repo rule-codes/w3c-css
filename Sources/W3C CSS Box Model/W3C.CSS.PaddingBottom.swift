@@ -1,0 +1,35 @@
+public import W3C_CSS_Shared
+public import W3C_CSS_Values
+
+extension W3C.CSS {
+    public enum PaddingBottom: Property, LengthPercentageConvertible {
+
+        case lengthPercentage(LengthPercentage)
+
+        case global(Global)
+    }
+}
+
+extension W3C.CSS.PaddingBottom {
+    public static let property: String = "padding-bottom"
+}
+
+extension W3C.CSS.PaddingBottom: CustomStringConvertible {
+
+    public var description: String {
+        switch self {
+        case .lengthPercentage(let lengthPercentage):
+            return lengthPercentage.description
+
+        case .global(let global):
+            return global.description
+        }
+    }
+}
+
+extension W3C.CSS.PaddingBottom: ExpressibleByFloatLiteral {
+
+    public init(floatLiteral value: Double) {
+        self = .lengthPercentage(.px(value))
+    }
+}

@@ -1,7 +1,7 @@
 public import W3C_CSS_Shared
 public import W3C_CSS_Values
 
-extension Rotate {
+extension W3C.CSS.Rotate {
     public enum Axis: String, Sendable, Hashable {
 
         case x

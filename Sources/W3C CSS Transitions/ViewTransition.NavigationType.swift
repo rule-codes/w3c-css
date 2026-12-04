@@ -1,8 +1,8 @@
-import W3C_CSS_Shared
+public import W3C_CSS_Shared
 public import W3C_CSS_Syntax
 import W3C_CSS_Values
 
-extension ViewTransition {
+extension W3C.CSS.ViewTransition {
     public enum NavigationType: String, Hashable, Sendable {
 
         case auto

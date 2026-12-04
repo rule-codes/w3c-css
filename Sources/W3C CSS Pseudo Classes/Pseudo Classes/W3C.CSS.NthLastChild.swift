@@ -1,0 +1,22 @@
+public import W3C
+public import W3C_CSS_Shared
+extension W3C.CSS {
+    public struct NthLastChild: CSSPseudoClass {
+        public let description: String
+
+        public init(_ n: Int) {
+            self.description = ":nth-last-child(\(n))"
+        }
+
+        public init(formula: String) {
+            self.description = ":nth-last-child(\(formula))"
+        }
+    }
+}
+
+extension W3C.CSS.NthLastChild {
+
+    public static let odd = W3C.CSS.NthLastChild(formula: "odd")
+
+    public static let even = W3C.CSS.NthLastChild(formula: "even")
+}

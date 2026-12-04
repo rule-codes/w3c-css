@@ -1,0 +1,88 @@
+public import W3C_CSS_Shared
+import W3C_CSS_Values
+
+extension W3C.CSS {
+    public enum MaskRepeat: Property {
+
+        case single(RepeatStyle)
+
+        case twoValue(RepeatStyle, RepeatStyle)
+
+        case multiple([MaskRepeat])
+
+        case global(Global)
+
+        public init(_ style: RepeatStyle) {
+            self = .single(style)
+        }
+
+        public init(_ horizontal: RepeatStyle, _ vertical: RepeatStyle) {
+            self = .twoValue(horizontal, vertical)
+        }
+
+        public init(_ repeats: [MaskRepeat]) {
+            self =
+                if repeats.count == 1 {
+                    repeats[0]
+                } else {
+                    .multiple(repeats)
+                }
+        }
+    }
+}
+
+extension W3C.CSS.MaskRepeat {
+    public static let property: String = "mask-repeat"
+
+}
+
+extension W3C.CSS.MaskRepeat: CustomStringConvertible {
+
+    public var description: String {
+        switch self {
+        case .single(let style):
+            return style.rawValue
+
+        case .twoValue(let horizontal, let vertical):
+
+            return if horizontal == .repeat && vertical == .noRepeat {
+                RepeatStyle.repeatX.rawValue
+            } else if horizontal == .noRepeat && vertical == .repeat {
+                RepeatStyle.repeatY.rawValue
+            } else {
+                "\(horizontal.rawValue) \(vertical.rawValue)"
+            }
+
+        case .multiple(let repeats):
+            return repeats.map { $0.description }.joined(separator: ", ")
+
+        case .global(let global):
+            return global.description
+        }
+    }
+}
+
+extension W3C.CSS.MaskRepeat {
+
+    public static let `default` = W3C.CSS.MaskRepeat(.repeat)
+
+    public static let `repeat` = W3C.CSS.MaskRepeat(.repeat)
+
+    public static let noRepeat = W3C.CSS.MaskRepeat(.noRepeat)
+
+    public static let repeatX = W3C.CSS.MaskRepeat(.repeatX)
+
+    public static let repeatY = W3C.CSS.MaskRepeat(.repeatY)
+
+    public static let space = W3C.CSS.MaskRepeat(.space)
+
+    public static let round = W3C.CSS.MaskRepeat(.round)
+
+    public static func values(_ repeats: [W3C.CSS.MaskRepeat]) -> W3C.CSS.MaskRepeat {
+        W3C.CSS.MaskRepeat(repeats)
+    }
+
+    public static func values(_ repeats: W3C.CSS.MaskRepeat...) -> W3C.CSS.MaskRepeat {
+        values(repeats)
+    }
+}

@@ -1,42 +1,44 @@
+public import W3C
+public import W3C_CSS_Shared
 public import W3C_CSS_Values
 
-extension Color {
+extension W3C.CSS.Color.Property {
 
     public struct Safe {}
 }
 
-extension Color.Safe {
+extension W3C.CSS.Color.Property.Safe {
 
-    public static func rgb(_ red: Int, _ green: Int, _ blue: Int) -> Color {
-        return Color.validatedRGB(red, green, blue)
+    public static func rgb(_ red: Int, _ green: Int, _ blue: Int) -> W3C.CSS.Color.Property {
+        return W3C.CSS.Color.Property.validatedRGB(red, green, blue)
     }
 
-    public static func rgba(_ red: Int, _ green: Int, _ blue: Int, _ alpha: Double) -> Color {
-        return Color.validatedRGBA(red, green, blue, alpha)
+    public static func rgba(_ red: Int, _ green: Int, _ blue: Int, _ alpha: Double) -> W3C.CSS.Color.Property {
+        return W3C.CSS.Color.Property.validatedRGBA(red, green, blue, alpha)
     }
 
-    public static func hsl(_ hue: Hue, _ saturation: Double, _ lightness: Double) -> Color {
-        return Color.validatedHSL(hue, saturation, lightness)
+    public static func hsl(_ hue: W3C.CSS.Hue, _ saturation: Double, _ lightness: Double) -> W3C.CSS.Color.Property {
+        return W3C.CSS.Color.Property.validatedHSL(hue, saturation, lightness)
     }
 
     public static func hsla(
-        _ hue: Hue,
+        _ hue: W3C.CSS.Hue,
         _ saturation: Double,
         _ lightness: Double,
         _ alpha: Double
-    ) -> Color {
-        return Color.validatedHSLA(hue, saturation, lightness, alpha)
+    ) -> W3C.CSS.Color.Property {
+        return W3C.CSS.Color.Property.validatedHSLA(hue, saturation, lightness, alpha)
     }
 
-    public static func hwb(_ hue: Hue, _ whiteness: Double, _ blackness: Double) -> Color {
-        return Color.validatedHWB(hue, whiteness, blackness)
+    public static func hwb(_ hue: W3C.CSS.Hue, _ whiteness: Double, _ blackness: Double) -> W3C.CSS.Color.Property {
+        return W3C.CSS.Color.Property.validatedHWB(hue, whiteness, blackness)
     }
 
     public static func oklch(
         _ lightness: Double,
         _ chroma: Double,
         _ hue: Double
-    ) -> Color {
-        return Color.validatedOklch(lightness, chroma, hue)
+    ) -> W3C.CSS.Color.Property {
+        return W3C.CSS.Color.Property.validatedOklch(lightness, chroma, hue)
     }
 }

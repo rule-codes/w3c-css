@@ -6,6 +6,6 @@ import W3C_CSS_Variables
 
 @Suite struct `Image Variable Tests` {
     @Test func `an image is read from a custom property`() {
-        #expect(Image.variable("seal").description == "var(--seal)")
+        #expect(W3C.CSS.Image.variable("seal").description == "var(--seal)")
     }
 }

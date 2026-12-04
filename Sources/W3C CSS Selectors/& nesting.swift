@@ -1,17 +1,20 @@
-import W3C_CSS_Shared
+public import W3C
+public import W3C_CSS_Shared
 
-public struct NestingSelector: Sendable, Hashable {
+extension W3C.CSS {
+    public struct NestingSelector: Sendable, Hashable {
 
-    public init() {}
+        public init() {}
 
+    }
 }
 
-extension NestingSelector {
+extension W3C.CSS.NestingSelector {
 
-    public static let nesting = NestingSelector()
+    public static let nesting = W3C.CSS.NestingSelector()
 }
 
-extension NestingSelector: CustomStringConvertible {
+extension W3C.CSS.NestingSelector: CustomStringConvertible {
 
     public var description: String {
         return "&"

@@ -16,16 +16,16 @@ extension W3C.CSS.Variable {
     }
 }
 
-extension W3C.CSS.Variable.Assignment: Property {
+extension W3C.CSS.Variable.Assignment: W3C.CSS.Property {
 
     /// A custom property has no fixed name; the declaration takes it from the variable.
     public static var property: String { "--" }
 
-    public var declaration: Declaration {
-        Declaration(name: .init(variable.name), value: description)
+    public var declaration: W3C.CSS.Declaration {
+        W3C.CSS.Declaration(name: .init(variable.name), value: description)
     }
 
-    public static func global(_ global: Global) -> Self {
+    public static func global(_ global: W3C.CSS.Global) -> Self {
         Self(W3C.CSS.Variable(""), description: global.description)
     }
 }
@@ -39,7 +39,7 @@ extension W3C.CSS.Variable where Value: CustomStringConvertible {
 
 extension W3C.CSS.Variable {
     /// This custom property set to a CSS-wide keyword or to another custom property's value.
-    public func assignment(_ global: Global) -> Assignment {
+    public func assignment(_ global: W3C.CSS.Global) -> Assignment {
         Assignment(self, description: global.description)
     }
 }

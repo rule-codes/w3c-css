@@ -1,14 +1,14 @@
 public import W3C_CSS_Shared
 public import W3C_CSS_Values
 
-extension MaskBorderWidth {
-    public enum WidthValue: Sendable, Hashable, CustomStringConvertible, LengthConvertible {
+extension W3C.CSS.MaskBorderWidth {
+    public enum WidthValue: Sendable, Hashable, CustomStringConvertible, W3C.CSS.LengthConvertible {
 
-        case length(Length)
+        case length(W3C.CSS.Length)
 
-        case percentage(Percentage)
+        case percentage(W3C.CSS.Percentage)
 
-        case number(Number)
+        case number(W3C.CSS.Number)
 
         case auto
     }

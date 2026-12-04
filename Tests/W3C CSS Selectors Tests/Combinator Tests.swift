@@ -1,4 +1,6 @@
 import Testing
+public import W3C
+public import W3C_CSS_Shared
 
 @testable import W3C_CSS_Selectors
 
@@ -8,7 +10,7 @@ extension `Combinator Tests` {
     @Suite
     struct `Combinator - Descendant` {
         @Test func `descendant combinator initialization`() {
-            let combinator = DescendantCombinator()
+            let combinator = W3C.CSS.DescendantCombinator()
             #expect(combinator.description == " ")
         }
 
@@ -28,7 +30,7 @@ extension `Combinator Tests` {
     @Suite
     struct `Combinator - Child` {
         @Test func `child combinator initialization`() {
-            let combinator = ChildCombinator()
+            let combinator = W3C.CSS.ChildCombinator()
             #expect(combinator.description == " > ")
         }
 
@@ -53,7 +55,7 @@ extension `Combinator Tests` {
     @Suite
     struct `Combinator - Adjacent Sibling` {
         @Test func `adjacent sibling combinator initialization`() {
-            let combinator = AdjacentSiblingCombinator()
+            let combinator = W3C.CSS.AdjacentSiblingCombinator()
             #expect(combinator.description == " + ")
         }
 
@@ -78,7 +80,7 @@ extension `Combinator Tests` {
     @Suite
     struct `Combinator - General Sibling` {
         @Test func `general sibling combinator initialization`() {
-            let combinator = GeneralSiblingCombinator()
+            let combinator = W3C.CSS.GeneralSiblingCombinator()
             #expect(combinator.description == " ~ ")
         }
 
@@ -103,7 +105,7 @@ extension `Combinator Tests` {
     @Suite
     struct `Combinator - Column` {
         @Test func `column combinator initialization`() {
-            let combinator = ColumnCombinator()
+            let combinator = W3C.CSS.ColumnCombinator()
             #expect(combinator.description == " || ")
         }
 
@@ -368,21 +370,21 @@ extension `Combinator Tests` {
     @Suite
     struct `Combinator - Hashable Conformance` {
         @Test func `equal child combinators are equal`() {
-            let combinator1 = ChildCombinator()
-            let combinator2 = ChildCombinator()
+            let combinator1 = W3C.CSS.ChildCombinator()
+            let combinator2 = W3C.CSS.ChildCombinator()
             #expect(combinator1 == combinator2)
         }
 
         @Test func `equal combinators are equal`() {
-            let child1 = ChildCombinator()
-            let child2 = ChildCombinator()
+            let child1 = W3C.CSS.ChildCombinator()
+            let child2 = W3C.CSS.ChildCombinator()
             #expect(child1 == child2)
         }
 
         @Test func `combinators can be used in set`() {
-            let set: Set<ChildCombinator> = [
-                ChildCombinator(),
-                ChildCombinator(),
+            let set: Set<W3C.CSS.ChildCombinator> = [
+                W3C.CSS.ChildCombinator(),
+                W3C.CSS.ChildCombinator(),
             ]
             #expect(set.count == 1)
         }
@@ -393,7 +395,7 @@ extension `Combinator Tests` {
     @Suite
     struct `Combinator - Sendable Conformance` {
         @Test func `combinators are sendable`() async {
-            let combinator = ChildCombinator()
+            let combinator = W3C.CSS.ChildCombinator()
 
             await Task {
                 #expect(combinator.description == " > ")
@@ -458,35 +460,35 @@ extension `Performance Tests` {
         @Test(.timeLimit(.minutes(1)))
         func `child combinator creation 100K times`() {
             for _ in 0..<100_000 {
-                _ = ChildCombinator()
+                _ = W3C.CSS.ChildCombinator()
             }
         }
 
         @Test(.timeLimit(.minutes(1)))
         func `adjacent sibling combinator creation 100K times`() {
             for _ in 0..<100_000 {
-                _ = AdjacentSiblingCombinator()
+                _ = W3C.CSS.AdjacentSiblingCombinator()
             }
         }
 
         @Test(.timeLimit(.minutes(1)))
         func `general sibling combinator creation 100K times`() {
             for _ in 0..<100_000 {
-                _ = GeneralSiblingCombinator()
+                _ = W3C.CSS.GeneralSiblingCombinator()
             }
         }
 
         @Test(.timeLimit(.minutes(1)))
         func `descendant combinator creation 100K times`() {
             for _ in 0..<100_000 {
-                _ = DescendantCombinator()
+                _ = W3C.CSS.DescendantCombinator()
             }
         }
 
         @Test(.timeLimit(.minutes(1)))
         func `combinator comparison 100K times`() {
-            let combinator1 = ChildCombinator()
-            let combinator2 = ChildCombinator()
+            let combinator1 = W3C.CSS.ChildCombinator()
+            let combinator2 = W3C.CSS.ChildCombinator()
 
             for _ in 0..<100_000 {
                 _ = combinator1 == combinator2

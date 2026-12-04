@@ -21,7 +21,7 @@ struct `Keyframes Rule Tests` {
 
 @Suite struct `Keyframes Builder Tests` {
     @Test func `each keyframe added keeps the ones before it, in order`() {
-        let frames = Keyframes("pulse").keyframe(.from, ["opacity": "0", "scale": "0.9"]).keyframe(.to, ["opacity": "1"])
+        let frames = W3C.CSS.Keyframes("pulse").keyframe(.from, ["opacity": "0", "scale": "0.9"]).keyframe(.to, ["opacity": "1"])
         #expect(frames.description == "@keyframes pulse {\n  from { opacity: 0; scale: 0.9; }\n  to { opacity: 1; }\n}")
     }
 }

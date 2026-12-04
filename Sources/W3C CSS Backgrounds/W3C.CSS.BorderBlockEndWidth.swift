@@ -1,0 +1,50 @@
+public import W3C_CSS_Shared
+public import W3C_CSS_Values
+
+extension W3C.CSS {
+    public enum BorderBlockEndWidth: Property {
+
+        case width(BorderWidth)
+
+        case global(Global)
+
+        public init(_ width: BorderWidth) {
+            self = .width(width)
+        }
+    }
+}
+
+extension W3C.CSS.BorderBlockEndWidth {
+    public static let property: String = "border-block-end-width"
+}
+
+extension W3C.CSS.BorderBlockEndWidth: W3C.CSS.LengthConvertible {
+    public static func length(_ length: W3C.CSS.Length) -> W3C.CSS.BorderBlockEndWidth {
+        .width(.init(length))
+    }
+}
+
+extension W3C.CSS.BorderBlockEndWidth: CustomStringConvertible {
+
+    public var description: String {
+        switch self {
+        case .width(let width):
+            return width.description
+
+        case .global(let global):
+            return global.description
+        }
+    }
+}
+
+extension W3C.CSS.BorderBlockEndWidth {
+
+    public static let `default` = W3C.CSS.BorderBlockEndWidth(.medium)
+
+    public static let thin = W3C.CSS.BorderBlockEndWidth(.thin)
+
+    public static let medium = W3C.CSS.BorderBlockEndWidth(.medium)
+
+    public static let thick = W3C.CSS.BorderBlockEndWidth(.thick)
+
+}

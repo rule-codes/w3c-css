@@ -1,7 +1,7 @@
 public import W3C_CSS_Shared
 import W3C_CSS_Values
 
-extension MaskComposite {
+extension W3C.CSS.MaskComposite {
     public enum CompositeOperation: String, Sendable, Hashable {
 
         case add

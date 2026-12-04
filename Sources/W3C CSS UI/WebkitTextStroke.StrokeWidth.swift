@@ -2,7 +2,7 @@ public import W3C_CSS_Color
 public import W3C_CSS_Shared
 public import W3C_CSS_Values
 
-extension WebkitTextStroke {
+extension W3C.CSS.WebkitTextStroke {
     public enum StrokeWidth: Sendable, Hashable, CustomStringConvertible {
 
         case thin
@@ -11,6 +11,6 @@ extension WebkitTextStroke {
 
         case thick
 
-        case length(Length)
+        case length(W3C.CSS.Length)
     }
 }

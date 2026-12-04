@@ -33,7 +33,7 @@ extension W3C.CSS.Anchor {
         case selfStart
         case selfEnd
         case center
-        case percentage(Percentage)
+        case percentage(W3C.CSS.Percentage)
     }
 }
 
@@ -74,9 +74,9 @@ extension W3C.CSS.Anchor {
         public var dimension: Dimension?
 
         /// The value to use where the anchor cannot be found.
-        public var fallback: LengthPercentage?
+        public var fallback: W3C.CSS.LengthPercentage?
 
-        public init(_ name: W3C.CSSOM.DashedIdent? = nil, _ dimension: Dimension? = nil, fallback: LengthPercentage? = nil) {
+        public init(_ name: W3C.CSSOM.DashedIdent? = nil, _ dimension: Dimension? = nil, fallback: W3C.CSS.LengthPercentage? = nil) {
             self.name = name
             self.dimension = dimension
             self.fallback = fallback
@@ -103,26 +103,30 @@ extension W3C.CSS.Anchor.Size: CustomStringConvertible {
     }
 }
 
-/// A property that accepts `anchor()`: the inset properties (CSS Anchor Positioning Level 1, section 3.2).
-public protocol AnchorConvertible: CalculationConvertible {}
+extension W3C.CSS {
+    /// A property that accepts `anchor()`: the inset properties (CSS Anchor Positioning Level 1, section 3.2).
+    public protocol AnchorConvertible: CalculationConvertible {}
+}
 
-extension AnchorConvertible {
+extension W3C.CSS.AnchorConvertible {
     /// The edge of an anchor element: `anchor(--bar bottom)`.
     public static func anchor(_ anchor: W3C.CSS.Anchor) -> Self {
         .calc(.anchor(anchor))
     }
 
     /// The edge of an anchor element, with the value to use where the anchor cannot be found.
-    public static func anchor(_ name: W3C.CSSOM.DashedIdent? = nil, _ side: W3C.CSS.Anchor.Side, fallback: LengthPercentage? = nil) -> Self {
+    public static func anchor(_ name: W3C.CSSOM.DashedIdent? = nil, _ side: W3C.CSS.Anchor.Side, fallback: W3C.CSS.LengthPercentage? = nil) -> Self {
         .calc(.anchor(.init(name, side, fallback: fallback)))
     }
 }
 
-/// A property that accepts `anchor-size()`: the sizing, inset and margin properties
-/// (CSS Anchor Positioning Level 1, section 4.1).
-public protocol AnchorSizeConvertible: CalculationConvertible {}
+extension W3C.CSS {
+    /// A property that accepts `anchor-size()`: the sizing, inset and margin properties
+    /// (CSS Anchor Positioning Level 1, section 4.1).
+    public protocol AnchorSizeConvertible: CalculationConvertible {}
+}
 
-extension AnchorSizeConvertible {
+extension W3C.CSS.AnchorSizeConvertible {
     /// One dimension of an anchor element: `anchor-size(--bar width)`.
     public static func anchorSize(_ size: W3C.CSS.Anchor.Size) -> Self {
         .calc(.anchorSize(size))
@@ -132,7 +136,7 @@ extension AnchorSizeConvertible {
     public static func anchorSize(
         _ name: W3C.CSSOM.DashedIdent? = nil,
         _ dimension: W3C.CSS.Anchor.Size.Dimension? = nil,
-        fallback: LengthPercentage? = nil
+        fallback: W3C.CSS.LengthPercentage? = nil
     ) -> Self {
         .calc(.anchorSize(.init(name, dimension, fallback: fallback)))
     }

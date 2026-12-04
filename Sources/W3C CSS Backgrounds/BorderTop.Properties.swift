@@ -1,16 +1,16 @@
 public import W3C_CSS_Shared
 public import W3C_CSS_Values
 
-extension BorderTop {
+extension W3C.CSS.BorderTop {
     public struct Properties: Sendable, Hashable, CustomStringConvertible {
 
-        public let width: BorderWidth?
+        public let width: W3C.CSS.BorderWidth?
 
-        public let style: LineStyle?
+        public let style: W3C.CSS.LineStyle?
 
-        public let color: Color?
+        public let color: W3C.CSS.Color?
 
-        public init(width: BorderWidth? = nil, style: LineStyle? = nil, color: Color? = nil) {
+        public init(width: W3C.CSS.BorderWidth? = nil, style: W3C.CSS.LineStyle? = nil, color: W3C.CSS.Color? = nil) {
             self.width = width
             self.style = style
             self.color = color

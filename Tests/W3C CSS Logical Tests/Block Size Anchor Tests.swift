@@ -5,7 +5,7 @@ import W3C_CSS_Values
 
 @Suite struct `Block Size Anchor Tests` {
     @Test func `block-size takes anchor-size(), as inline-size does`() {
-        #expect(BlockSize.anchorSize("bar", .height).description == "anchor-size(--bar height)")
-        #expect(InlineSize.anchorSize("bar", .width).description == "anchor-size(--bar width)")
+        #expect(W3C.CSS.BlockSize.anchorSize("bar", .height).description == "anchor-size(--bar height)")
+        #expect(W3C.CSS.InlineSize.anchorSize("bar", .width).description == "anchor-size(--bar width)")
     }
 }

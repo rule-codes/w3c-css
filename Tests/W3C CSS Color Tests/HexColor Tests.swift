@@ -1,5 +1,7 @@
 import Foundation
 import Testing
+public import W3C
+public import W3C_CSS_Shared
 import W3C_CSS_Values
 
 @testable import W3C_CSS_Color
@@ -20,7 +22,7 @@ extension `HexColor Tests` {
             input: String,
             expected: String
         ) {
-            #expect(HexColor(input).description == expected)
+            #expect(W3C.CSS.HexColor(input).description == expected)
         }
     }
 }
@@ -39,7 +41,7 @@ extension `HexColor Tests` {
             input: String,
             expected: String
         ) {
-            #expect(HexColor(input).description == expected)
+            #expect(W3C.CSS.HexColor(input).description == expected)
         }
     }
 }
@@ -56,7 +58,7 @@ extension `HexColor Tests` {
             input: String,
             expected: String
         ) {
-            #expect(HexColor(input).description == expected)
+            #expect(W3C.CSS.HexColor(input).description == expected)
         }
 
         @Test(arguments: [
@@ -68,7 +70,7 @@ extension `HexColor Tests` {
             input: String,
             expected: String
         ) {
-            #expect(HexColor(input).description == expected)
+            #expect(W3C.CSS.HexColor(input).description == expected)
         }
     }
 }
@@ -84,7 +86,7 @@ extension `HexColor Tests` {
             input: String,
             expected: String
         ) {
-            #expect(HexColor(input).description == expected)
+            #expect(W3C.CSS.HexColor(input).description == expected)
         }
     }
 }
@@ -104,17 +106,17 @@ extension `HexColor Tests` {
             blue: Int,
             expected: String
         ) {
-            let color = HexColor.rgb(red, green, blue)
+            let color = W3C.CSS.HexColor.rgb(red, green, blue)
             #expect(color.description == expected)
         }
 
         @Test func `RGB constructor clamps overflow values`() {
-            let overflowRed = HexColor.rgb(300, 0, 0)
+            let overflowRed = W3C.CSS.HexColor.rgb(300, 0, 0)
             #expect(overflowRed.description == "#FF0000")
         }
 
         @Test func `RGB constructor clamps negative values`() {
-            let negativeGreen = HexColor.rgb(0, -50, 0)
+            let negativeGreen = W3C.CSS.HexColor.rgb(0, -50, 0)
             #expect(negativeGreen.description == "#000000")
         }
     }
@@ -135,17 +137,17 @@ extension `HexColor Tests` {
             alpha: Double,
             expected: String
         ) {
-            let color = HexColor.rgba(red, green, blue, alpha)
+            let color = W3C.CSS.HexColor.rgba(red, green, blue, alpha)
             #expect(color.description == expected)
         }
 
         @Test func `RGBA constructor clamps alpha overflow values`() {
-            let overflowAlpha = HexColor.rgba(255, 0, 0, 1.5)
+            let overflowAlpha = W3C.CSS.HexColor.rgba(255, 0, 0, 1.5)
             #expect(overflowAlpha.description == "#FF0000FF")
         }
 
         @Test func `RGBA constructor clamps negative alpha values`() {
-            let negativeAlpha = HexColor.rgba(0, 255, 0, -0.5)
+            let negativeAlpha = W3C.CSS.HexColor.rgba(0, 255, 0, -0.5)
             #expect(negativeAlpha.description == "#00FF0000")
         }
     }
@@ -164,7 +166,7 @@ extension `HexColor Tests` {
             input: String,
             expected: Bool
         ) {
-            #expect(HexColor(input).isValid == expected)
+            #expect(W3C.CSS.HexColor(input).isValid == expected)
         }
 
         @Test(arguments: [
@@ -177,7 +179,7 @@ extension `HexColor Tests` {
             input: String,
             expected: Bool
         ) {
-            #expect(HexColor(input).isValid == expected)
+            #expect(W3C.CSS.HexColor(input).isValid == expected)
         }
     }
 }
@@ -186,20 +188,20 @@ extension `HexColor Tests` {
     @Suite
     struct `HexColor - Hashable Conformance` {
         @Test func `equal hex colors are equal`() {
-            let red1 = HexColor("#ff0000")
-            let red2 = HexColor("#ff0000")
+            let red1 = W3C.CSS.HexColor("#ff0000")
+            let red2 = W3C.CSS.HexColor("#ff0000")
             #expect(red1 == red2)
         }
 
         @Test func `different hex colors are not equal`() {
-            let red = HexColor("#ff0000")
-            let blue = HexColor("#0000ff")
+            let red = W3C.CSS.HexColor("#ff0000")
+            let blue = W3C.CSS.HexColor("#0000ff")
             #expect(red != blue)
         }
 
         @Test func `case-sensitive comparison`() {
-            let redLowercase = HexColor("#ff0000")
-            let redUppercase = HexColor("#FF0000")
+            let redLowercase = W3C.CSS.HexColor("#ff0000")
+            let redUppercase = W3C.CSS.HexColor("#FF0000")
             #expect(redLowercase != redUppercase)
         }
     }
@@ -209,27 +211,27 @@ extension `HexColor Tests` {
     @Suite
     struct `HexColor - Edge Cases` {
         @Test func `all zeros hex color`() {
-            #expect(HexColor("#000000").description == "#000000")
+            #expect(W3C.CSS.HexColor("#000000").description == "#000000")
         }
 
         @Test func `all maximum hex color`() {
-            #expect(HexColor("#ffffff").description == "#ffffff")
+            #expect(W3C.CSS.HexColor("#ffffff").description == "#ffffff")
         }
 
         @Test func `fully transparent with alpha`() {
-            #expect(HexColor("#00000000").description == "#00000000")
+            #expect(W3C.CSS.HexColor("#00000000").description == "#00000000")
         }
 
         @Test func `fully opaque with alpha`() {
-            #expect(HexColor("#ffffffff").description == "#ffffffff")
+            #expect(W3C.CSS.HexColor("#ffffffff").description == "#ffffffff")
         }
 
         @Test func `short format all zeros`() {
-            #expect(HexColor("#000").description == "#000")
+            #expect(W3C.CSS.HexColor("#000").description == "#000")
         }
 
         @Test func `short format all maximum`() {
-            #expect(HexColor("#fff").description == "#fff")
+            #expect(W3C.CSS.HexColor("#fff").description == "#fff")
         }
     }
 }
@@ -241,7 +243,7 @@ extension `Performance Tests` {
         func `hex color creation from string 100K times`() {
             (0..<100_000).forEach { i in
                 let hex = String(format: "#%06x", i % 0xFFFFFF)
-                _ = HexColor(hex)
+                _ = W3C.CSS.HexColor(hex)
             }
         }
 
@@ -249,7 +251,7 @@ extension `Performance Tests` {
         func `hex color creation from RGB 100K times`() {
             (0..<100_000).forEach { i in
                 let value = i % 256
-                _ = HexColor.rgb(value, value, value)
+                _ = W3C.CSS.HexColor.rgb(value, value, value)
             }
         }
 
@@ -257,13 +259,13 @@ extension `Performance Tests` {
         func `hex color creation from RGBA 100K times`() {
             (0..<100_000).forEach { i in
                 let value = i % 256
-                _ = HexColor.rgba(value, 0, 0, 0.5)
+                _ = W3C.CSS.HexColor.rgba(value, 0, 0, 0.5)
             }
         }
 
         @Test(.timeLimit(.minutes(1)))
         func `hex color validation 100K times`() {
-            let validColor = HexColor("#ff0000")
+            let validColor = W3C.CSS.HexColor("#ff0000")
             for _ in 0..<100_000 {
                 _ = validColor.isValid
             }
@@ -271,8 +273,8 @@ extension `Performance Tests` {
 
         @Test(.timeLimit(.minutes(1)))
         func `hex color comparison 100K times`() {
-            let color1 = HexColor("#ff0000")
-            let color2 = HexColor("#0000ff")
+            let color1 = W3C.CSS.HexColor("#ff0000")
+            let color2 = W3C.CSS.HexColor("#0000ff")
             for _ in 0..<100_000 {
                 _ = color1 == color2
             }

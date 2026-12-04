@@ -19,8 +19,8 @@ import W3C_CSS_Variables
     }
 
     @Test func `a CSS-wide keyword is one of five, and a reference is not one of them`() {
-        #expect(Global.keywords.map(\.description) == ["inherit", "initial", "revert", "revert-layer", "unset"])
-        #expect(Global.substitution("side").description == "var(--side)")
+        #expect(W3C.CSS.Global.keywords.map(\.description) == ["inherit", "initial", "revert", "revert-layer", "unset"])
+        #expect(W3C.CSS.Global.substitution("side").description == "var(--side)")
     }
 }
 

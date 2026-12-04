@@ -1,13 +1,13 @@
 public import W3C_CSS_Shared
 
-extension GridTemplate {
+extension W3C.CSS.GridTemplate {
     public struct AreaRow: Sendable, Hashable {
 
         public let area: String
 
         public let lineNamesBefore: [String]?
 
-        public let size: GridTrackSize?
+        public let size: W3C.CSS.GridTrackSize?
 
         public let lineNamesAfter: [String]?
 
@@ -18,7 +18,7 @@ extension GridTemplate {
             self.lineNamesAfter = nil
         }
 
-        public init(_ area: String, size: GridTrackSize) {
+        public init(_ area: String, size: W3C.CSS.GridTrackSize) {
             self.area = area
             self.lineNamesBefore = nil
             self.size = size
@@ -29,7 +29,7 @@ extension GridTemplate {
             _ area: String,
             lineNamesBefore: [String]? = nil,
             lineNamesAfter: [String]? = nil,
-            size: GridTrackSize? = nil
+            size: W3C.CSS.GridTrackSize? = nil
         ) {
             self.area = area
             self.lineNamesBefore = lineNamesBefore

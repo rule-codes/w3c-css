@@ -1,7 +1,7 @@
 public import W3C_CSS_Shared
 import W3C_CSS_Values
 
-extension AnimationName {
+extension W3C.CSS.AnimationName {
     public enum KeyFramesName: Sendable, Hashable, CustomStringConvertible {
         case customIdent(W3C.CSSOM.Ident)
         case string(W3C.CSSOM.String)

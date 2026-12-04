@@ -2,27 +2,27 @@ import W3C_CSS_Color
 public import W3C_CSS_Shared
 public import W3C_CSS_Values
 
-extension BoxShadow {
+extension W3C.CSS.BoxShadow {
     public struct Shadow: Sendable, Hashable, CustomStringConvertible {
 
-        public let offsetX: Length
+        public let offsetX: W3C.CSS.Length
 
-        public let offsetY: Length
+        public let offsetY: W3C.CSS.Length
 
-        public let blurRadius: Length?
+        public let blurRadius: W3C.CSS.Length?
 
-        public let spreadRadius: Length?
+        public let spreadRadius: W3C.CSS.Length?
 
-        public let color: W3C_CSS_Values::Color?
+        public let color: W3C.CSS.Color?
 
         public let isInset: Bool
 
         public init(
-            offsetX: Length,
-            offsetY: Length,
-            blurRadius: Length? = nil,
-            spreadRadius: Length? = nil,
-            color: W3C_CSS_Values::Color? = nil,
+            offsetX: W3C.CSS.Length,
+            offsetY: W3C.CSS.Length,
+            blurRadius: W3C.CSS.Length? = nil,
+            spreadRadius: W3C.CSS.Length? = nil,
+            color: W3C.CSS.Color? = nil,
             isInset: Bool = false
         ) {
             self.offsetX = offsetX

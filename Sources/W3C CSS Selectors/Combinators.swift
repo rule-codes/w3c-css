@@ -1,39 +1,42 @@
-import W3C_CSS_Shared
+public import W3C
+public import W3C_CSS_Shared
 
-public struct DescendantCombinator: Sendable, Hashable {
+extension W3C.CSS {
+    public struct DescendantCombinator: Sendable, Hashable {
 
-    public init() {}
+        public init() {}
+    }
 }
 
-extension DescendantCombinator: CustomStringConvertible {
+extension W3C.CSS.DescendantCombinator: CustomStringConvertible {
 
     public var description: String {
         return " "
     }
 }
 
-extension ChildCombinator: CustomStringConvertible {
+extension W3C.CSS.ChildCombinator: CustomStringConvertible {
 
     public var description: String {
         return " > "
     }
 }
 
-extension AdjacentSiblingCombinator: CustomStringConvertible {
+extension W3C.CSS.AdjacentSiblingCombinator: CustomStringConvertible {
 
     public var description: String {
         return " + "
     }
 }
 
-extension GeneralSiblingCombinator: CustomStringConvertible {
+extension W3C.CSS.GeneralSiblingCombinator: CustomStringConvertible {
 
     public var description: String {
         return " ~ "
     }
 }
 
-extension ColumnCombinator: CustomStringConvertible {
+extension W3C.CSS.ColumnCombinator: CustomStringConvertible {
 
     public var description: String {
         return " || "

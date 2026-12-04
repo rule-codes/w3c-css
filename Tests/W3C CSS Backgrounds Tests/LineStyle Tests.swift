@@ -1,4 +1,6 @@
 import Testing
+public import W3C
+public import W3C_CSS_Shared
 import W3C_CSS_Values
 
 @testable import W3C_CSS_Backgrounds
@@ -9,7 +11,7 @@ extension `LineStyle Tests` {
     @Suite
     struct `LineStyle - Enum Cases and Raw Values` {
         @Test(arguments: [
-            (LineStyle.none, "none"),
+            (W3C.CSS.LineStyle.none, "none"),
             (.hidden, "hidden"),
             (.dotted, "dotted"),
             (.dashed, "dashed"),
@@ -20,12 +22,12 @@ extension `LineStyle Tests` {
             (.inset, "inset"),
             (.outset, "outset"),
         ])
-        func `line style has correct raw value`(style: LineStyle, expected: String) {
+        func `line style has correct raw value`(style: W3C.CSS.LineStyle, expected: String) {
             #expect(style.rawValue == expected)
         }
 
         @Test(arguments: [
-            (LineStyle.none, "none"),
+            (W3C.CSS.LineStyle.none, "none"),
             (.hidden, "hidden"),
             (.dotted, "dotted"),
             (.dashed, "dashed"),
@@ -36,7 +38,7 @@ extension `LineStyle Tests` {
             (.inset, "inset"),
             (.outset, "outset"),
         ])
-        func `line style description returns raw value`(style: LineStyle, expected: String) {
+        func `line style description returns raw value`(style: W3C.CSS.LineStyle, expected: String) {
             #expect(style.description == expected)
         }
     }
@@ -46,14 +48,14 @@ extension `LineStyle Tests` {
     @Suite
     struct `LineStyle - Hashable Conformance` {
         @Test func `equal line styles are equal`() {
-            let style1 = LineStyle.solid
-            let style2 = LineStyle.solid
+            let style1 = W3C.CSS.LineStyle.solid
+            let style2 = W3C.CSS.LineStyle.solid
             #expect(style1 == style2)
         }
 
         @Test func `different line styles are not equal`() {
-            let solid = LineStyle.solid
-            let dashed = LineStyle.dashed
+            let solid = W3C.CSS.LineStyle.solid
+            let dashed = W3C.CSS.LineStyle.dashed
             #expect(solid != dashed)
         }
     }
@@ -63,7 +65,7 @@ extension `LineStyle Tests` {
     @Suite
     struct `LineStyle - CaseIterable Conformance` {
         @Test func `all cases contains all line styles`() {
-            let allCases = LineStyle.allCases
+            let allCases = W3C.CSS.LineStyle.allCases
             #expect(allCases.count == 10)
             #expect(allCases.contains(.none))
             #expect(allCases.contains(.hidden))
@@ -83,7 +85,7 @@ extension `LineStyle Tests` {
     @Suite
     struct `LineStyle - RawRepresentable Conformance` {
         @Test(arguments: [
-            ("none", LineStyle.none),
+            ("none", W3C.CSS.LineStyle.none),
             ("hidden", .hidden),
             ("dotted", .dotted),
             ("dashed", .dashed),
@@ -94,12 +96,12 @@ extension `LineStyle Tests` {
             ("inset", .inset),
             ("outset", .outset),
         ])
-        func `line style can be created from raw value`(rawValue: String, expected: LineStyle) {
-            #expect(LineStyle(rawValue: rawValue) == expected)
+        func `line style can be created from raw value`(rawValue: String, expected: W3C.CSS.LineStyle) {
+            #expect(W3C.CSS.LineStyle(rawValue: rawValue) == expected)
         }
 
         @Test func `invalid raw value returns nil`() {
-            #expect(LineStyle(rawValue: "invalid") == nil)
+            #expect(W3C.CSS.LineStyle(rawValue: "invalid") == nil)
         }
     }
 }
@@ -108,24 +110,24 @@ extension `LineStyle Tests` {
     @Suite
     struct `LineStyle - Is3D Property` {
         @Test(arguments: [
-            (LineStyle.groove, true),
+            (W3C.CSS.LineStyle.groove, true),
             (.ridge, true),
             (.inset, true),
             (.outset, true),
         ])
-        func `3D styles are correctly identified`(style: LineStyle, expected: Bool) {
+        func `3D styles are correctly identified`(style: W3C.CSS.LineStyle, expected: Bool) {
             #expect(style.is3D == expected)
         }
 
         @Test(arguments: [
-            (LineStyle.none, false),
+            (W3C.CSS.LineStyle.none, false),
             (.hidden, false),
             (.dotted, false),
             (.dashed, false),
             (.solid, false),
             (.double, false),
         ])
-        func `non-3D styles are correctly identified`(style: LineStyle, expected: Bool) {
+        func `non-3D styles are correctly identified`(style: W3C.CSS.LineStyle, expected: Bool) {
             #expect(style.is3D == expected)
         }
     }
@@ -135,15 +137,15 @@ extension `LineStyle Tests` {
     @Suite
     struct `LineStyle - IsVisible Property` {
         @Test(arguments: [
-            (LineStyle.none, false),
+            (W3C.CSS.LineStyle.none, false),
             (.hidden, false),
         ])
-        func `invisible styles are correctly identified`(style: LineStyle, expected: Bool) {
+        func `invisible styles are correctly identified`(style: W3C.CSS.LineStyle, expected: Bool) {
             #expect(style.isVisible == expected)
         }
 
         @Test(arguments: [
-            (LineStyle.dotted, true),
+            (W3C.CSS.LineStyle.dotted, true),
             (.dashed, true),
             (.solid, true),
             (.double, true),
@@ -152,7 +154,7 @@ extension `LineStyle Tests` {
             (.inset, true),
             (.outset, true),
         ])
-        func `visible styles are correctly identified`(style: LineStyle, expected: Bool) {
+        func `visible styles are correctly identified`(style: W3C.CSS.LineStyle, expected: Bool) {
             #expect(style.isVisible == expected)
         }
     }
@@ -162,29 +164,29 @@ extension `LineStyle Tests` {
     @Suite
     struct `LineStyle - Opposite3D Property` {
         @Test(arguments: [
-            (LineStyle.groove, LineStyle.ridge),
+            (W3C.CSS.LineStyle.groove, W3C.CSS.LineStyle.ridge),
             (.ridge, .groove),
             (.inset, .outset),
             (.outset, .inset),
         ])
-        func `3D styles have correct opposites`(style: LineStyle, expected: LineStyle) {
+        func `3D styles have correct opposites`(style: W3C.CSS.LineStyle, expected: W3C.CSS.LineStyle) {
             #expect(style.opposite3D == expected)
         }
 
         @Test func `opposite3D is symmetric`() {
-            #expect(LineStyle.groove.opposite3D?.opposite3D == LineStyle.groove)
-            #expect(LineStyle.inset.opposite3D?.opposite3D == LineStyle.inset)
+            #expect(W3C.CSS.LineStyle.groove.opposite3D?.opposite3D == W3C.CSS.LineStyle.groove)
+            #expect(W3C.CSS.LineStyle.inset.opposite3D?.opposite3D == W3C.CSS.LineStyle.inset)
         }
 
         @Test(arguments: [
-            LineStyle.none,
+            W3C.CSS.LineStyle.none,
             .hidden,
             .dotted,
             .dashed,
             .solid,
             .double,
         ])
-        func `non-3D styles return nil for opposite3D`(style: LineStyle) {
+        func `non-3D styles return nil for opposite3D`(style: W3C.CSS.LineStyle) {
             #expect(style.opposite3D == nil)
         }
     }
@@ -194,22 +196,22 @@ extension `LineStyle Tests` {
     @Suite
     struct `LineStyle - CSS Property Usage` {
         @Test func `line style renders correctly in border-style property`() {
-            let borderStyle = "border-style: \(LineStyle.solid)"
+            let borderStyle = "border-style: \(W3C.CSS.LineStyle.solid)"
             #expect(borderStyle == "border-style: solid")
         }
 
         @Test func `line style renders correctly in border-top-style property`() {
-            let borderTopStyle = "border-top-style: \(LineStyle.dashed)"
+            let borderTopStyle = "border-top-style: \(W3C.CSS.LineStyle.dashed)"
             #expect(borderTopStyle == "border-top-style: dashed")
         }
 
         @Test func `line style renders correctly in column-rule-style property`() {
-            let columnRuleStyle = "column-rule-style: \(LineStyle.double)"
+            let columnRuleStyle = "column-rule-style: \(W3C.CSS.LineStyle.double)"
             #expect(columnRuleStyle == "column-rule-style: double")
         }
 
         @Test func `line style renders correctly in outline-style property`() {
-            let outlineStyle = "outline-style: \(LineStyle.groove)"
+            let outlineStyle = "outline-style: \(W3C.CSS.LineStyle.groove)"
             #expect(outlineStyle == "outline-style: groove")
         }
     }
@@ -219,20 +221,20 @@ extension `LineStyle Tests` {
     @Suite
     struct `LineStyle - Edge Cases` {
         @Test func `all visible 3D styles have opposites`() {
-            for style in LineStyle.allCases where style.is3D {
+            for style in W3C.CSS.LineStyle.allCases where style.is3D {
                 #expect(style.opposite3D != nil)
                 #expect(style.isVisible == true)
             }
         }
 
         @Test func `invisible styles are not 3D`() {
-            for style in LineStyle.allCases where !style.isVisible {
+            for style in W3C.CSS.LineStyle.allCases where !style.isVisible {
                 #expect(style.is3D == false)
             }
         }
 
         @Test func `all case iteration order`() {
-            let allCases = LineStyle.allCases
+            let allCases = W3C.CSS.LineStyle.allCases
 
             #expect(allCases[0] == .none)
             #expect(allCases[1] == .hidden)
@@ -254,7 +256,7 @@ extension `Performance Tests` {
         @Test(.timeLimit(.minutes(1)))
         func `line style raw value access 100K times`() {
             (0..<100_000).forEach { i in
-                let style = LineStyle.allCases[i % LineStyle.allCases.count]
+                let style = W3C.CSS.LineStyle.allCases[i % W3C.CSS.LineStyle.allCases.count]
                 _ = style.rawValue
             }
         }
@@ -262,7 +264,7 @@ extension `Performance Tests` {
         @Test(.timeLimit(.minutes(1)))
         func `line style property checks 100K times`() {
             (0..<100_000).forEach { i in
-                let style = LineStyle.allCases[i % LineStyle.allCases.count]
+                let style = W3C.CSS.LineStyle.allCases[i % W3C.CSS.LineStyle.allCases.count]
                 _ = style.is3D
                 _ = style.isVisible
                 _ = style.opposite3D
@@ -271,9 +273,9 @@ extension `Performance Tests` {
 
         @Test(.timeLimit(.minutes(1)))
         func `line style comparison 100K times`() {
-            let solid = LineStyle.solid
+            let solid = W3C.CSS.LineStyle.solid
             (0..<100_000).forEach { i in
-                let style = LineStyle.allCases[i % LineStyle.allCases.count]
+                let style = W3C.CSS.LineStyle.allCases[i % W3C.CSS.LineStyle.allCases.count]
                 _ = style == solid
             }
         }

@@ -1,6 +1,6 @@
 public import W3C_CSS_Shared
 
-extension Size {
+extension W3C.CSS.Size {
     public enum Keyword: String, Sendable {
 
         case maxContent = "max-content"

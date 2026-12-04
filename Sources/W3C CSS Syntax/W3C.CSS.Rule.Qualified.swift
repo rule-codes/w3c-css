@@ -5,9 +5,9 @@ extension W3C.CSS.Rule {
     /// style rule whose selector is written as text, such as `&:hover`.
     public struct Qualified: Sendable, Hashable {
         public var prelude: String
-        public var declarations: [Declaration]
+        public var declarations: [W3C.CSS.Declaration]
 
-        public init(_ prelude: String, _ declarations: [Declaration]) {
+        public init(_ prelude: String, _ declarations: [W3C.CSS.Declaration]) {
             self.prelude = prelude
             self.declarations = declarations
         }

@@ -1,16 +1,19 @@
-import W3C_CSS_Shared
+public import W3C
+public import W3C_CSS_Shared
 
-public struct ClassSelector: Sendable, Hashable {
+extension W3C.CSS {
+    public struct ClassSelector: Sendable, Hashable {
 
-    private let className: String
+        private let className: String
 
-    public init(_ className: String) {
+        public init(_ className: String) {
 
-        self.className = className.hasPrefix(".") ? String(className.dropFirst()) : className
+            self.className = className.hasPrefix(".") ? String(className.dropFirst()) : className
+        }
     }
 }
 
-extension ClassSelector: CustomStringConvertible {
+extension W3C.CSS.ClassSelector: CustomStringConvertible {
 
     public var description: String {
         return "." + W3C.CSSOM.Ident(className).description

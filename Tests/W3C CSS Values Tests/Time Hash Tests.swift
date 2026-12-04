@@ -1,4 +1,6 @@
 import Testing
+public import W3C
+public import W3C_CSS_Shared
 
 @testable import W3C_CSS_Values
 
@@ -6,8 +8,8 @@ import Testing
 struct `Time Hash Tests` {
     @Test
     func `equal times in different units hash alike`() {
-        #expect(Time.s(1) == Time.ms(1000))
-        #expect(Time.s(1).hashValue == Time.ms(1000).hashValue)
-        #expect(Set([Time.s(1), Time.ms(1000)]).count == 1)
+        #expect(W3C.CSS.Time.s(1) == W3C.CSS.Time.ms(1000))
+        #expect(W3C.CSS.Time.s(1).hashValue == W3C.CSS.Time.ms(1000).hashValue)
+        #expect(Set([W3C.CSS.Time.s(1), W3C.CSS.Time.ms(1000)]).count == 1)
     }
 }

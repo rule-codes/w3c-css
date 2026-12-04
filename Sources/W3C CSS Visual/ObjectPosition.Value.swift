@@ -2,11 +2,11 @@ import W3C_CSS_Positioning
 public import W3C_CSS_Shared
 public import W3C_CSS_Values
 
-extension ObjectPosition {
-    public enum Value: Sendable, Hashable, LengthPercentageConvertible {
+extension W3C.CSS.ObjectPosition {
+    public enum Value: Sendable, Hashable, W3C.CSS.LengthPercentageConvertible {
 
-        case keyword(W3C_CSS_Values::Position.Keyword)
+        case keyword(W3C.CSS.Position.Keyword)
 
-        case lengthPercentage(LengthPercentage)
+        case lengthPercentage(W3C.CSS.LengthPercentage)
     }
 }

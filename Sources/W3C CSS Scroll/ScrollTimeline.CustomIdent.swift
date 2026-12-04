@@ -1,7 +1,7 @@
 public import W3C_CSS_Shared
 import W3C_CSS_Values
 
-extension ScrollTimeline {
+extension W3C.CSS.ScrollTimeline {
     public struct CustomIdent: RawRepresentable, Sendable, Hashable, CustomStringConvertible {
         public var rawValue: String
 

@@ -1,4 +1,6 @@
 import Testing
+public import W3C
+public import W3C_CSS_Shared
 
 @testable import W3C_CSS_Values
 
@@ -8,14 +10,14 @@ extension `Position Tests` {
     @Suite
     struct `Position - Single Keyword` {
         @Test(arguments: [
-            (Position.keyword(.center), "center"),
-            (Position.keyword(.top), "top"),
-            (Position.keyword(.right), "right"),
-            (Position.keyword(.bottom), "bottom"),
-            (Position.keyword(.left), "left"),
+            (W3C.CSS.Position.keyword(.center), "center"),
+            (W3C.CSS.Position.keyword(.top), "top"),
+            (W3C.CSS.Position.keyword(.right), "right"),
+            (W3C.CSS.Position.keyword(.bottom), "bottom"),
+            (W3C.CSS.Position.keyword(.left), "left"),
         ])
         func `single keyword renders correctly`(
-            position: Position,
+            position: W3C.CSS.Position,
             expected: String
         ) {
             #expect(position.description == expected)
@@ -27,11 +29,11 @@ extension `Position Tests` {
     @Suite
     struct `Position - Single Value` {
         @Test func `pixel value renders correctly`() {
-            #expect(Position.value(.px(50)).description == "50px")
+            #expect(W3C.CSS.Position.value(.px(50)).description == "50px")
         }
 
         @Test func `percentage value renders correctly`() {
-            #expect(Position.value(.percentage(25)).description == "25%")
+            #expect(W3C.CSS.Position.value(.percentage(25)).description == "25%")
         }
     }
 }
@@ -40,12 +42,12 @@ extension `Position Tests` {
     @Suite
     struct `Position - Two Keywords` {
         @Test(arguments: [
-            (Position.keywords(.top, .left), "top left"),
-            (Position.keywords(.bottom, .right), "bottom right"),
-            (Position.keywords(.center, .center), "center center"),
+            (W3C.CSS.Position.keywords(.top, .left), "top left"),
+            (W3C.CSS.Position.keywords(.bottom, .right), "bottom right"),
+            (W3C.CSS.Position.keywords(.center, .center), "center center"),
         ])
         func `two keywords render correctly`(
-            position: Position,
+            position: W3C.CSS.Position,
             expected: String
         ) {
             #expect(position.description == expected)
@@ -57,11 +59,11 @@ extension `Position Tests` {
     @Suite
     struct `Position - Keyword and Value` {
         @Test func `keyword and pixel value renders correctly`() {
-            #expect(Position.keywordValue(.top, .px(20)).description == "top 20px")
+            #expect(W3C.CSS.Position.keywordValue(.top, .px(20)).description == "top 20px")
         }
 
         @Test func `keyword and percentage value renders correctly`() {
-            #expect(Position.keywordValue(.left, .percentage(30)).description == "left 30%")
+            #expect(W3C.CSS.Position.keywordValue(.left, .percentage(30)).description == "left 30%")
         }
     }
 }
@@ -70,11 +72,11 @@ extension `Position Tests` {
     @Suite
     struct `Position - Value and Keyword` {
         @Test func `pixel value and keyword renders correctly`() {
-            #expect(Position.valueKeyword(.px(20), .top).description == "20px top")
+            #expect(W3C.CSS.Position.valueKeyword(.px(20), .top).description == "20px top")
         }
 
         @Test func `percentage value and keyword renders correctly`() {
-            #expect(Position.valueKeyword(.percentage(30), .left).description == "30% left")
+            #expect(W3C.CSS.Position.valueKeyword(.percentage(30), .left).description == "30% left")
         }
     }
 }
@@ -83,12 +85,12 @@ extension `Position Tests` {
     @Suite
     struct `Position - Two Values` {
         @Test(arguments: [
-            (Position.values(.px(10), .px(20)), "10px 20px"),
-            (Position.values(.percentage(25), .percentage(75)), "25% 75%"),
-            (Position.values(.px(10), .percentage(50)), "10px 50%"),
+            (W3C.CSS.Position.values(.px(10), .px(20)), "10px 20px"),
+            (W3C.CSS.Position.values(.percentage(25), .percentage(75)), "25% 75%"),
+            (W3C.CSS.Position.values(.px(10), .percentage(50)), "10px 50%"),
         ])
         func `two values render correctly`(
-            position: Position,
+            position: W3C.CSS.Position,
             expected: String
         ) {
             #expect(position.description == expected)
@@ -100,12 +102,12 @@ extension `Position Tests` {
     @Suite
     struct `Position - Offsets` {
         @Test func `top-left offset renders correctly`() {
-            #expect(Position.offsets(.top, .px(10), .left, .px(20)).description == "top 10px left 20px")
+            #expect(W3C.CSS.Position.offsets(.top, .px(10), .left, .px(20)).description == "top 10px left 20px")
         }
 
         @Test func `bottom-right offset renders correctly`() {
             #expect(
-                Position.offsets(.bottom, .percentage(25), .right, .percentage(50)).description
+                W3C.CSS.Position.offsets(.bottom, .percentage(25), .right, .percentage(50)).description
                     == "bottom 25% right 50%"
             )
         }
@@ -116,18 +118,18 @@ extension `Position Tests` {
     @Suite
     struct `Position - Static Constants` {
         @Test(arguments: [
-            (Position.center, "center"),
-            (Position.top, "top"),
-            (Position.right, "right"),
-            (Position.bottom, "bottom"),
-            (Position.left, "left"),
-            (Position.topLeft, "top left"),
-            (Position.topRight, "top right"),
-            (Position.bottomLeft, "bottom left"),
-            (Position.bottomRight, "bottom right"),
+            (W3C.CSS.Position.center, "center"),
+            (W3C.CSS.Position.top, "top"),
+            (W3C.CSS.Position.right, "right"),
+            (W3C.CSS.Position.bottom, "bottom"),
+            (W3C.CSS.Position.left, "left"),
+            (W3C.CSS.Position.topLeft, "top left"),
+            (W3C.CSS.Position.topRight, "top right"),
+            (W3C.CSS.Position.bottomLeft, "bottom left"),
+            (W3C.CSS.Position.bottomRight, "bottom right"),
         ])
         func `static constants render correctly`(
-            position: Position,
+            position: W3C.CSS.Position,
             expected: String
         ) {
             #expect(position.description == expected)
@@ -139,18 +141,18 @@ extension `Position Tests` {
     @Suite
     struct `Position - Hashable Conformance` {
         @Test func `equal positions are equal`() {
-            #expect(Position.center == Position.keyword(.center))
-            #expect(Position.topLeft == Position.keywords(.top, .left))
+            #expect(W3C.CSS.Position.center == W3C.CSS.Position.keyword(.center))
+            #expect(W3C.CSS.Position.topLeft == W3C.CSS.Position.keywords(.top, .left))
         }
 
         @Test func `equal values are equal`() {
-            #expect(Position.value(.px(50)) == Position.value(.px(50)))
-            #expect(Position.values(.px(10), .px(20)) == Position.values(.px(10), .px(20)))
+            #expect(W3C.CSS.Position.value(.px(50)) == W3C.CSS.Position.value(.px(50)))
+            #expect(W3C.CSS.Position.values(.px(10), .px(20)) == W3C.CSS.Position.values(.px(10), .px(20)))
         }
 
         @Test func `different values are not equal`() {
-            #expect(Position.value(.px(50)) != Position.value(.px(75)))
-            #expect(Position.values(.px(10), .px(20)) != Position.values(.px(10), .px(30)))
+            #expect(W3C.CSS.Position.value(.px(50)) != W3C.CSS.Position.value(.px(75)))
+            #expect(W3C.CSS.Position.values(.px(10), .px(20)) != W3C.CSS.Position.values(.px(10), .px(30)))
         }
     }
 }
@@ -159,17 +161,17 @@ extension `Position Tests` {
     @Suite
     struct `Position - CSS Property Usage` {
         @Test func `position renders correctly in background-position property`() {
-            let backgroundPosition = "background-position: \(Position.center)"
+            let backgroundPosition = "background-position: \(W3C.CSS.Position.center)"
             #expect(backgroundPosition == "background-position: center")
         }
 
         @Test func `position renders correctly in transform-origin property`() {
-            let transformOrigin = "transform-origin: \(Position.topLeft)"
+            let transformOrigin = "transform-origin: \(W3C.CSS.Position.topLeft)"
             #expect(transformOrigin == "transform-origin: top left")
         }
 
         @Test func `position renders correctly in object-position property`() {
-            let objectPosition = "object-position: \(Position.values(.percentage(25), .px(10)))"
+            let objectPosition = "object-position: \(W3C.CSS.Position.values(.percentage(25), .px(10)))"
             #expect(objectPosition == "object-position: 25% 10px")
         }
     }
@@ -179,18 +181,18 @@ extension `Position Tests` {
     @Suite
     struct `Position - Edge Cases` {
         @Test func `zero pixel values`() {
-            #expect(Position.value(.px(0)).description == "0px")
-            #expect(Position.values(.px(0), .px(0)).description == "0px 0px")
+            #expect(W3C.CSS.Position.value(.px(0)).description == "0px")
+            #expect(W3C.CSS.Position.values(.px(0), .px(0)).description == "0px 0px")
         }
 
         @Test func `negative values`() {
-            #expect(Position.value(.px(-10)).description == "-10px")
-            #expect(Position.values(.px(-5), .px(-15)).description == "-5px -15px")
+            #expect(W3C.CSS.Position.value(.px(-10)).description == "-10px")
+            #expect(W3C.CSS.Position.values(.px(-5), .px(-15)).description == "-5px -15px")
         }
 
         @Test func `large percentage values`() {
-            #expect(Position.value(.percentage(100)).description == "100%")
-            #expect(Position.values(.percentage(0), .percentage(100)).description == "0% 100%")
+            #expect(W3C.CSS.Position.value(.percentage(100)).description == "100%")
+            #expect(W3C.CSS.Position.values(.percentage(0), .percentage(100)).description == "0% 100%")
         }
     }
 }
@@ -201,22 +203,22 @@ extension `Performance Tests` {
         @Test(.timeLimit(.minutes(1)))
         func `position keyword creation 100K times`() {
             for _ in 0..<100_000 {
-                _ = Position.keyword(.center)
+                _ = W3C.CSS.Position.keyword(.center)
             }
         }
 
         @Test(.timeLimit(.minutes(1)))
         func `position values creation 100K times`() {
             (0..<100_000).forEach { i in
-                _ = Position.values(.px(i), .px(i + 1))
+                _ = W3C.CSS.Position.values(.px(i), .px(i + 1))
             }
         }
 
         @Test(.timeLimit(.minutes(1)))
         func `position comparison 100K times`() {
-            let pos1 = Position.center
+            let pos1 = W3C.CSS.Position.center
             (0..<100_000).forEach { i in
-                _ = Position.values(.px(i), .px(i)) == pos1
+                _ = W3C.CSS.Position.values(.px(i), .px(i)) == pos1
             }
         }
     }

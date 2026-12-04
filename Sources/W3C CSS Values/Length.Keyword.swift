@@ -1,6 +1,6 @@
 public import W3C_CSS_Shared
 
-extension Length {
+extension W3C.CSS.Length {
     public enum Keyword: String, Sendable {
 
         case auto

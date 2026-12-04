@@ -1,13 +1,13 @@
 public import W3C_CSS_Shared
 public import W3C_CSS_Values
 
-extension TransformOrigin {
-    public enum Value: Sendable, Hashable, LengthPercentageConvertible {
+extension W3C.CSS.TransformOrigin {
+    public enum Value: Sendable, Hashable, W3C.CSS.LengthPercentageConvertible {
 
         case horizontalKeyword(HorizontalKeyword)
 
         case verticalKeyword(VerticalKeyword)
 
-        case lengthPercentage(LengthPercentage)
+        case lengthPercentage(W3C.CSS.LengthPercentage)
     }
 }

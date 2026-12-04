@@ -1,12 +1,12 @@
 public import W3C_CSS_Shared
 public import W3C_CSS_Values
 
-extension BorderImageWidth {
-    public enum WidthValue: Sendable, Hashable, CustomStringConvertible, LengthPercentageConvertible {
+extension W3C.CSS.BorderImageWidth {
+    public enum WidthValue: Sendable, Hashable, CustomStringConvertible, W3C.CSS.LengthPercentageConvertible {
 
-        case lengthPercentage(LengthPercentage)
+        case lengthPercentage(W3C.CSS.LengthPercentage)
 
-        case number(Number)
+        case number(W3C.CSS.Number)
 
         case auto
     }

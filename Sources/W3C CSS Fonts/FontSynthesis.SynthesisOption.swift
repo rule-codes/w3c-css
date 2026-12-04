@@ -1,6 +1,6 @@
 public import W3C_CSS_Shared
 
-extension FontSynthesis {
+extension W3C.CSS.FontSynthesis {
     public enum SynthesisOption: String, Sendable, CustomStringConvertible {
 
         case weight

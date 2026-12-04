@@ -4,6 +4,6 @@ import W3C_CSS_UI
 
 @Suite struct `MozImageRegion Tests` {
     @Test func `the vendor property is declared with its leading dash`() {
-        #expect(MozImageRegion.auto.declaration.description.hasPrefix("-moz-image-region:"))
+        #expect(W3C.CSS.MozImageRegion.auto.declaration.description.hasPrefix("-moz-image-region:"))
     }
 }

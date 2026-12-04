@@ -1,4 +1,6 @@
 import Testing
+public import W3C
+public import W3C_CSS_Shared
 import W3C_CSS_Values
 
 @testable import W3C_CSS_Color
@@ -9,16 +11,16 @@ extension `Hue Tests` {
     @Suite
     struct `Hue - Number Format` {
         @Test(arguments: [
-            (Number(120), "120"),
-            (Number(240.5), "240.5"),
-            (Number(0), "0"),
-            (Number(360), "360"),
+            (W3C.CSS.Number(120), "120"),
+            (W3C.CSS.Number(240.5), "240.5"),
+            (W3C.CSS.Number(0), "0"),
+            (W3C.CSS.Number(360), "360"),
         ])
         func `hue with number renders correctly`(
-            value: Number,
+            value: W3C.CSS.Number,
             expected: String
         ) {
-            let hue = Hue.number(value)
+            let hue = W3C.CSS.Hue.number(value)
             #expect(hue.description == expected)
         }
     }
@@ -28,16 +30,16 @@ extension `Hue Tests` {
     @Suite
     struct `Hue - Angle Format` {
         @Test(arguments: [
-            (Angle.deg(120), "120deg"),
-            (Angle.turn(0.5), "0.5turn"),
-            (Angle.rad(3.14159), "3.14159rad"),
-            (Angle.grad(100), "100grad"),
+            (W3C.CSS.Angle.deg(120), "120deg"),
+            (W3C.CSS.Angle.turn(0.5), "0.5turn"),
+            (W3C.CSS.Angle.rad(3.14159), "3.14159rad"),
+            (W3C.CSS.Angle.grad(100), "100grad"),
         ])
         func `hue with angle renders correctly`(
-            angle: Angle,
+            angle: W3C.CSS.Angle,
             expected: String
         ) {
-            let hue = Hue.angle(angle)
+            let hue = W3C.CSS.Hue.angle(angle)
             #expect(hue.description == expected)
         }
     }
@@ -47,37 +49,37 @@ extension `Hue Tests` {
     @Suite
     struct `Hue - Normalization` {
         @Test(arguments: [
-            (Hue.angle(.deg(120)), 120.0),
-            (Hue.number(Number(240)), 240.0),
-            (Hue.angle(.deg(0)), 0.0),
-            (Hue.angle(.deg(360)), 0.0),
+            (W3C.CSS.Hue.angle(.deg(120)), 120.0),
+            (W3C.CSS.Hue.number(W3C.CSS.Number(240)), 240.0),
+            (W3C.CSS.Hue.angle(.deg(0)), 0.0),
+            (W3C.CSS.Hue.angle(.deg(360)), 0.0),
         ])
         func `basic hue normalization`(
-            hue: Hue,
+            hue: W3C.CSS.Hue,
             expected: Double
         ) {
             #expect(hue.normalizedDegrees() == expected)
         }
 
         @Test(arguments: [
-            (Hue.angle(.deg(420)), 60.0),
-            (Hue.number(Number(540)), 180.0),
-            (Hue.angle(.deg(720)), 0.0),
+            (W3C.CSS.Hue.angle(.deg(420)), 60.0),
+            (W3C.CSS.Hue.number(W3C.CSS.Number(540)), 180.0),
+            (W3C.CSS.Hue.angle(.deg(720)), 0.0),
         ])
         func `hue over 360 wraps around`(
-            hue: Hue,
+            hue: W3C.CSS.Hue,
             expected: Double
         ) {
             #expect(hue.normalizedDegrees() == expected)
         }
 
         @Test(arguments: [
-            (Hue.angle(.deg(-120)), 240.0),
-            (Hue.number(Number(-90)), 270.0),
-            (Hue.angle(.deg(-360)), 0.0),
+            (W3C.CSS.Hue.angle(.deg(-120)), 240.0),
+            (W3C.CSS.Hue.number(W3C.CSS.Number(-90)), 270.0),
+            (W3C.CSS.Hue.angle(.deg(-360)), 0.0),
         ])
         func `negative hue wraps around`(
-            hue: Hue,
+            hue: W3C.CSS.Hue,
             expected: Double
         ) {
             #expect(hue.normalizedDegrees() == expected)
@@ -89,16 +91,16 @@ extension `Hue Tests` {
     @Suite
     struct `Hue - Angle Unit Normalization` {
         @Test func `turn to degrees normalization`() {
-            #expect(Hue.angle(.turn(0.25)).normalizedDegrees() == 90)
-            #expect(Hue.angle(.turn(1.5)).normalizedDegrees() == 180)
+            #expect(W3C.CSS.Hue.angle(.turn(0.25)).normalizedDegrees() == 90)
+            #expect(W3C.CSS.Hue.angle(.turn(1.5)).normalizedDegrees() == 180)
         }
 
         @Test func `radian to degrees normalization`() {
-            #expect(Hue.angle(.rad(.pi)).normalizedDegrees() == 180)
+            #expect(W3C.CSS.Hue.angle(.rad(.pi)).normalizedDegrees() == 180)
         }
 
         @Test func `grad to degrees normalization`() {
-            #expect(Hue.angle(.grad(400)).normalizedDegrees() == 0)
+            #expect(W3C.CSS.Hue.angle(.grad(400)).normalizedDegrees() == 0)
         }
     }
 }
@@ -107,27 +109,27 @@ extension `Hue Tests` {
     @Suite
     struct `Hue - Hashable Conformance` {
         @Test func `equal number hues are equal`() {
-            #expect(Hue.number(Number(120)) == Hue.number(Number(120)))
+            #expect(W3C.CSS.Hue.number(W3C.CSS.Number(120)) == W3C.CSS.Hue.number(W3C.CSS.Number(120)))
         }
 
         @Test func `equal angle hues are equal`() {
-            #expect(Hue.angle(.deg(240)) == Hue.angle(.deg(240)))
+            #expect(W3C.CSS.Hue.angle(.deg(240)) == W3C.CSS.Hue.angle(.deg(240)))
         }
 
         @Test func `different number values are not equal`() {
-            #expect(Hue.number(Number(120)) != Hue.number(Number(180)))
+            #expect(W3C.CSS.Hue.number(W3C.CSS.Number(120)) != W3C.CSS.Hue.number(W3C.CSS.Number(180)))
         }
 
         @Test func `different angle values are not equal`() {
-            #expect(Hue.angle(.deg(120)) != Hue.angle(.deg(240)))
+            #expect(W3C.CSS.Hue.angle(.deg(120)) != W3C.CSS.Hue.angle(.deg(240)))
         }
 
         @Test func `number and angle types are not equal`() {
-            #expect(Hue.number(Number(120)) != Hue.angle(.deg(120)))
+            #expect(W3C.CSS.Hue.number(W3C.CSS.Number(120)) != W3C.CSS.Hue.angle(.deg(120)))
         }
 
         @Test func `different angle units are not equal`() {
-            #expect(Hue.angle(.deg(180)) != Hue.angle(.turn(0.5)))
+            #expect(W3C.CSS.Hue.angle(.deg(180)) != W3C.CSS.Hue.angle(.turn(0.5)))
         }
     }
 }
@@ -136,12 +138,12 @@ extension `Hue Tests` {
     @Suite
     struct `Hue - Color Function Usage` {
         @Test(arguments: [
-            (Hue.angle(.deg(120)), "hsl(120deg, 100%, 50%)"),
-            (Hue.angle(.turn(0.25)), "hwb(0.25turn 20% 0%)"),
-            (Hue.number(Number(240)), "lch(50% 50 240)"),
+            (W3C.CSS.Hue.angle(.deg(120)), "hsl(120deg, 100%, 50%)"),
+            (W3C.CSS.Hue.angle(.turn(0.25)), "hwb(0.25turn 20% 0%)"),
+            (W3C.CSS.Hue.number(W3C.CSS.Number(240)), "lch(50% 50 240)"),
         ])
         func `hue is used correctly in color function context`(
-            hue: Hue,
+            hue: W3C.CSS.Hue,
             expected: String
         ) {
             let hslResult = "hsl(\(hue), 100%, 50%)"
@@ -158,33 +160,33 @@ extension `Hue Tests` {
     @Suite
     struct `Hue - Edge Cases` {
         @Test func `zero hue with number`() {
-            #expect(Hue.number(Number(0)).description == "0")
+            #expect(W3C.CSS.Hue.number(W3C.CSS.Number(0)).description == "0")
         }
 
         @Test func `zero hue with degrees`() {
-            #expect(Hue.angle(.deg(0)).description == "0deg")
+            #expect(W3C.CSS.Hue.angle(.deg(0)).description == "0deg")
         }
 
         @Test func `maximum standard hue`() {
-            #expect(Hue.number(Number(360)).description == "360")
+            #expect(W3C.CSS.Hue.number(W3C.CSS.Number(360)).description == "360")
         }
 
         @Test func `very large hue value normalizes`() {
-            let largeHue = Hue.number(Number(1080))
+            let largeHue = W3C.CSS.Hue.number(W3C.CSS.Number(1080))
             #expect(largeHue.normalizedDegrees() == 0)
         }
 
         @Test func `very negative hue value normalizes`() {
-            let negativeHue = Hue.angle(.deg(-720))
+            let negativeHue = W3C.CSS.Hue.angle(.deg(-720))
             #expect(negativeHue.normalizedDegrees() == 0)
         }
 
         @Test func `fractional degree values`() {
-            #expect(Hue.angle(.deg(120.5)).description == "120.5deg")
+            #expect(W3C.CSS.Hue.angle(.deg(120.5)).description == "120.5deg")
         }
 
         @Test func `fractional number values`() {
-            #expect(Hue.number(Number(240.75)).description == "240.75")
+            #expect(W3C.CSS.Hue.number(W3C.CSS.Number(240.75)).description == "240.75")
         }
     }
 }
@@ -196,7 +198,7 @@ extension `Performance Tests` {
         func `hue creation with number 100K times`() {
             (0..<100_000).forEach { i in
                 let value = Double(i % 360)
-                _ = Hue.number(Number(value))
+                _ = W3C.CSS.Hue.number(W3C.CSS.Number(value))
             }
         }
 
@@ -204,13 +206,13 @@ extension `Performance Tests` {
         func `hue creation with degrees 100K times`() {
             (0..<100_000).forEach { i in
                 let value = Double(i % 360)
-                _ = Hue.angle(.deg(value))
+                _ = W3C.CSS.Hue.angle(.deg(value))
             }
         }
 
         @Test(.timeLimit(.minutes(1)))
         func `hue normalization 100K times`() {
-            let hue = Hue.angle(.deg(420))
+            let hue = W3C.CSS.Hue.angle(.deg(420))
             for _ in 0..<100_000 {
                 _ = hue.normalizedDegrees()
             }
@@ -218,8 +220,8 @@ extension `Performance Tests` {
 
         @Test(.timeLimit(.minutes(1)))
         func `hue comparison 100K times`() {
-            let hue1 = Hue.number(Number(120))
-            let hue2 = Hue.angle(.deg(240))
+            let hue1 = W3C.CSS.Hue.number(W3C.CSS.Number(120))
+            let hue2 = W3C.CSS.Hue.angle(.deg(240))
             for _ in 0..<100_000 {
                 _ = hue1 == hue2
             }
@@ -229,7 +231,7 @@ extension `Performance Tests` {
         func `hue description access 100K times`() {
             (0..<100_000).forEach { i in
                 let value = Double(i % 360)
-                let hue = Hue.angle(.deg(value))
+                let hue = W3C.CSS.Hue.angle(.deg(value))
                 _ = hue.description
             }
         }

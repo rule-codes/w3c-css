@@ -18,7 +18,7 @@ extension W3C.CSS.Selector {
 
     public static let nesting = Self(.init([.nesting]))
 
-    public static func type(_ name: TypeSelector) -> Self { Self(.init([.type(name)])) }
+    public static func type(_ name: W3C.CSS.TypeSelector) -> Self { Self(.init([.type(name)])) }
 
     public static func `class`(_ name: String) -> Self { Self(.init([.class(name)])) }
 
@@ -28,11 +28,11 @@ extension W3C.CSS.Selector {
 
     public static func id(_ name: String) -> Self { Self(.init([.id(name)])) }
 
-    public static func attribute(_ attribute: AttributeSelector) -> Self { Self(.init([.attribute(attribute)])) }
+    public static func attribute(_ attribute: W3C.CSS.AttributeSelector) -> Self { Self(.init([.attribute(attribute)])) }
 
     public static func attribute(_ name: String) -> Self { .attribute(.init(attribute: name)) }
 
-    public static func attribute(_ name: String, _ match: AttributeSelector.Operator, _ value: String) -> Self {
+    public static func attribute(_ name: String, _ match: W3C.CSS.AttributeSelector.Operator, _ value: String) -> Self {
         .attribute(.init(attribute: name, value: value, operator: match))
     }
 
@@ -59,11 +59,11 @@ extension W3C.CSS.Selector {
 
     public func id(_ name: String) -> Self { and(.id(name)) }
 
-    public func attribute(_ attribute: AttributeSelector) -> Self { and(.attribute(attribute)) }
+    public func attribute(_ attribute: W3C.CSS.AttributeSelector) -> Self { and(.attribute(attribute)) }
 
     public func attribute(_ name: String) -> Self { and(.attribute(.init(attribute: name))) }
 
-    public func attribute(_ name: String, _ match: AttributeSelector.Operator, _ value: String) -> Self {
+    public func attribute(_ name: String, _ match: W3C.CSS.AttributeSelector.Operator, _ value: String) -> Self {
         and(.attribute(.init(attribute: name, value: value, operator: match)))
     }
 

@@ -1,4 +1,6 @@
 import Testing
+public import W3C
+public import W3C_CSS_Shared
 
 @testable import W3C_CSS_Fonts
 
@@ -8,7 +10,7 @@ extension `AbsoluteSize Tests` {
     @Suite
     struct `AbsoluteSize - Values and Descriptions` {
         @Test(arguments: [
-            (AbsoluteSize.xxSmall, "xx-small"),
+            (W3C.CSS.AbsoluteSize.xxSmall, "xx-small"),
             (.xSmall, "x-small"),
             (.small, "small"),
             (.medium, "medium"),
@@ -17,12 +19,12 @@ extension `AbsoluteSize Tests` {
             (.xxLarge, "xx-large"),
             (.xxxLarge, "xxx-large"),
         ])
-        func `absolute size has correct description`(size: AbsoluteSize, expected: String) {
+        func `absolute size has correct description`(size: W3C.CSS.AbsoluteSize, expected: String) {
             #expect(size.description == expected)
         }
 
         @Test(arguments: [
-            (AbsoluteSize.xxSmall, "xx-small"),
+            (W3C.CSS.AbsoluteSize.xxSmall, "xx-small"),
             (.xSmall, "x-small"),
             (.small, "small"),
             (.medium, "medium"),
@@ -31,7 +33,7 @@ extension `AbsoluteSize Tests` {
             (.xxLarge, "xx-large"),
             (.xxxLarge, "xxx-large"),
         ])
-        func `absolute size has correct raw value`(size: AbsoluteSize, expected: String) {
+        func `absolute size has correct raw value`(size: W3C.CSS.AbsoluteSize, expected: String) {
             #expect(size.rawValue == expected)
         }
     }
@@ -41,7 +43,7 @@ extension `AbsoluteSize Tests` {
     @Suite
     struct `AbsoluteSize - RawRepresentable Conformance` {
         @Test(arguments: [
-            ("xx-small", AbsoluteSize.xxSmall),
+            ("xx-small", W3C.CSS.AbsoluteSize.xxSmall),
             ("x-small", .xSmall),
             ("small", .small),
             ("medium", .medium),
@@ -50,14 +52,14 @@ extension `AbsoluteSize Tests` {
             ("xx-large", .xxLarge),
             ("xxx-large", .xxxLarge),
         ])
-        func `absolute size can be created from raw value`(rawValue: String, expected: AbsoluteSize) {
-            #expect(AbsoluteSize(rawValue: rawValue) == expected)
+        func `absolute size can be created from raw value`(rawValue: String, expected: W3C.CSS.AbsoluteSize) {
+            #expect(W3C.CSS.AbsoluteSize(rawValue: rawValue) == expected)
         }
 
         @Test func `invalid raw value returns nil`() {
-            #expect(AbsoluteSize(rawValue: "invalid") == nil)
-            #expect(AbsoluteSize(rawValue: "xxxx-large") == nil)
-            #expect(AbsoluteSize(rawValue: "tiny") == nil)
+            #expect(W3C.CSS.AbsoluteSize(rawValue: "invalid") == nil)
+            #expect(W3C.CSS.AbsoluteSize(rawValue: "xxxx-large") == nil)
+            #expect(W3C.CSS.AbsoluteSize(rawValue: "tiny") == nil)
         }
     }
 }
@@ -66,14 +68,14 @@ extension `AbsoluteSize Tests` {
     @Suite
     struct `AbsoluteSize - Hashable Conformance` {
         @Test func `equal absolute sizes are equal`() {
-            let small1 = AbsoluteSize.small
-            let small2 = AbsoluteSize.small
+            let small1 = W3C.CSS.AbsoluteSize.small
+            let small2 = W3C.CSS.AbsoluteSize.small
             #expect(small1 == small2)
         }
 
         @Test func `different absolute sizes are not equal`() {
-            let small = AbsoluteSize.small
-            let medium = AbsoluteSize.medium
+            let small = W3C.CSS.AbsoluteSize.small
+            let medium = W3C.CSS.AbsoluteSize.medium
             #expect(small != medium)
         }
     }
@@ -84,7 +86,7 @@ extension `AbsoluteSize Tests` {
     struct `AbsoluteSize - Logical Ordering` {
         @Test func `sizes follow logical progression from smallest to largest`() {
             let sizes = [
-                AbsoluteSize.xxSmall,
+                W3C.CSS.AbsoluteSize.xxSmall,
                 .xSmall,
                 .small,
                 .medium,
@@ -105,7 +107,7 @@ extension `AbsoluteSize Tests` {
         }
 
         @Test func `all sizes are unique`() {
-            let sizes: [AbsoluteSize] = [
+            let sizes: [W3C.CSS.AbsoluteSize] = [
                 .xxSmall, .xSmall, .small, .medium,
                 .large, .xLarge, .xxLarge, .xxxLarge,
             ]
@@ -122,16 +124,16 @@ extension `AbsoluteSize Tests` {
     @Suite
     struct `AbsoluteSize - CSS Property Usage` {
         @Test func `absolute size renders correctly in font-size property`() {
-            let fontSize = "font-size: \(AbsoluteSize.medium)"
+            let fontSize = "font-size: \(W3C.CSS.AbsoluteSize.medium)"
             #expect(fontSize == "font-size: medium")
         }
 
         @Test(arguments: [
-            (AbsoluteSize.small, "font-size: small"),
+            (W3C.CSS.AbsoluteSize.small, "font-size: small"),
             (.large, "font-size: large"),
             (.xLarge, "font-size: x-large"),
         ])
-        func `various absolute sizes render correctly`(size: AbsoluteSize, expected: String) {
+        func `various absolute sizes render correctly`(size: W3C.CSS.AbsoluteSize, expected: String) {
             let fontSize = "font-size: \(size)"
             #expect(fontSize == expected)
         }
@@ -143,23 +145,23 @@ extension `AbsoluteSize Tests` {
     struct `AbsoluteSize - CSS Specification` {
         @Test func `medium is the default baseline size`() {
 
-            #expect(AbsoluteSize.medium.description == "medium")
+            #expect(W3C.CSS.AbsoluteSize.medium.description == "medium")
         }
 
         @Test func `size values use hyphenated format`() {
 
-            #expect(AbsoluteSize.xxSmall.description.contains("-"))
-            #expect(AbsoluteSize.xSmall.description.contains("-"))
-            #expect(AbsoluteSize.xLarge.description.contains("-"))
-            #expect(AbsoluteSize.xxLarge.description.contains("-"))
-            #expect(AbsoluteSize.xxxLarge.description.contains("-"))
+            #expect(W3C.CSS.AbsoluteSize.xxSmall.description.contains("-"))
+            #expect(W3C.CSS.AbsoluteSize.xSmall.description.contains("-"))
+            #expect(W3C.CSS.AbsoluteSize.xLarge.description.contains("-"))
+            #expect(W3C.CSS.AbsoluteSize.xxLarge.description.contains("-"))
+            #expect(W3C.CSS.AbsoluteSize.xxxLarge.description.contains("-"))
         }
 
         @Test func `single word sizes have no hyphens`() {
 
-            #expect(!AbsoluteSize.small.description.contains("-"))
-            #expect(!AbsoluteSize.medium.description.contains("-"))
-            #expect(!AbsoluteSize.large.description.contains("-"))
+            #expect(!W3C.CSS.AbsoluteSize.small.description.contains("-"))
+            #expect(!W3C.CSS.AbsoluteSize.medium.description.contains("-"))
+            #expect(!W3C.CSS.AbsoluteSize.large.description.contains("-"))
         }
     }
 }
@@ -168,15 +170,15 @@ extension `AbsoluteSize Tests` {
     @Suite
     struct `AbsoluteSize - Edge Cases` {
         @Test func `smallest size is xx-small`() {
-            #expect(AbsoluteSize.xxSmall.description == "xx-small")
+            #expect(W3C.CSS.AbsoluteSize.xxSmall.description == "xx-small")
         }
 
         @Test func `largest size is xxx-large`() {
-            #expect(AbsoluteSize.xxxLarge.description == "xxx-large")
+            #expect(W3C.CSS.AbsoluteSize.xxxLarge.description == "xxx-large")
         }
 
         @Test func `no uppercase in raw values`() {
-            let allSizes: [AbsoluteSize] = [
+            let allSizes: [W3C.CSS.AbsoluteSize] = [
                 .xxSmall, .xSmall, .small, .medium,
                 .large, .xLarge, .xxLarge, .xxxLarge,
             ]
@@ -187,9 +189,9 @@ extension `AbsoluteSize Tests` {
 
         @Test func `case sensitivity in raw value initialization`() {
 
-            #expect(AbsoluteSize(rawValue: "Medium") == nil)
-            #expect(AbsoluteSize(rawValue: "SMALL") == nil)
-            #expect(AbsoluteSize(rawValue: "medium") == .medium)
+            #expect(W3C.CSS.AbsoluteSize(rawValue: "Medium") == nil)
+            #expect(W3C.CSS.AbsoluteSize(rawValue: "SMALL") == nil)
+            #expect(W3C.CSS.AbsoluteSize(rawValue: "medium") == .medium)
         }
     }
 }
@@ -199,18 +201,18 @@ extension `AbsoluteSize Tests` {
     struct `AbsoluteSize - Size Scale` {
         @Test func `progression uses x prefix for extra sizes`() {
 
-            #expect(AbsoluteSize.xSmall.description == "x-small")
-            #expect(AbsoluteSize.xxSmall.description == "xx-small")
+            #expect(W3C.CSS.AbsoluteSize.xSmall.description == "x-small")
+            #expect(W3C.CSS.AbsoluteSize.xxSmall.description == "xx-small")
 
-            #expect(AbsoluteSize.xLarge.description == "x-large")
-            #expect(AbsoluteSize.xxLarge.description == "xx-large")
-            #expect(AbsoluteSize.xxxLarge.description == "xxx-large")
+            #expect(W3C.CSS.AbsoluteSize.xLarge.description == "x-large")
+            #expect(W3C.CSS.AbsoluteSize.xxLarge.description == "xx-large")
+            #expect(W3C.CSS.AbsoluteSize.xxxLarge.description == "xxx-large")
         }
 
         @Test func `base sizes are single words`() {
-            #expect(AbsoluteSize.small.description == "small")
-            #expect(AbsoluteSize.medium.description == "medium")
-            #expect(AbsoluteSize.large.description == "large")
+            #expect(W3C.CSS.AbsoluteSize.small.description == "small")
+            #expect(W3C.CSS.AbsoluteSize.medium.description == "medium")
+            #expect(W3C.CSS.AbsoluteSize.large.description == "large")
         }
     }
 }
@@ -220,7 +222,7 @@ extension `Performance Tests` {
     struct `AbsoluteSize - Performance` {
         @Test(.timeLimit(.minutes(1)))
         func `absolute size raw value access 100K times`() {
-            let sizes: [AbsoluteSize] = [
+            let sizes: [W3C.CSS.AbsoluteSize] = [
                 .xxSmall, .small, .medium, .large, .xxLarge,
             ]
             (0..<100_000).forEach { i in
@@ -230,7 +232,7 @@ extension `Performance Tests` {
 
         @Test(.timeLimit(.minutes(1)))
         func `absolute size description generation 100K times`() {
-            let size = AbsoluteSize.medium
+            let size = W3C.CSS.AbsoluteSize.medium
             for _ in 0..<100_000 {
                 _ = size.description
             }
@@ -238,8 +240,8 @@ extension `Performance Tests` {
 
         @Test(.timeLimit(.minutes(1)))
         func `absolute size comparison 100K times`() {
-            let medium = AbsoluteSize.medium
-            let sizes: [AbsoluteSize] = [
+            let medium = W3C.CSS.AbsoluteSize.medium
+            let sizes: [W3C.CSS.AbsoluteSize] = [
                 .xxSmall, .small, .medium, .large, .xxLarge,
             ]
             (0..<100_000).forEach { i in

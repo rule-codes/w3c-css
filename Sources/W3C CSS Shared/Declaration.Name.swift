@@ -1,4 +1,4 @@
-extension Declaration {
+extension W3C.CSS.Declaration {
     /// The name of a property, where a value names one: `transition-property`, `will-change`
     /// (CSS Transitions Level 1, section 2.1). It is made from the property's own type or from a
     /// custom property, so a use refers to a declaration.
@@ -7,7 +7,7 @@ extension Declaration {
         public let text: String
 
         /// The name of the property type `Named`.
-        public init<Named: Property>(_ property: Named.Type) {
+        public init<Named: W3C.CSS.Property>(_ property: Named.Type) {
             self.text = Named.property
         }
 
@@ -23,7 +23,7 @@ extension Declaration {
     }
 }
 
-extension Declaration.Name {
+extension W3C.CSS.Declaration.Name {
     /// A name read at run time: a custom property where the text starts with two dashes, else an identifier.
     public init(_ text: String) {
         if text.hasPrefix("--") {
@@ -34,11 +34,11 @@ extension Declaration.Name {
     }
 }
 
-extension Declaration.Name: CustomStringConvertible {
+extension W3C.CSS.Declaration.Name: CustomStringConvertible {
     public var description: String { text }
 }
 
-extension Declaration.Name: ExpressibleByStringLiteral {
+extension W3C.CSS.Declaration.Name: ExpressibleByStringLiteral {
     /// A property by its identifier, or a custom property where the text starts with two dashes.
     public init(stringLiteral value: String) {
         self.init(value)

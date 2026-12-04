@@ -10,12 +10,12 @@ extension W3C.CSS.Rule {
     /// that apply to this rule's elements where its condition holds.
     public struct Style: Sendable, Hashable {
         public var selectors: W3C.CSS.Selector.List
-        public var declarations: [Declaration]
+        public var declarations: [W3C.CSS.Declaration]
         public var rules: [W3C.CSS.Rule]
 
         public init(
             _ selectors: W3C.CSS.Selector.List,
-            _ declarations: [Declaration],
+            _ declarations: [W3C.CSS.Declaration],
             rules: [W3C.CSS.Rule] = []
         ) {
             self.selectors = selectors

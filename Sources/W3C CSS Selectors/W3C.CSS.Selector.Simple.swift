@@ -5,10 +5,10 @@ extension W3C.CSS.Selector {
     public enum Simple: Sendable, Hashable {
         case universal
         case nesting
-        case type(TypeSelector)
+        case type(W3C.CSS.TypeSelector)
         case `class`(String)
         case id(String)
-        case attribute(AttributeSelector)
+        case attribute(W3C.CSS.AttributeSelector)
         case pseudoClass(Pseudo.Class)
         case pseudoElement(Pseudo.Element)
     }

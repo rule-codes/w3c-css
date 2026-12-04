@@ -1,6 +1,6 @@
-import W3C_CSS_Shared
+public import W3C_CSS_Shared
 
-extension Position {
+extension W3C.CSS.Position {
     public enum Keyword: String, Sendable, Hashable {
 
         case center

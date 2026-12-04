@@ -1,7 +1,7 @@
 public import W3C_CSS_Shared
 import W3C_CSS_Values
 
-extension WebkitMaskComposite {
+extension W3C.CSS.WebkitMaskComposite {
     public enum CompositeOperation: String, Sendable, Hashable, CaseIterable {
 
         case clear

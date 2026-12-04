@@ -11,7 +11,7 @@ extension `AnimationIterationCount Tests` {
     struct `AnimationIterationCount - Declaration` {
         @Test func `renders declaration correctly`() {
             #expect(
-                AnimationIterationCount.infinite.declaration.description
+                W3C.CSS.AnimationIterationCount.infinite.declaration.description
                     == "animation-iteration-count:infinite"
             )
         }
@@ -22,7 +22,7 @@ extension `AnimationIterationCount Tests` {
     @Suite
     struct `AnimationIterationCount - Infinite Value` {
         @Test func `renders infinite value correctly`() {
-            #expect(AnimationIterationCount.infinite.description == "infinite")
+            #expect(W3C.CSS.AnimationIterationCount.infinite.description == "infinite")
         }
     }
 }
@@ -31,13 +31,13 @@ extension `AnimationIterationCount Tests` {
     @Suite
     struct `AnimationIterationCount - Count Values` {
         @Test(arguments: [
-            (AnimationIterationCount.count(3), "3"),
-            (AnimationIterationCount.count(2.5), "2.5"),
-            (AnimationIterationCount.count(1), "1"),
-            (AnimationIterationCount.count(10), "10"),
+            (W3C.CSS.AnimationIterationCount.count(3), "3"),
+            (W3C.CSS.AnimationIterationCount.count(2.5), "2.5"),
+            (W3C.CSS.AnimationIterationCount.count(1), "1"),
+            (W3C.CSS.AnimationIterationCount.count(10), "10"),
         ])
         func `renders count values correctly`(
-            value: AnimationIterationCount,
+            value: W3C.CSS.AnimationIterationCount,
             expected: String
         ) {
             #expect(value.description == expected)
@@ -58,7 +58,7 @@ extension `AnimationIterationCount Tests` {
             value: Int,
             expected: String
         ) {
-            let count: AnimationIterationCount = AnimationIterationCount(integerLiteral: value)
+            let count: W3C.CSS.AnimationIterationCount = W3C.CSS.AnimationIterationCount(integerLiteral: value)
             #expect(count.description == expected)
         }
     }
@@ -77,7 +77,7 @@ extension `AnimationIterationCount Tests` {
             value: Double,
             expected: String
         ) {
-            let count: AnimationIterationCount = AnimationIterationCount(floatLiteral: value)
+            let count: W3C.CSS.AnimationIterationCount = W3C.CSS.AnimationIterationCount(floatLiteral: value)
             #expect(count.description == expected)
         }
     }
@@ -96,17 +96,17 @@ extension `AnimationIterationCount Tests` {
             value: Double,
             expected: String
         ) {
-            let count: AnimationIterationCount = AnimationIterationCount(floatLiteral: value)
+            let count: W3C.CSS.AnimationIterationCount = W3C.CSS.AnimationIterationCount(floatLiteral: value)
             #expect(count.description == expected)
         }
 
         @Test func `zero clamps to 1`() {
-            let count: AnimationIterationCount = 0
+            let count: W3C.CSS.AnimationIterationCount = 0
             #expect(count.description == "1")
         }
 
         @Test func `negative values clamp to 1`() {
-            let count: AnimationIterationCount = -5
+            let count: W3C.CSS.AnimationIterationCount = -5
             #expect(count.description == "1")
         }
     }
@@ -116,14 +116,14 @@ extension `AnimationIterationCount Tests` {
     @Suite
     struct `AnimationIterationCount - Global Values` {
         @Test(arguments: [
-            (AnimationIterationCount.inherit, "inherit"),
-            (AnimationIterationCount.initial, "initial"),
-            (AnimationIterationCount.revert, "revert"),
-            (AnimationIterationCount.revertLayer, "revert-layer"),
-            (AnimationIterationCount.unset, "unset"),
+            (W3C.CSS.AnimationIterationCount.inherit, "inherit"),
+            (W3C.CSS.AnimationIterationCount.initial, "initial"),
+            (W3C.CSS.AnimationIterationCount.revert, "revert"),
+            (W3C.CSS.AnimationIterationCount.revertLayer, "revert-layer"),
+            (W3C.CSS.AnimationIterationCount.unset, "unset"),
         ])
         func `renders global values correctly`(
-            value: AnimationIterationCount,
+            value: W3C.CSS.AnimationIterationCount,
             expected: String
         ) {
             #expect(value.description == expected)
@@ -135,7 +135,7 @@ extension `AnimationIterationCount Tests` {
     @Suite
     struct `AnimationIterationCount - Property Protocol` {
         @Test func `conforms to Property protocol`() {
-            #expect(AnimationIterationCount.property == "animation-iteration-count")
+            #expect(W3C.CSS.AnimationIterationCount.property == "animation-iteration-count")
         }
     }
 }
@@ -144,24 +144,24 @@ extension `AnimationIterationCount Tests` {
     @Suite
     struct `AnimationIterationCount - Edge Cases` {
         @Test func `handles very large counts`() {
-            let largeCount = AnimationIterationCount.count(999999)
+            let largeCount = W3C.CSS.AnimationIterationCount.count(999999)
             #expect(largeCount.description == "999999")
         }
 
         @Test func `handles fractional counts`() {
-            #expect(AnimationIterationCount.count(1.5).description == "1.5")
-            #expect(AnimationIterationCount.count(0.25).description == "0.25")
+            #expect(W3C.CSS.AnimationIterationCount.count(1.5).description == "1.5")
+            #expect(W3C.CSS.AnimationIterationCount.count(0.25).description == "0.25")
         }
 
         @Test func `infinite is distinct from numeric values`() {
             #expect(
-                AnimationIterationCount.infinite.description
-                    != AnimationIterationCount.count(999999).description
+                W3C.CSS.AnimationIterationCount.infinite.description
+                    != W3C.CSS.AnimationIterationCount.count(999999).description
             )
         }
 
         @Test func `minimum valid count is 1`() {
-            let minCount: AnimationIterationCount = 0.001
+            let minCount: W3C.CSS.AnimationIterationCount = 0.001
             #expect(minCount.description == "0.001")
         }
     }
@@ -171,24 +171,24 @@ extension `AnimationIterationCount Tests` {
     @Suite
     struct `AnimationIterationCount - CSS Property Usage` {
         @Test func `renders correctly in CSS rule`() {
-            let css = "animation-iteration-count: \(AnimationIterationCount.count(3))"
+            let css = "animation-iteration-count: \(W3C.CSS.AnimationIterationCount.count(3))"
             #expect(css == "animation-iteration-count: 3")
         }
 
         @Test func `declaration renders complete property`() {
-            let decl = AnimationIterationCount.infinite.declaration
+            let decl = W3C.CSS.AnimationIterationCount.infinite.declaration
             #expect(decl.description == "animation-iteration-count:infinite")
         }
 
         @Test func `fractional count renders correctly`() {
-            let css = "animation-iteration-count: \(AnimationIterationCount.count(2.5))"
+            let css = "animation-iteration-count: \(W3C.CSS.AnimationIterationCount.count(2.5))"
             #expect(css == "animation-iteration-count: 2.5")
         }
 
         @Test func `multiple counts can be combined in array notation`() {
             let counts = [
-                AnimationIterationCount.count(1), AnimationIterationCount.count(2),
-                AnimationIterationCount.infinite,
+                W3C.CSS.AnimationIterationCount.count(1), W3C.CSS.AnimationIterationCount.count(2),
+                W3C.CSS.AnimationIterationCount.infinite,
             ]
             let css = counts.map(\.description).joined(separator: ", ")
             #expect(css == "1, 2, infinite")
@@ -202,13 +202,13 @@ extension `Performance Tests` {
         @Test(.timeLimit(.minutes(1)))
         func `creation 100K times`() {
             (0..<100_000).forEach { i in
-                _ = AnimationIterationCount.count(Number(Double(i)))
+                _ = W3C.CSS.AnimationIterationCount.count(W3C.CSS.Number(Double(i)))
             }
         }
 
         @Test(.timeLimit(.minutes(1)))
         func `description generation 100K times`() {
-            let count = AnimationIterationCount.count(3)
+            let count = W3C.CSS.AnimationIterationCount.count(3)
             for _ in 0..<100_000 {
                 _ = count.description
             }
@@ -217,7 +217,7 @@ extension `Performance Tests` {
         @Test(.timeLimit(.minutes(1)))
         func `literal initialization 100K times`() {
             (0..<100_000).forEach { i in
-                let _: AnimationIterationCount = AnimationIterationCount(integerLiteral: i)
+                let _: W3C.CSS.AnimationIterationCount = W3C.CSS.AnimationIterationCount(integerLiteral: i)
             }
         }
     }

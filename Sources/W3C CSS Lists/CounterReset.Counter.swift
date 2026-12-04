@@ -1,6 +1,6 @@
 public import W3C_CSS_Shared
 
-extension CounterReset {
+extension W3C.CSS.CounterReset {
     public struct Counter: Sendable, Hashable {
 
         public let name: W3C.CSSOM.CustomIdent

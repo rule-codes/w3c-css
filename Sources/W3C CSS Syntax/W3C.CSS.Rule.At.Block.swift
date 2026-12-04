@@ -4,6 +4,6 @@ extension W3C.CSS.Rule.At {
     /// What an at-rule's block holds.
     public enum Block: Sendable, Hashable {
         case rules([W3C.CSS.Rule])
-        case declarations([Declaration])
+        case declarations([W3C.CSS.Declaration])
     }
 }

@@ -9,7 +9,7 @@ extension `AlignmentBaseline Tests` {
     @Suite
     struct `AlignmentBaseline - Property Protocol` {
         @Test func `alignment-baseline property name is correct`() {
-            #expect(AlignmentBaseline.property == "alignment-baseline")
+            #expect(W3C.CSS.AlignmentBaseline.property == "alignment-baseline")
         }
     }
 }
@@ -18,14 +18,14 @@ extension `AlignmentBaseline Tests` {
     @Suite
     struct `AlignmentBaseline - Declaration Rendering` {
         @Test(arguments: [
-            (AlignmentBaseline.baseline, "alignment-baseline:baseline"),
-            (AlignmentBaseline.textTop, "alignment-baseline:text-top"),
-            (AlignmentBaseline.alphabetic, "alignment-baseline:alphabetic"),
-            (AlignmentBaseline.middle, "alignment-baseline:middle"),
-            (AlignmentBaseline.auto, "alignment-baseline:auto"),
+            (W3C.CSS.AlignmentBaseline.baseline, "alignment-baseline:baseline"),
+            (W3C.CSS.AlignmentBaseline.textTop, "alignment-baseline:text-top"),
+            (W3C.CSS.AlignmentBaseline.alphabetic, "alignment-baseline:alphabetic"),
+            (W3C.CSS.AlignmentBaseline.middle, "alignment-baseline:middle"),
+            (W3C.CSS.AlignmentBaseline.auto, "alignment-baseline:auto"),
         ])
         func `declaration renders correctly`(
-            value: AlignmentBaseline,
+            value: W3C.CSS.AlignmentBaseline,
             expected: String
         ) {
             #expect(value.declaration.description == expected)
@@ -37,7 +37,7 @@ extension `AlignmentBaseline Tests` {
     @Suite
     struct `AlignmentBaseline - Baseline Value` {
         @Test func `baseline value renders correctly`() {
-            #expect(AlignmentBaseline.baseline.description == "baseline")
+            #expect(W3C.CSS.AlignmentBaseline.baseline.description == "baseline")
         }
     }
 }
@@ -46,11 +46,11 @@ extension `AlignmentBaseline Tests` {
     @Suite
     struct `AlignmentBaseline - Text Edge Values` {
         @Test(arguments: [
-            (AlignmentBaseline.textTop, "text-top"),
-            (AlignmentBaseline.textBottom, "text-bottom"),
+            (W3C.CSS.AlignmentBaseline.textTop, "text-top"),
+            (W3C.CSS.AlignmentBaseline.textBottom, "text-bottom"),
         ])
         func `text edge values render correctly`(
-            value: AlignmentBaseline,
+            value: W3C.CSS.AlignmentBaseline,
             expected: String
         ) {
             #expect(value.description == expected)
@@ -62,14 +62,14 @@ extension `AlignmentBaseline Tests` {
     @Suite
     struct `AlignmentBaseline - Main Alignment Values` {
         @Test(arguments: [
-            (AlignmentBaseline.alphabetic, "alphabetic"),
-            (AlignmentBaseline.central, "central"),
-            (AlignmentBaseline.ideographic, "ideographic"),
-            (AlignmentBaseline.mathematical, "mathematical"),
-            (AlignmentBaseline.middle, "middle"),
+            (W3C.CSS.AlignmentBaseline.alphabetic, "alphabetic"),
+            (W3C.CSS.AlignmentBaseline.central, "central"),
+            (W3C.CSS.AlignmentBaseline.ideographic, "ideographic"),
+            (W3C.CSS.AlignmentBaseline.mathematical, "mathematical"),
+            (W3C.CSS.AlignmentBaseline.middle, "middle"),
         ])
         func `main alignment values render correctly`(
-            value: AlignmentBaseline,
+            value: W3C.CSS.AlignmentBaseline,
             expected: String
         ) {
             #expect(value.description == expected)
@@ -81,15 +81,15 @@ extension `AlignmentBaseline Tests` {
     @Suite
     struct `AlignmentBaseline - Deprecated Values` {
         @Test(arguments: [
-            (AlignmentBaseline.auto, "auto"),
-            (AlignmentBaseline.beforeEdge, "before-edge"),
-            (AlignmentBaseline.afterEdge, "after-edge"),
-            (AlignmentBaseline.hanging, "hanging"),
-            (AlignmentBaseline.textBeforeEdge, "text-before-edge"),
-            (AlignmentBaseline.textAfterEdge, "text-after-edge"),
+            (W3C.CSS.AlignmentBaseline.auto, "auto"),
+            (W3C.CSS.AlignmentBaseline.beforeEdge, "before-edge"),
+            (W3C.CSS.AlignmentBaseline.afterEdge, "after-edge"),
+            (W3C.CSS.AlignmentBaseline.hanging, "hanging"),
+            (W3C.CSS.AlignmentBaseline.textBeforeEdge, "text-before-edge"),
+            (W3C.CSS.AlignmentBaseline.textAfterEdge, "text-after-edge"),
         ])
         func `deprecated values render correctly`(
-            value: AlignmentBaseline,
+            value: W3C.CSS.AlignmentBaseline,
             expected: String
         ) {
             #expect(value.description == expected)
@@ -101,14 +101,14 @@ extension `AlignmentBaseline Tests` {
     @Suite
     struct `AlignmentBaseline - Global Values` {
         @Test(arguments: [
-            (AlignmentBaseline.inherit, "inherit"),
-            (AlignmentBaseline.initial, "initial"),
-            (AlignmentBaseline.revert, "revert"),
-            (AlignmentBaseline.revertLayer, "revert-layer"),
-            (AlignmentBaseline.unset, "unset"),
+            (W3C.CSS.AlignmentBaseline.inherit, "inherit"),
+            (W3C.CSS.AlignmentBaseline.initial, "initial"),
+            (W3C.CSS.AlignmentBaseline.revert, "revert"),
+            (W3C.CSS.AlignmentBaseline.revertLayer, "revert-layer"),
+            (W3C.CSS.AlignmentBaseline.unset, "unset"),
         ])
         func `global values render correctly`(
-            value: AlignmentBaseline,
+            value: W3C.CSS.AlignmentBaseline,
             expected: String
         ) {
             #expect(value.description == expected)
@@ -121,11 +121,11 @@ extension `AlignmentBaseline Tests` {
     struct `AlignmentBaseline - Edge Cases` {
         @Test func `all text alignment values are distinct`() {
             let values = [
-                AlignmentBaseline.alphabetic,
-                AlignmentBaseline.central,
-                AlignmentBaseline.ideographic,
-                AlignmentBaseline.mathematical,
-                AlignmentBaseline.middle,
+                W3C.CSS.AlignmentBaseline.alphabetic,
+                W3C.CSS.AlignmentBaseline.central,
+                W3C.CSS.AlignmentBaseline.ideographic,
+                W3C.CSS.AlignmentBaseline.mathematical,
+                W3C.CSS.AlignmentBaseline.middle,
             ]
 
             let descriptions = Set(values.map { $0.description })
@@ -133,17 +133,17 @@ extension `AlignmentBaseline Tests` {
         }
 
         @Test func `deprecated edge values are properly formatted`() {
-            #expect(AlignmentBaseline.beforeEdge.description.contains("-"))
-            #expect(AlignmentBaseline.afterEdge.description.contains("-"))
-            #expect(AlignmentBaseline.textBeforeEdge.description.contains("-"))
-            #expect(AlignmentBaseline.textAfterEdge.description.contains("-"))
+            #expect(W3C.CSS.AlignmentBaseline.beforeEdge.description.contains("-"))
+            #expect(W3C.CSS.AlignmentBaseline.afterEdge.description.contains("-"))
+            #expect(W3C.CSS.AlignmentBaseline.textBeforeEdge.description.contains("-"))
+            #expect(W3C.CSS.AlignmentBaseline.textAfterEdge.description.contains("-"))
         }
 
         @Test func `text edge values use hyphenated format`() {
-            #expect(AlignmentBaseline.textTop.description == "text-top")
-            #expect(AlignmentBaseline.textBottom.description == "text-bottom")
-            #expect(AlignmentBaseline.textBeforeEdge.description == "text-before-edge")
-            #expect(AlignmentBaseline.textAfterEdge.description == "text-after-edge")
+            #expect(W3C.CSS.AlignmentBaseline.textTop.description == "text-top")
+            #expect(W3C.CSS.AlignmentBaseline.textBottom.description == "text-bottom")
+            #expect(W3C.CSS.AlignmentBaseline.textBeforeEdge.description == "text-before-edge")
+            #expect(W3C.CSS.AlignmentBaseline.textAfterEdge.description == "text-after-edge")
         }
     }
 }
@@ -152,22 +152,22 @@ extension `AlignmentBaseline Tests` {
     @Suite
     struct `AlignmentBaseline - CSS Property Usage` {
         @Test func `alignment-baseline renders correctly in SVG context`() {
-            let css = "alignment-baseline: \(AlignmentBaseline.middle)"
+            let css = "alignment-baseline: \(W3C.CSS.AlignmentBaseline.middle)"
             #expect(css == "alignment-baseline: middle")
         }
 
         @Test func `alignment-baseline renders correctly with text-top`() {
-            let css = "alignment-baseline: \(AlignmentBaseline.textTop)"
+            let css = "alignment-baseline: \(W3C.CSS.AlignmentBaseline.textTop)"
             #expect(css == "alignment-baseline: text-top")
         }
 
         @Test func `alignment-baseline renders correctly with alphabetic`() {
-            let css = "alignment-baseline: \(AlignmentBaseline.alphabetic)"
+            let css = "alignment-baseline: \(W3C.CSS.AlignmentBaseline.alphabetic)"
             #expect(css == "alignment-baseline: alphabetic")
         }
 
         @Test func `alignment-baseline renders correctly with deprecated values`() {
-            let css = "alignment-baseline: \(AlignmentBaseline.hanging)"
+            let css = "alignment-baseline: \(W3C.CSS.AlignmentBaseline.hanging)"
             #expect(css == "alignment-baseline: hanging")
         }
     }
@@ -178,9 +178,9 @@ extension `AlignmentBaseline Tests` {
     struct `AlignmentBaseline - Value Categories` {
         @Test func `current values are baseline, text-top, and text-bottom`() {
             let currentValues = [
-                AlignmentBaseline.baseline,
-                AlignmentBaseline.textTop,
-                AlignmentBaseline.textBottom,
+                W3C.CSS.AlignmentBaseline.baseline,
+                W3C.CSS.AlignmentBaseline.textTop,
+                W3C.CSS.AlignmentBaseline.textBottom,
             ]
 
             for value in currentValues {
@@ -190,11 +190,11 @@ extension `AlignmentBaseline Tests` {
 
         @Test func `main alignment values include alphabetic and ideographic`() {
             let mainValues = [
-                AlignmentBaseline.alphabetic,
-                AlignmentBaseline.central,
-                AlignmentBaseline.ideographic,
-                AlignmentBaseline.mathematical,
-                AlignmentBaseline.middle,
+                W3C.CSS.AlignmentBaseline.alphabetic,
+                W3C.CSS.AlignmentBaseline.central,
+                W3C.CSS.AlignmentBaseline.ideographic,
+                W3C.CSS.AlignmentBaseline.mathematical,
+                W3C.CSS.AlignmentBaseline.middle,
             ]
 
             for value in mainValues {
@@ -204,12 +204,12 @@ extension `AlignmentBaseline Tests` {
 
         @Test func `deprecated values include auto and edge values`() {
             let deprecatedValues = [
-                AlignmentBaseline.auto,
-                AlignmentBaseline.beforeEdge,
-                AlignmentBaseline.afterEdge,
-                AlignmentBaseline.hanging,
-                AlignmentBaseline.textBeforeEdge,
-                AlignmentBaseline.textAfterEdge,
+                W3C.CSS.AlignmentBaseline.auto,
+                W3C.CSS.AlignmentBaseline.beforeEdge,
+                W3C.CSS.AlignmentBaseline.afterEdge,
+                W3C.CSS.AlignmentBaseline.hanging,
+                W3C.CSS.AlignmentBaseline.textBeforeEdge,
+                W3C.CSS.AlignmentBaseline.textAfterEdge,
             ]
 
             for value in deprecatedValues {
@@ -225,13 +225,13 @@ extension `Performance Tests` {
         @Test(.timeLimit(.minutes(1)))
         func `alignment-baseline creation 100K times`() {
             for _ in 0..<100_000 {
-                _ = AlignmentBaseline.middle
+                _ = W3C.CSS.AlignmentBaseline.middle
             }
         }
 
         @Test(.timeLimit(.minutes(1)))
         func `alignment-baseline description rendering 100K times`() {
-            let value = AlignmentBaseline.alphabetic
+            let value = W3C.CSS.AlignmentBaseline.alphabetic
             for _ in 0..<100_000 {
                 _ = value.description
             }
@@ -239,7 +239,7 @@ extension `Performance Tests` {
 
         @Test(.timeLimit(.minutes(1)))
         func `alignment-baseline declaration rendering 100K times`() {
-            let value = AlignmentBaseline.baseline
+            let value = W3C.CSS.AlignmentBaseline.baseline
             for _ in 0..<100_000 {
                 _ = value.declaration.description
             }

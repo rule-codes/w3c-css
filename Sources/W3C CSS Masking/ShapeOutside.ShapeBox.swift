@@ -1,7 +1,7 @@
 public import W3C_CSS_Shared
 public import W3C_CSS_Values
 
-extension ShapeOutside {
+extension W3C.CSS.ShapeOutside {
     public enum ShapeBox: String, Sendable {
 
         case marginBox = "margin-box"

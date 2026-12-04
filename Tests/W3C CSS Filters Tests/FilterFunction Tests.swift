@@ -1,4 +1,6 @@
 import Testing
+public import W3C
+public import W3C_CSS_Shared
 import W3C_CSS_Values
 
 @testable import W3C_CSS_Filters
@@ -9,16 +11,16 @@ extension `FilterFunction Tests` {
     @Suite
     struct `FilterFunction - Blur` {
         @Test(arguments: [
-            (Length.px(5), "blur(5px)"),
-            (Length.em(0.5), "blur(0.5em)"),
-            (Length.rem(1), "blur(1rem)"),
-            (Length.px(10), "blur(10px)"),
+            (W3C.CSS.Length.px(5), "blur(5px)"),
+            (W3C.CSS.Length.em(0.5), "blur(0.5em)"),
+            (W3C.CSS.Length.rem(1), "blur(1rem)"),
+            (W3C.CSS.Length.px(10), "blur(10px)"),
         ])
         func `blur filter renders correctly`(
-            radius: Length,
+            radius: W3C.CSS.Length,
             expected: String
         ) {
-            let blur = FilterFunction.blur(radius)
+            let blur = W3C.CSS.FilterFunction.blur(radius)
             #expect(blur.description == expected)
         }
     }
@@ -38,23 +40,23 @@ extension `FilterFunction Tests` {
             value: Double,
             expected: String
         ) {
-            let brightness = FilterFunction.brightness(value)
+            let brightness = W3C.CSS.FilterFunction.brightness(value)
             #expect(brightness.description == expected)
         }
 
         @Test func `brightness values between 0-1 render as percentages`() {
-            let brightness50 = FilterFunction.brightness(0.5)
+            let brightness50 = W3C.CSS.FilterFunction.brightness(0.5)
             #expect(brightness50.description == "brightness(50%)")
 
-            let brightness75 = FilterFunction.brightness(0.75)
+            let brightness75 = W3C.CSS.FilterFunction.brightness(0.75)
             #expect(brightness75.description == "brightness(75%)")
         }
 
         @Test func `brightness values outside 0-1 render as decimals`() {
-            let brightness150 = FilterFunction.brightness(1.5)
+            let brightness150 = W3C.CSS.FilterFunction.brightness(1.5)
             #expect(brightness150.description == "brightness(1.5)")
 
-            let brightness200 = FilterFunction.brightness(2.0)
+            let brightness200 = W3C.CSS.FilterFunction.brightness(2.0)
             #expect(brightness200.description == "brightness(2)")
         }
     }
@@ -73,7 +75,7 @@ extension `FilterFunction Tests` {
             value: Double,
             expected: String
         ) {
-            let contrast = FilterFunction.contrast(value)
+            let contrast = W3C.CSS.FilterFunction.contrast(value)
             #expect(contrast.description == expected)
         }
     }
@@ -83,7 +85,7 @@ extension `FilterFunction Tests` {
     @Suite
     struct `FilterFunction - Drop Shadow` {
         @Test func `basic shadow without blur or color`() {
-            let basicShadow = FilterFunction.dropShadow(
+            let basicShadow = W3C.CSS.FilterFunction.dropShadow(
                 offsetX: .px(5),
                 offsetY: .px(5),
                 blurRadius: nil,
@@ -93,7 +95,7 @@ extension `FilterFunction Tests` {
         }
 
         @Test func `shadow with blur radius`() {
-            let shadowWithBlur = FilterFunction.dropShadow(
+            let shadowWithBlur = W3C.CSS.FilterFunction.dropShadow(
                 offsetX: .px(5),
                 offsetY: .px(5),
                 blurRadius: .px(10),
@@ -103,7 +105,7 @@ extension `FilterFunction Tests` {
         }
 
         @Test func `shadow with blur and color`() {
-            let fullShadow = FilterFunction.dropShadow(
+            let fullShadow = W3C.CSS.FilterFunction.dropShadow(
                 offsetX: .px(5),
                 offsetY: .px(5),
                 blurRadius: .px(10),
@@ -113,7 +115,7 @@ extension `FilterFunction Tests` {
         }
 
         @Test func `shadow with negative offsets`() {
-            let negativeShadow = FilterFunction.dropShadow(
+            let negativeShadow = W3C.CSS.FilterFunction.dropShadow(
                 offsetX: .px(-3),
                 offsetY: .px(-3),
                 blurRadius: .px(5),
@@ -123,7 +125,7 @@ extension `FilterFunction Tests` {
         }
 
         @Test func `shadow with zero offsets`() {
-            let zeroShadow = FilterFunction.dropShadow(
+            let zeroShadow = W3C.CSS.FilterFunction.dropShadow(
                 offsetX: .px(0),
                 offsetY: .px(0),
                 blurRadius: .px(10),
@@ -147,7 +149,7 @@ extension `FilterFunction Tests` {
             value: Double,
             expected: String
         ) {
-            let grayscale = FilterFunction.grayscale(value)
+            let grayscale = W3C.CSS.FilterFunction.grayscale(value)
             #expect(grayscale.description == expected)
         }
     }
@@ -157,31 +159,31 @@ extension `FilterFunction Tests` {
     @Suite
     struct `FilterFunction - Hue Rotate` {
         @Test(arguments: [
-            (Angle.deg(90), "hue-rotate(90deg)"),
-            (Angle.deg(180), "hue-rotate(180deg)"),
-            (Angle.turn(0.25), "hue-rotate(0.25turn)"),
-            (Angle.rad(1.57), "hue-rotate(1.57rad)"),
+            (W3C.CSS.Angle.deg(90), "hue-rotate(90deg)"),
+            (W3C.CSS.Angle.deg(180), "hue-rotate(180deg)"),
+            (W3C.CSS.Angle.turn(0.25), "hue-rotate(0.25turn)"),
+            (W3C.CSS.Angle.rad(1.57), "hue-rotate(1.57rad)"),
         ])
         func `hue-rotate filter renders correctly`(
-            angle: Angle,
+            angle: W3C.CSS.Angle,
             expected: String
         ) {
-            let rotate = FilterFunction.hueRotate(angle)
+            let rotate = W3C.CSS.FilterFunction.hueRotate(angle)
             #expect(rotate.description == expected)
         }
 
         @Test func `hue-rotate with negative angle`() {
-            let rotate = FilterFunction.hueRotate(.deg(-45))
+            let rotate = W3C.CSS.FilterFunction.hueRotate(.deg(-45))
             #expect(rotate.description == "hue-rotate(-45deg)")
         }
 
         @Test func `hue-rotate with 0 degrees`() {
-            let rotate = FilterFunction.hueRotate(.deg(0))
+            let rotate = W3C.CSS.FilterFunction.hueRotate(.deg(0))
             #expect(rotate.description == "hue-rotate(0deg)")
         }
 
         @Test func `hue-rotate with 360 degrees`() {
-            let rotate = FilterFunction.hueRotate(.deg(360))
+            let rotate = W3C.CSS.FilterFunction.hueRotate(.deg(360))
             #expect(rotate.description == "hue-rotate(360deg)")
         }
     }
@@ -200,7 +202,7 @@ extension `FilterFunction Tests` {
             value: Double,
             expected: String
         ) {
-            let invert = FilterFunction.invert(value)
+            let invert = W3C.CSS.FilterFunction.invert(value)
             #expect(invert.description == expected)
         }
     }
@@ -219,7 +221,7 @@ extension `FilterFunction Tests` {
             value: Double,
             expected: String
         ) {
-            let opacity = FilterFunction.opacity(value)
+            let opacity = W3C.CSS.FilterFunction.opacity(value)
             #expect(opacity.description == expected)
         }
     }
@@ -238,15 +240,15 @@ extension `FilterFunction Tests` {
             value: Double,
             expected: String
         ) {
-            let saturate = FilterFunction.saturate(value)
+            let saturate = W3C.CSS.FilterFunction.saturate(value)
             #expect(saturate.description == expected)
         }
 
         @Test func `saturate values greater than 1 render as decimals`() {
-            let saturate200 = FilterFunction.saturate(2.0)
+            let saturate200 = W3C.CSS.FilterFunction.saturate(2.0)
             #expect(saturate200.description == "saturate(2)")
 
-            let saturate150 = FilterFunction.saturate(1.5)
+            let saturate150 = W3C.CSS.FilterFunction.saturate(1.5)
             #expect(saturate150.description == "saturate(1.5)")
         }
     }
@@ -265,7 +267,7 @@ extension `FilterFunction Tests` {
             value: Double,
             expected: String
         ) {
-            let sepia = FilterFunction.sepia(value)
+            let sepia = W3C.CSS.FilterFunction.sepia(value)
             #expect(sepia.description == expected)
         }
     }
@@ -275,32 +277,32 @@ extension `FilterFunction Tests` {
     @Suite
     struct `FilterFunction - Hashable Conformance` {
         @Test func `equal blur filters are equal`() {
-            let blur1 = FilterFunction.blur(.px(5))
-            let blur2 = FilterFunction.blur(.px(5))
+            let blur1 = W3C.CSS.FilterFunction.blur(.px(5))
+            let blur2 = W3C.CSS.FilterFunction.blur(.px(5))
             #expect(blur1 == blur2)
         }
 
         @Test func `different blur filters are not equal`() {
-            let blur1 = FilterFunction.blur(.px(5))
-            let blur3 = FilterFunction.blur(.px(10))
+            let blur1 = W3C.CSS.FilterFunction.blur(.px(5))
+            let blur3 = W3C.CSS.FilterFunction.blur(.px(10))
             #expect(blur1 != blur3)
         }
 
         @Test func `different filter types are not equal`() {
-            let blur = FilterFunction.blur(.px(5))
-            let brightness = FilterFunction.brightness(0.5)
+            let blur = W3C.CSS.FilterFunction.blur(.px(5))
+            let brightness = W3C.CSS.FilterFunction.brightness(0.5)
             #expect(blur != brightness)
         }
 
         @Test func `equal drop shadows are equal`() {
-            let shadow1 = FilterFunction.dropShadow(
+            let shadow1 = W3C.CSS.FilterFunction.dropShadow(
                 offsetX: .px(5),
                 offsetY: .px(5),
                 blurRadius: .px(10),
                 color: .named(.black)
             )
 
-            let shadow2 = FilterFunction.dropShadow(
+            let shadow2 = W3C.CSS.FilterFunction.dropShadow(
                 offsetX: .px(5),
                 offsetY: .px(5),
                 blurRadius: .px(10),
@@ -311,14 +313,14 @@ extension `FilterFunction Tests` {
         }
 
         @Test func `different drop shadows are not equal`() {
-            let shadow1 = FilterFunction.dropShadow(
+            let shadow1 = W3C.CSS.FilterFunction.dropShadow(
                 offsetX: .px(5),
                 offsetY: .px(5),
                 blurRadius: .px(10),
                 color: .named(.black)
             )
 
-            let shadow2 = FilterFunction.dropShadow(
+            let shadow2 = W3C.CSS.FilterFunction.dropShadow(
                 offsetX: .px(5),
                 offsetY: .px(5),
                 blurRadius: .px(5),
@@ -329,14 +331,14 @@ extension `FilterFunction Tests` {
         }
 
         @Test func `equal brightness filters are equal`() {
-            let b1 = FilterFunction.brightness(0.5)
-            let b2 = FilterFunction.brightness(0.5)
+            let b1 = W3C.CSS.FilterFunction.brightness(0.5)
+            let b2 = W3C.CSS.FilterFunction.brightness(0.5)
             #expect(b1 == b2)
         }
 
         @Test func `different brightness filters are not equal`() {
-            let b1 = FilterFunction.brightness(0.5)
-            let b2 = FilterFunction.brightness(0.75)
+            let b1 = W3C.CSS.FilterFunction.brightness(0.5)
+            let b2 = W3C.CSS.FilterFunction.brightness(0.75)
             #expect(b1 != b2)
         }
     }
@@ -346,24 +348,24 @@ extension `FilterFunction Tests` {
     @Suite
     struct `FilterFunction - CSS Property Usage` {
         @Test func `single filter in filter property`() {
-            let filter = "filter: \(FilterFunction.blur(.px(10)))"
+            let filter = "filter: \(W3C.CSS.FilterFunction.blur(.px(10)))"
             #expect(filter == "filter: blur(10px)")
         }
 
         @Test func `multiple filters in filter property`() {
-            let filter = "filter: \(FilterFunction.blur(.px(10))) \(FilterFunction.brightness(1.2))"
+            let filter = "filter: \(W3C.CSS.FilterFunction.blur(.px(10))) \(W3C.CSS.FilterFunction.brightness(1.2))"
             #expect(filter == "filter: blur(10px) brightness(1.2)")
         }
 
         @Test func `filter in backdrop-filter property`() {
             let backdropFilter =
-                "backdrop-filter: \(FilterFunction.grayscale(1.0)) \(FilterFunction.contrast(1.1))"
+                "backdrop-filter: \(W3C.CSS.FilterFunction.grayscale(1.0)) \(W3C.CSS.FilterFunction.contrast(1.1))"
             #expect(backdropFilter == "backdrop-filter: grayscale(100%) contrast(1.1)")
         }
 
         @Test func `complex filter chain`() {
             let filter =
-                "filter: \(FilterFunction.blur(.px(5))) \(FilterFunction.brightness(0.8)) \(FilterFunction.contrast(1.2)) \(FilterFunction.grayscale(0.5))"
+                "filter: \(W3C.CSS.FilterFunction.blur(.px(5))) \(W3C.CSS.FilterFunction.brightness(0.8)) \(W3C.CSS.FilterFunction.contrast(1.2)) \(W3C.CSS.FilterFunction.grayscale(0.5))"
             #expect(filter == "filter: blur(5px) brightness(80%) contrast(1.2) grayscale(50%)")
         }
     }
@@ -373,52 +375,52 @@ extension `FilterFunction Tests` {
     @Suite
     struct `FilterFunction - Edge Cases` {
         @Test func `blur with zero radius`() {
-            let blur = FilterFunction.blur(.px(0))
+            let blur = W3C.CSS.FilterFunction.blur(.px(0))
             #expect(blur.description == "blur(0px)")
         }
 
         @Test func `brightness with zero value`() {
-            let brightness = FilterFunction.brightness(0)
+            let brightness = W3C.CSS.FilterFunction.brightness(0)
             #expect(brightness.description == "brightness(0%)")
         }
 
         @Test func `contrast with zero value`() {
-            let contrast = FilterFunction.contrast(0)
+            let contrast = W3C.CSS.FilterFunction.contrast(0)
             #expect(contrast.description == "contrast(0%)")
         }
 
         @Test func `grayscale with full intensity`() {
-            let grayscale = FilterFunction.grayscale(1.0)
+            let grayscale = W3C.CSS.FilterFunction.grayscale(1.0)
             #expect(grayscale.description == "grayscale(100%)")
         }
 
         @Test func `opacity with zero value`() {
-            let opacity = FilterFunction.opacity(0)
+            let opacity = W3C.CSS.FilterFunction.opacity(0)
             #expect(opacity.description == "opacity(0%)")
         }
 
         @Test func `saturate with zero value`() {
-            let saturate = FilterFunction.saturate(0)
+            let saturate = W3C.CSS.FilterFunction.saturate(0)
             #expect(saturate.description == "saturate(0%)")
         }
 
         @Test func `sepia with full intensity`() {
-            let sepia = FilterFunction.sepia(1.0)
+            let sepia = W3C.CSS.FilterFunction.sepia(1.0)
             #expect(sepia.description == "sepia(100%)")
         }
 
         @Test func `very large blur radius`() {
-            let blur = FilterFunction.blur(.px(1000))
+            let blur = W3C.CSS.FilterFunction.blur(.px(1000))
             #expect(blur.description == "blur(1000px)")
         }
 
         @Test func `very high brightness value`() {
-            let brightness = FilterFunction.brightness(10.0)
+            let brightness = W3C.CSS.FilterFunction.brightness(10.0)
             #expect(brightness.description == "brightness(10)")
         }
 
         @Test func `drop shadow with all parameters`() {
-            let shadow = FilterFunction.dropShadow(
+            let shadow = W3C.CSS.FilterFunction.dropShadow(
                 offsetX: .em(1),
                 offsetY: .em(2),
                 blurRadius: .rem(0.5),
@@ -437,21 +439,21 @@ extension `Performance Tests` {
         @Test(.timeLimit(.minutes(1)))
         func `blur filter creation 100K times`() {
             (0..<100_000).forEach { i in
-                _ = FilterFunction.blur(.px(Double(i % 100)))
+                _ = W3C.CSS.FilterFunction.blur(.px(Double(i % 100)))
             }
         }
 
         @Test(.timeLimit(.minutes(1)))
         func `brightness filter creation 100K times`() {
             (0..<100_000).forEach { i in
-                _ = FilterFunction.brightness(Double(i % 100) / 100.0)
+                _ = W3C.CSS.FilterFunction.brightness(Double(i % 100) / 100.0)
             }
         }
 
         @Test(.timeLimit(.minutes(1)))
         func `drop shadow filter creation 10K times`() {
             (0..<10_000).forEach { i in
-                _ = FilterFunction.dropShadow(
+                _ = W3C.CSS.FilterFunction.dropShadow(
                     offsetX: .px(Double(i % 10)),
                     offsetY: .px(Double(i % 10)),
                     blurRadius: .px(5),
@@ -462,9 +464,9 @@ extension `Performance Tests` {
 
         @Test(.timeLimit(.minutes(1)))
         func `filter comparison 100K times`() {
-            let filter1 = FilterFunction.blur(.px(10))
+            let filter1 = W3C.CSS.FilterFunction.blur(.px(10))
             (0..<100_000).forEach { i in
-                _ = filter1 == FilterFunction.blur(.px(Double(i % 20)))
+                _ = filter1 == W3C.CSS.FilterFunction.blur(.px(Double(i % 20)))
             }
         }
     }

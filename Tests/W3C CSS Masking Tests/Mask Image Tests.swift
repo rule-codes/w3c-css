@@ -7,7 +7,7 @@ import W3C_CSS_Variables
 
 @Suite struct `Mask Image Tests` {
     @Test func `a mask takes an image held in a custom property`() {
-        let mask = Mask.configuration(.init(.image(.variable("seal")), position: .center, size: .contain, repeat: .noRepeat))
+        let mask = W3C.CSS.Mask.configuration(.init(.image(.variable("seal")), position: .center, size: .contain, repeat: .noRepeat))
         #expect(mask.description == "var(--seal) center / contain no-repeat")
     }
 }

@@ -1,7 +1,7 @@
 public import W3C_CSS_Shared
 public import W3C_CSS_Values
 
-extension FontStretch {
+extension W3C.CSS.FontStretch {
     public enum Keyword: String, Sendable, Hashable {
 
         case ultraCondensed = "ultra-condensed"

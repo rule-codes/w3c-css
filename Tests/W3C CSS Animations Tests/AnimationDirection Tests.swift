@@ -9,7 +9,7 @@ extension `AnimationDirection Tests` {
     @Suite
     struct `AnimationDirection - Declaration` {
         @Test func `renders declaration correctly`() {
-            #expect(AnimationDirection.normal.declaration.description == "animation-direction:normal")
+            #expect(W3C.CSS.AnimationDirection.normal.declaration.description == "animation-direction:normal")
         }
     }
 }
@@ -18,13 +18,13 @@ extension `AnimationDirection Tests` {
     @Suite
     struct `AnimationDirection - Basic Values` {
         @Test(arguments: [
-            (AnimationDirection.normal, "normal"),
-            (AnimationDirection.reverse, "reverse"),
-            (AnimationDirection.alternate, "alternate"),
-            (AnimationDirection.alternateReverse, "alternate-reverse"),
+            (W3C.CSS.AnimationDirection.normal, "normal"),
+            (W3C.CSS.AnimationDirection.reverse, "reverse"),
+            (W3C.CSS.AnimationDirection.alternate, "alternate"),
+            (W3C.CSS.AnimationDirection.alternateReverse, "alternate-reverse"),
         ])
         func `renders basic values correctly`(
-            value: AnimationDirection,
+            value: W3C.CSS.AnimationDirection,
             expected: String
         ) {
             #expect(value.description == expected)
@@ -36,14 +36,14 @@ extension `AnimationDirection Tests` {
     @Suite
     struct `AnimationDirection - Global Values` {
         @Test(arguments: [
-            (AnimationDirection.inherit, "inherit"),
-            (AnimationDirection.initial, "initial"),
-            (AnimationDirection.revert, "revert"),
-            (AnimationDirection.revertLayer, "revert-layer"),
-            (AnimationDirection.unset, "unset"),
+            (W3C.CSS.AnimationDirection.inherit, "inherit"),
+            (W3C.CSS.AnimationDirection.initial, "initial"),
+            (W3C.CSS.AnimationDirection.revert, "revert"),
+            (W3C.CSS.AnimationDirection.revertLayer, "revert-layer"),
+            (W3C.CSS.AnimationDirection.unset, "unset"),
         ])
         func `renders global values correctly`(
-            value: AnimationDirection,
+            value: W3C.CSS.AnimationDirection,
             expected: String
         ) {
             #expect(value.description == expected)
@@ -55,7 +55,7 @@ extension `AnimationDirection Tests` {
     @Suite
     struct `AnimationDirection - Property Protocol` {
         @Test func `conforms to Property protocol`() {
-            #expect(AnimationDirection.property == "animation-direction")
+            #expect(W3C.CSS.AnimationDirection.property == "animation-direction")
         }
     }
 }
@@ -64,16 +64,16 @@ extension `AnimationDirection Tests` {
     @Suite
     struct `AnimationDirection - CaseIterable` {
         @Test func `provides all cases`() {
-            let allCases = AnimationDirection.allCases
-            #expect(allCases.contains(AnimationDirection.normal))
-            #expect(allCases.contains(AnimationDirection.reverse))
-            #expect(allCases.contains(AnimationDirection.alternate))
-            #expect(allCases.contains(AnimationDirection.alternateReverse))
-            #expect(allCases.contains(AnimationDirection.inherit))
+            let allCases = W3C.CSS.AnimationDirection.allCases
+            #expect(allCases.contains(W3C.CSS.AnimationDirection.normal))
+            #expect(allCases.contains(W3C.CSS.AnimationDirection.reverse))
+            #expect(allCases.contains(W3C.CSS.AnimationDirection.alternate))
+            #expect(allCases.contains(W3C.CSS.AnimationDirection.alternateReverse))
+            #expect(allCases.contains(W3C.CSS.AnimationDirection.inherit))
         }
 
         @Test func `all cases count is correct`() {
-            #expect(AnimationDirection.allCases.count >= 9)
+            #expect(W3C.CSS.AnimationDirection.allCases.count >= 9)
         }
     }
 }
@@ -82,13 +82,13 @@ extension `AnimationDirection Tests` {
     @Suite
     struct `AnimationDirection - Edge Cases` {
         @Test func `all direction values are distinct`() {
-            #expect(AnimationDirection.normal != AnimationDirection.reverse)
-            #expect(AnimationDirection.alternate != AnimationDirection.alternateReverse)
-            #expect(AnimationDirection.normal != AnimationDirection.alternate)
+            #expect(W3C.CSS.AnimationDirection.normal != W3C.CSS.AnimationDirection.reverse)
+            #expect(W3C.CSS.AnimationDirection.alternate != W3C.CSS.AnimationDirection.alternateReverse)
+            #expect(W3C.CSS.AnimationDirection.normal != W3C.CSS.AnimationDirection.alternate)
         }
 
         @Test func `alternate-reverse has hyphenated format`() {
-            #expect(AnimationDirection.alternateReverse.description == "alternate-reverse")
+            #expect(W3C.CSS.AnimationDirection.alternateReverse.description == "alternate-reverse")
         }
     }
 }
@@ -97,18 +97,18 @@ extension `AnimationDirection Tests` {
     @Suite
     struct `AnimationDirection - CSS Property Usage` {
         @Test func `renders correctly in CSS rule`() {
-            let css = "animation-direction: \(AnimationDirection.alternate)"
+            let css = "animation-direction: \(W3C.CSS.AnimationDirection.alternate)"
             #expect(css == "animation-direction: alternate")
         }
 
         @Test func `declaration renders complete property`() {
-            let decl = AnimationDirection.reverse.declaration
+            let decl = W3C.CSS.AnimationDirection.reverse.declaration
             #expect(decl.description == "animation-direction:reverse")
         }
 
         @Test func `multiple directions can be combined in array notation`() {
             let directions = [
-                AnimationDirection.normal, AnimationDirection.reverse, AnimationDirection.alternate,
+                W3C.CSS.AnimationDirection.normal, W3C.CSS.AnimationDirection.reverse, W3C.CSS.AnimationDirection.alternate,
             ]
             let css = directions.map(\.description).joined(separator: ", ")
             #expect(css == "normal, reverse, alternate")
@@ -122,21 +122,21 @@ extension `Performance Tests` {
         @Test(.timeLimit(.minutes(1)))
         func `creation 100K times`() {
             for _ in 0..<100_000 {
-                _ = AnimationDirection.normal
+                _ = W3C.CSS.AnimationDirection.normal
             }
         }
 
         @Test(.timeLimit(.minutes(1)))
         func `description generation 100K times`() {
             for _ in 0..<100_000 {
-                _ = AnimationDirection.alternate.description
+                _ = W3C.CSS.AnimationDirection.alternate.description
             }
         }
 
         @Test(.timeLimit(.minutes(1)))
         func `case iteration 10K times`() {
             for _ in 0..<10_000 {
-                _ = AnimationDirection.allCases
+                _ = W3C.CSS.AnimationDirection.allCases
             }
         }
     }

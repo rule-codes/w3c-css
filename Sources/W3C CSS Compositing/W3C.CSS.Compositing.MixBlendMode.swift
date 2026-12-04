@@ -1,7 +1,7 @@
 public import W3C_CSS_Shared
 
 extension W3C.CSS.Compositing {
-    public enum MixBlendMode: Property {
+    public enum MixBlendMode: W3C.CSS.Property {
 
         case normal
 
@@ -39,7 +39,7 @@ extension W3C.CSS.Compositing {
 
         case plusLighter
 
-        case global(Global)
+        case global(W3C.CSS.Global)
     }
 }
 

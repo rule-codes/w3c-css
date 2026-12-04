@@ -5,7 +5,7 @@ import W3C_CSS_Values
 
 @Suite struct `Opacity Calculation Tests` {
     @Test func `opacity takes a variable with a fallback and a calculation`() {
-        #expect(Opacity.calc(.substitution(.init("wash", fallback: "1"))).description == "var(--wash, 1)")
-        #expect(Opacity.calc(.product(.number(0.6), .substitution(.init("wash", fallback: "1")))).description == "calc(0.6 * var(--wash, 1))")
+        #expect(W3C.CSS.Opacity.calc(.substitution(.init("wash", fallback: "1"))).description == "var(--wash, 1)")
+        #expect(W3C.CSS.Opacity.calc(.product(.number(0.6), .substitution(.init("wash", fallback: "1")))).description == "calc(0.6 * var(--wash, 1))")
     }
 }

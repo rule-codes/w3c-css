@@ -1,7 +1,7 @@
 public import W3C_CSS_Shared
 import W3C_CSS_Values
 
-extension ScrollSnapAlign {
+extension W3C.CSS.ScrollSnapAlign {
     public enum Alignment: String, Sendable {
 
         case none

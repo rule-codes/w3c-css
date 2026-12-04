@@ -1,0 +1,43 @@
+public import W3C_CSS_Shared
+
+extension W3C.CSS {
+    public enum Orphans: Property {
+
+        case value(Int)
+
+        case global(Global)
+    }
+}
+
+extension W3C.CSS.Orphans {
+    public static let property: String = "orphans"
+}
+
+extension W3C.CSS.Orphans: CustomStringConvertible {
+
+    public var description: String {
+        switch self {
+        case .value(let value):
+            return "\(Swift.max(1, value))"
+
+        case .global(let global):
+            return global.description
+        }
+    }
+}
+
+extension W3C.CSS.Orphans {
+
+    public static func lines(_ value: Int) -> W3C.CSS.Orphans {
+        .value(Swift.max(1, value))
+    }
+
+    public static let defaultValue: W3C.CSS.Orphans = .value(2)
+}
+
+extension W3C.CSS.Orphans: ExpressibleByIntegerLiteral {
+
+    public init(integerLiteral value: Int) {
+        self = .value(Swift.max(1, value))
+    }
+}

@@ -1,6 +1,8 @@
 public import IEC_61966
+public import W3C
+public import W3C_CSS_Shared
 
-extension NamedColor {
+extension W3C.CSS.NamedColor {
 
     public var sRGB: IEC.`61966`.`2`.`1`.SRGB? {
         switch self {

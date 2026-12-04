@@ -9,7 +9,7 @@ extension `AlignSelf Tests` {
     @Suite
     struct `AlignSelf - Property Protocol` {
         @Test func `align-self property name is correct`() {
-            #expect(AlignSelf.property == "align-self")
+            #expect(W3C.CSS.AlignSelf.property == "align-self")
         }
     }
 }
@@ -18,14 +18,14 @@ extension `AlignSelf Tests` {
     @Suite
     struct `AlignSelf - Declaration Rendering` {
         @Test(arguments: [
-            (AlignSelf.auto, "align-self:auto"),
-            (AlignSelf.normal, "align-self:normal"),
-            (AlignSelf.center, "align-self:center"),
-            (AlignSelf.baseline, "align-self:baseline"),
-            (AlignSelf.safe(.center), "align-self:safe center"),
+            (W3C.CSS.AlignSelf.auto, "align-self:auto"),
+            (W3C.CSS.AlignSelf.normal, "align-self:normal"),
+            (W3C.CSS.AlignSelf.center, "align-self:center"),
+            (W3C.CSS.AlignSelf.baseline, "align-self:baseline"),
+            (W3C.CSS.AlignSelf.safe(.center), "align-self:safe center"),
         ])
         func `declaration renders correctly`(
-            value: AlignSelf,
+            value: W3C.CSS.AlignSelf,
             expected: String
         ) {
             #expect(value.declaration.description == expected)
@@ -37,7 +37,7 @@ extension `AlignSelf Tests` {
     @Suite
     struct `AlignSelf - Auto Value` {
         @Test func `auto value renders correctly`() {
-            #expect(AlignSelf.auto.description == "auto")
+            #expect(W3C.CSS.AlignSelf.auto.description == "auto")
         }
     }
 }
@@ -46,11 +46,11 @@ extension `AlignSelf Tests` {
     @Suite
     struct `AlignSelf - Normal and Stretch Values` {
         @Test(arguments: [
-            (AlignSelf.normal, "normal"),
-            (AlignSelf.stretch, "stretch"),
+            (W3C.CSS.AlignSelf.normal, "normal"),
+            (W3C.CSS.AlignSelf.stretch, "stretch"),
         ])
         func `normal and stretch values render correctly`(
-            value: AlignSelf,
+            value: W3C.CSS.AlignSelf,
             expected: String
         ) {
             #expect(value.description == expected)
@@ -62,7 +62,7 @@ extension `AlignSelf Tests` {
     @Suite
     struct `AlignSelf - Anchor Center Value` {
         @Test func `anchor-center value renders correctly`() {
-            #expect(AlignSelf.anchorCenter.description == "anchor-center")
+            #expect(W3C.CSS.AlignSelf.anchorCenter.description == "anchor-center")
         }
     }
 }
@@ -71,12 +71,12 @@ extension `AlignSelf Tests` {
     @Suite
     struct `AlignSelf - Baseline Positions` {
         @Test(arguments: [
-            (AlignSelf.baseline, "baseline"),
-            (AlignSelf.firstBaseline, "first baseline"),
-            (AlignSelf.lastBaseline, "last baseline"),
+            (W3C.CSS.AlignSelf.baseline, "baseline"),
+            (W3C.CSS.AlignSelf.firstBaseline, "first baseline"),
+            (W3C.CSS.AlignSelf.lastBaseline, "last baseline"),
         ])
         func `baseline positions render correctly`(
-            value: AlignSelf,
+            value: W3C.CSS.AlignSelf,
             expected: String
         ) {
             #expect(value.description == expected)
@@ -88,16 +88,16 @@ extension `AlignSelf Tests` {
     @Suite
     struct `AlignSelf - Self Position Values` {
         @Test(arguments: [
-            (AlignSelf.center, "center"),
-            (AlignSelf.start, "start"),
-            (AlignSelf.end, "end"),
-            (AlignSelf.selfStart, "self-start"),
-            (AlignSelf.selfEnd, "self-end"),
-            (AlignSelf.flexStart, "flex-start"),
-            (AlignSelf.flexEnd, "flex-end"),
+            (W3C.CSS.AlignSelf.center, "center"),
+            (W3C.CSS.AlignSelf.start, "start"),
+            (W3C.CSS.AlignSelf.end, "end"),
+            (W3C.CSS.AlignSelf.selfStart, "self-start"),
+            (W3C.CSS.AlignSelf.selfEnd, "self-end"),
+            (W3C.CSS.AlignSelf.flexStart, "flex-start"),
+            (W3C.CSS.AlignSelf.flexEnd, "flex-end"),
         ])
         func `self position values render correctly`(
-            value: AlignSelf,
+            value: W3C.CSS.AlignSelf,
             expected: String
         ) {
             #expect(value.description == expected)
@@ -109,16 +109,16 @@ extension `AlignSelf Tests` {
     @Suite
     struct `AlignSelf - Overflow Position with Safe` {
         @Test(arguments: [
-            (AlignSelf.safe(.center), "safe center"),
-            (AlignSelf.safe(.start), "safe start"),
-            (AlignSelf.safe(.end), "safe end"),
-            (AlignSelf.safe(.flexEnd), "safe flex-end"),
-            (AlignSelf.safe(.selfStart), "safe self-start"),
-            (AlignSelf.safe(.selfEnd), "safe self-end"),
-            (AlignSelf.safe(.flexStart), "safe flex-start"),
+            (W3C.CSS.AlignSelf.safe(.center), "safe center"),
+            (W3C.CSS.AlignSelf.safe(.start), "safe start"),
+            (W3C.CSS.AlignSelf.safe(.end), "safe end"),
+            (W3C.CSS.AlignSelf.safe(.flexEnd), "safe flex-end"),
+            (W3C.CSS.AlignSelf.safe(.selfStart), "safe self-start"),
+            (W3C.CSS.AlignSelf.safe(.selfEnd), "safe self-end"),
+            (W3C.CSS.AlignSelf.safe(.flexStart), "safe flex-start"),
         ])
         func `safe overflow with self positions renders correctly`(
-            value: AlignSelf,
+            value: W3C.CSS.AlignSelf,
             expected: String
         ) {
             #expect(value.description == expected)
@@ -130,14 +130,14 @@ extension `AlignSelf Tests` {
     @Suite
     struct `AlignSelf - Overflow Position with Unsafe` {
         @Test(arguments: [
-            (AlignSelf.unsafe(.start), "unsafe start"),
-            (AlignSelf.unsafe(.center), "unsafe center"),
-            (AlignSelf.unsafe(.flexEnd), "unsafe flex-end"),
-            (AlignSelf.unsafe(.selfStart), "unsafe self-start"),
-            (AlignSelf.unsafe(.selfEnd), "unsafe self-end"),
+            (W3C.CSS.AlignSelf.unsafe(.start), "unsafe start"),
+            (W3C.CSS.AlignSelf.unsafe(.center), "unsafe center"),
+            (W3C.CSS.AlignSelf.unsafe(.flexEnd), "unsafe flex-end"),
+            (W3C.CSS.AlignSelf.unsafe(.selfStart), "unsafe self-start"),
+            (W3C.CSS.AlignSelf.unsafe(.selfEnd), "unsafe self-end"),
         ])
         func `unsafe overflow with self positions renders correctly`(
-            value: AlignSelf,
+            value: W3C.CSS.AlignSelf,
             expected: String
         ) {
             #expect(value.description == expected)
@@ -149,14 +149,14 @@ extension `AlignSelf Tests` {
     @Suite
     struct `AlignSelf - Global Values` {
         @Test(arguments: [
-            (AlignSelf.inherit, "inherit"),
-            (AlignSelf.initial, "initial"),
-            (AlignSelf.revert, "revert"),
-            (AlignSelf.revertLayer, "revert-layer"),
-            (AlignSelf.unset, "unset"),
+            (W3C.CSS.AlignSelf.inherit, "inherit"),
+            (W3C.CSS.AlignSelf.initial, "initial"),
+            (W3C.CSS.AlignSelf.revert, "revert"),
+            (W3C.CSS.AlignSelf.revertLayer, "revert-layer"),
+            (W3C.CSS.AlignSelf.unset, "unset"),
         ])
         func `global values render correctly`(
-            value: AlignSelf,
+            value: W3C.CSS.AlignSelf,
             expected: String
         ) {
             #expect(value.description == expected)
@@ -168,7 +168,7 @@ extension `AlignSelf Tests` {
     @Suite
     struct `AlignSelf - Edge Cases` {
         @Test func `all self position values with safe overflow`() {
-            let positions: [(AlignSelf, String)] = [
+            let positions: [(W3C.CSS.AlignSelf, String)] = [
                 (.safe(.center), "safe center"),
                 (.safe(.start), "safe start"),
                 (.safe(.end), "safe end"),
@@ -184,7 +184,7 @@ extension `AlignSelf Tests` {
         }
 
         @Test func `all self position values with unsafe overflow`() {
-            let positions: [(AlignSelf, String)] = [
+            let positions: [(W3C.CSS.AlignSelf, String)] = [
                 (.unsafe(.center), "unsafe center"),
                 (.unsafe(.start), "unsafe start"),
                 (.unsafe(.end), "unsafe end"),
@@ -200,9 +200,9 @@ extension `AlignSelf Tests` {
         }
 
         @Test func `auto differs from normal`() {
-            #expect(AlignSelf.auto.description != AlignSelf.normal.description)
-            #expect(AlignSelf.auto.description == "auto")
-            #expect(AlignSelf.normal.description == "normal")
+            #expect(W3C.CSS.AlignSelf.auto.description != W3C.CSS.AlignSelf.normal.description)
+            #expect(W3C.CSS.AlignSelf.auto.description == "auto")
+            #expect(W3C.CSS.AlignSelf.normal.description == "normal")
         }
     }
 }
@@ -211,27 +211,27 @@ extension `AlignSelf Tests` {
     @Suite
     struct `AlignSelf - CSS Property Usage` {
         @Test func `align-self renders correctly in flexbox context`() {
-            let css = "align-self: \(AlignSelf.center)"
+            let css = "align-self: \(W3C.CSS.AlignSelf.center)"
             #expect(css == "align-self: center")
         }
 
         @Test func `align-self renders correctly with auto`() {
-            let css = "align-self: \(AlignSelf.auto)"
+            let css = "align-self: \(W3C.CSS.AlignSelf.auto)"
             #expect(css == "align-self: auto")
         }
 
         @Test func `align-self renders correctly in grid context`() {
-            let css = "align-self: \(AlignSelf.start)"
+            let css = "align-self: \(W3C.CSS.AlignSelf.start)"
             #expect(css == "align-self: start")
         }
 
         @Test func `align-self renders correctly with safe overflow`() {
-            let css = "align-self: \(AlignSelf.safe(.center))"
+            let css = "align-self: \(W3C.CSS.AlignSelf.safe(.center))"
             #expect(css == "align-self: safe center")
         }
 
         @Test func `align-self renders correctly with anchor-center`() {
-            let css = "align-self: \(AlignSelf.anchorCenter)"
+            let css = "align-self: \(W3C.CSS.AlignSelf.anchorCenter)"
             #expect(css == "align-self: anchor-center")
         }
     }
@@ -243,13 +243,13 @@ extension `Performance Tests` {
         @Test(.timeLimit(.minutes(1)))
         func `align-self creation 100K times`() {
             for _ in 0..<100_000 {
-                _ = AlignSelf.center
+                _ = W3C.CSS.AlignSelf.center
             }
         }
 
         @Test(.timeLimit(.minutes(1)))
         func `align-self description rendering 100K times`() {
-            let value = AlignSelf.safe(.center)
+            let value = W3C.CSS.AlignSelf.safe(.center)
             for _ in 0..<100_000 {
                 _ = value.description
             }
@@ -257,7 +257,7 @@ extension `Performance Tests` {
 
         @Test(.timeLimit(.minutes(1)))
         func `align-self declaration rendering 100K times`() {
-            let value = AlignSelf.auto
+            let value = W3C.CSS.AlignSelf.auto
             for _ in 0..<100_000 {
                 _ = value.declaration.description
             }

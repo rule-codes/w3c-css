@@ -3,7 +3,7 @@ internal import W3C_CSS_Shared
 extension String {
     /// A declaration block as CSSOM serializes it, after the opening brace: each declaration
     /// as `property: value;`, `!important` where set, every one led by a space (CSSOM, section 6.6).
-    init(block declarations: [Declaration]) {
+    init(block declarations: [W3C.CSS.Declaration]) {
         self = declarations.reduce(into: "") { text, declaration in
             text += " " + declaration.name.text + ": " + declaration.value
             text += (declaration.isImportant ? " !important" : "") + ";"

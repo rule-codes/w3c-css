@@ -1,7 +1,7 @@
 public import W3C_CSS_Shared
 public import W3C_CSS_Values
 
-extension TransformOrigin {
+extension W3C.CSS.TransformOrigin {
     public enum VerticalKeyword: Sendable, Hashable, CustomStringConvertible {
 
         case top

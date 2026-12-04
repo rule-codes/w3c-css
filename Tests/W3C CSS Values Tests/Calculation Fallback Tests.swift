@@ -11,6 +11,6 @@ import W3C_CSS_Variables
     }
 
     @Test func `a scale takes a calculation`() {
-        #expect(NumberPercentage.calculation(.product(.number(2), .substitution("k"))).description == "calc(2 * var(--k))")
+        #expect(W3C.CSS.NumberPercentage.calculation(.product(.number(2), .substitution("k"))).description == "calc(2 * var(--k))")
     }
 }

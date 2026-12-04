@@ -32,19 +32,19 @@ extension W3C.CSS.Variable where Value: CustomStringConvertible {
     }
 
     /// The declaration that sets this custom property.
-    public func callAsFunction(_ value: Value) -> Declaration {
-        Declaration(name: .init(name), value: value.description)
+    public func callAsFunction(_ value: Value) -> W3C.CSS.Declaration {
+        W3C.CSS.Declaration(name: .init(name), value: value.description)
     }
 }
 
-extension SubstitutionConvertible {
+extension W3C.CSS.SubstitutionConvertible {
     /// The value a custom property holds: `var(--name)`.
     public static func variable(_ variable: W3C.CSS.Variable<Self>) -> Self {
         .substitution(variable.reference)
     }
 }
 
-extension SubstitutionConvertible where Self: CustomStringConvertible {
+extension W3C.CSS.SubstitutionConvertible where Self: CustomStringConvertible {
     /// The value a custom property holds, or `fallback` where it is not set: `var(--name, fallback)`.
     public static func variable(_ variable: W3C.CSS.Variable<Self>, fallback: Self) -> Self {
         .substitution(variable.reference(fallback: fallback))

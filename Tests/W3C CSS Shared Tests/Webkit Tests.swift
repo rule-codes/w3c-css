@@ -4,9 +4,9 @@ import Testing
 
 @Suite
 struct `Webkit Tests` {
-    enum Sample: Property {
+    enum Sample: W3C.CSS.Property {
         case on
-        case global(Global)
+        case global(W3C.CSS.Global)
 
         static let property = "sample"
 
@@ -20,8 +20,8 @@ struct `Webkit Tests` {
 
     @Test
     func `the prefix goes before the property's name, the value stays`() {
-        #expect(Webkit<Sample>.property == "-webkit-sample")
-        #expect(Webkit(Sample.on).declaration.description == "-webkit-sample:on")
-        #expect(Webkit<Sample>.inherit.description == "inherit")
+        #expect(W3C.CSS.Webkit<Sample>.property == "-webkit-sample")
+        #expect(W3C.CSS.Webkit(Sample.on).declaration.description == "-webkit-sample:on")
+        #expect(W3C.CSS.Webkit<Sample>.inherit.description == "inherit")
     }
 }

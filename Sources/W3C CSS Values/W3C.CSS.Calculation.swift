@@ -33,23 +33,23 @@ extension W3C.CSS {
     }
 }
 
-extension W3C.CSS.Calculation: PercentageConvertible, NumberConvertible, AngleConvertible {
+extension W3C.CSS.Calculation: W3C.CSS.PercentageConvertible, W3C.CSS.NumberConvertible, W3C.CSS.AngleConvertible {
     /// A calculation as a node of another one.
     public static func calc(_ calculation: Self) -> Self {
         calculation
     }
 }
 
-extension W3C.CSS.Calculation: LengthConvertible {
+extension W3C.CSS.Calculation: W3C.CSS.LengthConvertible {
     /// A length as a node; a keyword or a CSS-wide keyword has no place in a calculation and counts as zero.
-    public static func length(_ length: Length) -> Self {
+    public static func length(_ length: W3C.CSS.Length) -> Self {
         Self(length) ?? .number(0)
     }
 }
 
 extension W3C.CSS.Calculation {
     /// A length or an earlier calculation as a node of this tree; nil for a keyword.
-    public init?(_ length: Length) {
+    public init?(_ length: W3C.CSS.Length) {
         switch length {
         case .length(let value, let unit): self = .length(value, unit)
         case .calculation(let calculation): self = calculation
@@ -57,7 +57,7 @@ extension W3C.CSS.Calculation {
         }
     }
 
-    public init?(_ value: LengthPercentage) {
+    public init?(_ value: W3C.CSS.LengthPercentage) {
         switch value {
         case .length(let length): self.init(length)
         case .percentage(let percentage): self = .percentage(percentage)
@@ -135,21 +135,21 @@ extension W3C.CSS.Calculation: CustomStringConvertible {
     }
 }
 
-extension Number {
+extension W3C.CSS.Number {
     /// The math function inside this number, where it is not a literal.
     var inner: W3C.CSS.Calculation? {
         if case .calculation(let calculation) = self { calculation } else { nil }
     }
 }
 
-extension Percentage {
+extension W3C.CSS.Percentage {
     /// The math function inside this percentage, where it is not a literal.
     var inner: W3C.CSS.Calculation? {
         if case .calculation(let calculation) = self { calculation } else { nil }
     }
 }
 
-extension Time {
+extension W3C.CSS.Time {
     /// The math function inside this time, where it is not a literal.
     var inner: W3C.CSS.Calculation? {
         if case .calculation(let calculation) = self { calculation } else { nil }

@@ -17,7 +17,7 @@ extension W3C.CSS.Rule {
 
 extension W3C.CSS.Rule.At {
     /// A group rule: its typed prelude, and the rules it holds.
-    public init<Prelude: AtRule>(_ prelude: Prelude, _ rules: [W3C.CSS.Rule]) {
+    public init<Prelude: W3C.CSS.AtRule>(_ prelude: Prelude, _ rules: [W3C.CSS.Rule]) {
         self.init(Prelude.identifier, prelude.prelude, .rules(rules))
     }
 }

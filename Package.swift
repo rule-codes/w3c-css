@@ -26,12 +26,12 @@ let package = Package(
         .library(name: "W3C CSS Grid", targets: ["W3C CSS Grid"]),
         .library(name: "W3C CSS Positioning", targets: ["W3C CSS Positioning"]),
         .library(name: "W3C CSS Multicolumn", targets: ["W3C CSS Multicolumn"]),
-        .library(name: "W3C CSS BoxModel", targets: ["W3C CSS BoxModel"]),
+        .library(name: "W3C CSS Box Model", targets: ["W3C CSS Box Model"]),
 
         .library(name: "W3C CSS Text", targets: ["W3C CSS Text"]),
         .library(name: "W3C CSS Fonts", targets: ["W3C CSS Fonts"]),
-        .library(name: "W3C CSS TextDecoration", targets: ["W3C CSS TextDecoration"]),
-        .library(name: "W3C CSS WritingModes", targets: ["W3C CSS WritingModes"]),
+        .library(name: "W3C CSS Text Decoration", targets: ["W3C CSS Text Decoration"]),
+        .library(name: "W3C CSS Writing Modes", targets: ["W3C CSS Writing Modes"]),
 
         .library(name: "W3C CSS Backgrounds", targets: ["W3C CSS Backgrounds"]),
         .library(name: "W3C CSS Images", targets: ["W3C CSS Images"]),
@@ -45,11 +45,11 @@ let package = Package(
         .library(name: "W3C CSS Easing", targets: ["W3C CSS Easing"]),
 
         .library(name: "W3C CSS Conditional", targets: ["W3C CSS Conditional"]),
-        .library(name: "W3C CSS MediaQueries", targets: ["W3C CSS MediaQueries"]),
+        .library(name: "W3C CSS Media Queries", targets: ["W3C CSS Media Queries"]),
 
         .library(name: "W3C CSS UI", targets: ["W3C CSS UI"]),
-        .library(name: "W3C CSS PseudoElements", targets: ["W3C CSS PseudoElements"]),
-        .library(name: "W3C CSS PseudoClasses", targets: ["W3C CSS PseudoClasses"]),
+        .library(name: "W3C CSS Pseudo Elements", targets: ["W3C CSS Pseudo Elements"]),
+        .library(name: "W3C CSS Pseudo Classes", targets: ["W3C CSS Pseudo Classes"]),
 
         .library(name: "W3C CSS Containment", targets: ["W3C CSS Containment"]),
         .library(name: "W3C CSS Scroll", targets: ["W3C CSS Scroll"]),
@@ -57,7 +57,7 @@ let package = Package(
         .library(name: "W3C CSS Alignment", targets: ["W3C CSS Alignment"]),
 
         .library(name: "W3C CSS Lists", targets: ["W3C CSS Lists"]),
-        .library(name: "W3C CSS CounterStyles", targets: ["W3C CSS CounterStyles"]),
+        .library(name: "W3C CSS Counter Styles", targets: ["W3C CSS Counter Styles"]),
         .library(name: "W3C CSS Paged", targets: ["W3C CSS Paged"]),
 
         .library(name: "W3C CSS Layout", targets: ["W3C CSS Layout"]),
@@ -169,7 +169,7 @@ let package = Package(
         ),
 
         .target(
-            name: "W3C CSS BoxModel",
+            name: "W3C CSS Box Model",
             dependencies: [.target(name: "W3C CSS Shared"), .target(name: "W3C CSS Values")]
         ),
 
@@ -184,12 +184,12 @@ let package = Package(
         ),
 
         .target(
-            name: "W3C CSS TextDecoration",
+            name: "W3C CSS Text Decoration",
             dependencies: [.target(name: "W3C CSS Shared"), .target(name: "W3C CSS Values"), .target(name: "W3C CSS Color")]
         ),
 
         .target(
-            name: "W3C CSS WritingModes",
+            name: "W3C CSS Writing Modes",
             dependencies: [.target(name: "W3C CSS Shared")]
         ),
 
@@ -250,7 +250,7 @@ let package = Package(
         ),
 
         .target(
-            name: "W3C CSS MediaQueries",
+            name: "W3C CSS Media Queries",
             dependencies: [.target(name: "W3C CSS Shared"), .target(name: "W3C CSS Values"), .target(name: "W3C CSS Syntax")]
         ),
 
@@ -260,12 +260,12 @@ let package = Package(
         ),
 
         .target(
-            name: "W3C CSS PseudoElements",
+            name: "W3C CSS Pseudo Elements",
             dependencies: [.target(name: "W3C CSS Shared"), .target(name: "W3C CSS Selectors")]
         ),
 
         .target(
-            name: "W3C CSS PseudoClasses",
+            name: "W3C CSS Pseudo Classes",
             dependencies: [.target(name: "W3C CSS Shared"), .target(name: "W3C CSS Selectors")]
         ),
 
@@ -291,11 +291,11 @@ let package = Package(
 
         .target(
             name: "W3C CSS Lists",
-            dependencies: [.target(name: "W3C CSS Shared"), .target(name: "W3C CSS Values"), .target(name: "W3C CSS CounterStyles"), .target(name: "W3C CSS Images")]
+            dependencies: [.target(name: "W3C CSS Shared"), .target(name: "W3C CSS Values"), .target(name: "W3C CSS Counter Styles"), .target(name: "W3C CSS Images")]
         ),
 
         .target(
-            name: "W3C CSS CounterStyles",
+            name: "W3C CSS Counter Styles",
             dependencies: [.target(name: "W3C CSS Shared"), .target(name: "W3C CSS Syntax")]
         ),
 
@@ -312,7 +312,7 @@ let package = Package(
                 .target(name: "W3C CSS Grid"),
                 .target(name: "W3C CSS Positioning"),
                 .target(name: "W3C CSS Multicolumn"),
-                .target(name: "W3C CSS BoxModel"),
+                .target(name: "W3C CSS Box Model"),
                 .target(name: "W3C CSS Alignment"),
             ]
         ),
@@ -322,8 +322,8 @@ let package = Package(
             dependencies: [
                 .target(name: "W3C CSS Text"),
                 .target(name: "W3C CSS Fonts"),
-                .target(name: "W3C CSS TextDecoration"),
-                .target(name: "W3C CSS WritingModes"),
+                .target(name: "W3C CSS Text Decoration"),
+                .target(name: "W3C CSS Writing Modes"),
             ]
         ),
 
@@ -371,18 +371,18 @@ let package = Package(
                 .target(name: "W3C CSS Animation"),
 
                 .target(name: "W3C CSS Conditional"),
-                .target(name: "W3C CSS MediaQueries"),
+                .target(name: "W3C CSS Media Queries"),
 
                 .target(name: "W3C CSS UI"),
-                .target(name: "W3C CSS PseudoElements"),
-                .target(name: "W3C CSS PseudoClasses"),
+                .target(name: "W3C CSS Pseudo Elements"),
+                .target(name: "W3C CSS Pseudo Classes"),
 
                 .target(name: "W3C CSS Containment"),
                 .target(name: "W3C CSS Scroll"),
                 .target(name: "W3C CSS Logical"),
 
                 .target(name: "W3C CSS Lists"),
-                .target(name: "W3C CSS CounterStyles"),
+                .target(name: "W3C CSS Counter Styles"),
                 .target(name: "W3C CSS Paged"),
             ]
         ),
@@ -409,9 +409,9 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "W3C CSS BoxModel Tests",
+            name: "W3C CSS Box Model Tests",
             dependencies: [
-                .target(name: "W3C CSS BoxModel"),
+                .target(name: "W3C CSS Box Model"),
                 .target(name: "W3C CSS Shared"),
             ]
         ),
@@ -451,9 +451,9 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "W3C CSS CounterStyles Tests",
+            name: "W3C CSS Counter Styles Tests",
             dependencies: [
-                .target(name: "W3C CSS CounterStyles"),
+                .target(name: "W3C CSS Counter Styles"),
                 .target(name: "W3C CSS Shared"),
             ]
         ),
@@ -530,9 +530,9 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "W3C CSS MediaQueries Tests",
+            name: "W3C CSS Media Queries Tests",
             dependencies: [
-                .target(name: "W3C CSS MediaQueries"),
+                .target(name: "W3C CSS Media Queries"),
                 .target(name: "W3C CSS Values"),
             ]
         ),
@@ -558,16 +558,16 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "W3C CSS PseudoClasses Tests",
+            name: "W3C CSS Pseudo Classes Tests",
             dependencies: [
-                .target(name: "W3C CSS PseudoClasses"),
+                .target(name: "W3C CSS Pseudo Classes"),
                 .target(name: "W3C CSS Shared"),
             ]
         ),
         .testTarget(
-            name: "W3C CSS PseudoElements Tests",
+            name: "W3C CSS Pseudo Elements Tests",
             dependencies: [
-                .target(name: "W3C CSS PseudoElements"),
+                .target(name: "W3C CSS Pseudo Elements"),
                 .target(name: "W3C CSS Shared"),
             ]
         ),
@@ -607,9 +607,9 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "W3C CSS TextDecoration Tests",
+            name: "W3C CSS Text Decoration Tests",
             dependencies: [
-                .target(name: "W3C CSS TextDecoration"),
+                .target(name: "W3C CSS Text Decoration"),
                 .target(name: "W3C CSS Shared"),
             ]
         ),
@@ -649,9 +649,9 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "W3C CSS WritingModes Tests",
+            name: "W3C CSS Writing Modes Tests",
             dependencies: [
-                .target(name: "W3C CSS WritingModes"),
+                .target(name: "W3C CSS Writing Modes"),
                 .target(name: "W3C CSS Shared"),
             ]
         ),

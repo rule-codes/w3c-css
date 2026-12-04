@@ -1,17 +1,20 @@
-import W3C_CSS_Shared
+public import W3C
+public import W3C_CSS_Shared
 
-public struct UniversalSelector: Sendable, Hashable {
+extension W3C.CSS {
+    public struct UniversalSelector: Sendable, Hashable {
 
-    public init() {}
+        public init() {}
 
+    }
 }
 
-extension UniversalSelector {
+extension W3C.CSS.UniversalSelector {
 
-    public static let universal = UniversalSelector()
+    public static let universal = W3C.CSS.UniversalSelector()
 }
 
-extension UniversalSelector: CustomStringConvertible {
+extension W3C.CSS.UniversalSelector: CustomStringConvertible {
 
     public var description: String {
         return "*"

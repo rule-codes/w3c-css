@@ -1,8 +1,8 @@
-import W3C_CSS_Shared
+public import W3C_CSS_Shared
 public import W3C_CSS_Syntax
 public import W3C_CSS_Values
 
-extension Container {
+extension W3C.CSS.Container {
     public enum ScrollDirection: String, Hashable, Sendable {
         case none
         case top

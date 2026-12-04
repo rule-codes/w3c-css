@@ -1,8 +1,6 @@
 public import Geometry
 public import W3C
 
-public typealias GeometryTypeAlias = Geometry
-
 extension W3C {
     public enum CSS {}
 }
@@ -11,7 +9,7 @@ extension W3C.CSS {
 
     public enum Space {}
 
-    public typealias Geometry = GeometryTypeAlias<Double, W3C.CSS.Space>
+    public typealias Geometry = Geometry::Geometry<Double, W3C.CSS.Space>
 }
 
 extension W3C.CSS {
@@ -37,21 +35,11 @@ extension W3C.CSS {
 
 extension W3C.CSS {
 
-    public typealias X = W3C.CSS.Geometry.X
-
-    public typealias Y = W3C.CSS.Geometry.Y
-
     public typealias Dx = W3C.CSS.Geometry.Dx
 
     public typealias Dy = W3C.CSS.Geometry.Dy
 
-    public typealias Width = W3C.CSS.Geometry.Width
-
-    public typealias Height = W3C.CSS.Geometry.Height
-
     public typealias Radius = W3C.CSS.Geometry.Radius
-
-    public typealias Point = W3C.CSS.Geometry.Point<2>
 
     public typealias Vector = W3C.CSS.Geometry.Vector<2>
 }

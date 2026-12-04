@@ -1,6 +1,6 @@
 public import W3C_CSS_Shared
 
-extension CounterSet {
+extension W3C.CSS.CounterSet {
     public struct Counter: Sendable, Hashable {
 
         public let name: W3C.CSSOM.CustomIdent

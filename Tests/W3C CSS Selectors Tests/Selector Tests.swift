@@ -1,4 +1,6 @@
 import Testing
+public import W3C
+public import W3C_CSS_Shared
 
 @testable import W3C_CSS_Selectors
 
@@ -8,12 +10,12 @@ extension `Selector Tests` {
     @Suite
     struct `Universal Selector - Initialization` {
         @Test func `universal selector creates correct representation`() {
-            let universal = UniversalSelector()
+            let universal = W3C.CSS.UniversalSelector()
             #expect(universal.description == "*")
         }
 
         @Test func `static universal property`() {
-            #expect(UniversalSelector.universal.description == "*")
+            #expect(W3C.CSS.UniversalSelector.universal.description == "*")
         }
     }
 }
@@ -32,16 +34,16 @@ extension `Selector Tests` {
             element: String,
             expected: String
         ) {
-            let selector = TypeSelector(element)
+            let selector = W3C.CSS.TypeSelector(element)
             #expect(selector.description == expected)
         }
 
         @Test func `type selector keeps the letter case it was given`() {
-            #expect(TypeSelector("linearGradient").description == "linearGradient")
+            #expect(W3C.CSS.TypeSelector("linearGradient").description == "linearGradient")
         }
 
         @Test func `type selector escapes what is not an identifier`() {
-            #expect(TypeSelector("1st").description == "\\31 st")
+            #expect(W3C.CSS.TypeSelector("1st").description == "\\31 st")
         }
     }
 }
@@ -59,17 +61,17 @@ extension `Selector Tests` {
             className: String,
             expected: String
         ) {
-            let selector = ClassSelector(className)
+            let selector = W3C.CSS.ClassSelector(className)
             #expect(selector.description == expected)
         }
 
         @Test func `class selector without dot prefix adds it`() {
-            let selector = ClassSelector("container")
+            let selector = W3C.CSS.ClassSelector("container")
             #expect(selector.description == ".container")
         }
 
         @Test func `class selector with dot prefix preserves it`() {
-            let selector = ClassSelector(".container")
+            let selector = W3C.CSS.ClassSelector(".container")
             #expect(selector.description == ".container")
         }
     }
@@ -88,17 +90,17 @@ extension `Selector Tests` {
             id: String,
             expected: String
         ) {
-            let selector = IDSelector(id)
+            let selector = W3C.CSS.IDSelector(id)
             #expect(selector.description == expected)
         }
 
         @Test func `id selector without hash prefix adds it`() {
-            let selector = IDSelector("header")
+            let selector = W3C.CSS.IDSelector("header")
             #expect(selector.description == "#header")
         }
 
         @Test func `id selector with hash prefix preserves it`() {
-            let selector = IDSelector("#header")
+            let selector = W3C.CSS.IDSelector("#header")
             #expect(selector.description == "#header")
         }
     }
@@ -108,7 +110,7 @@ extension `Selector Tests` {
     @Suite
     struct `Attribute Selector - Existence` {
         @Test func `attribute existence selector`() {
-            let selector = AttributeSelector(attribute: "disabled")
+            let selector = W3C.CSS.AttributeSelector(attribute: "disabled")
             #expect(selector.description == "[disabled]")
         }
 
@@ -121,7 +123,7 @@ extension `Selector Tests` {
             attribute: String,
             expected: String
         ) {
-            let selector = AttributeSelector(attribute: attribute)
+            let selector = W3C.CSS.AttributeSelector(attribute: attribute)
             #expect(selector.description == expected)
         }
     }
@@ -131,7 +133,7 @@ extension `Selector Tests` {
     @Suite
     struct `Attribute Selector - Exact Match` {
         @Test func `attribute exact value match`() {
-            let selector = AttributeSelector(attribute: "type", value: "text", operator: .equal)
+            let selector = W3C.CSS.AttributeSelector(attribute: "type", value: "text", operator: .equal)
             #expect(selector.description == "[type=\"text\"]")
         }
 
@@ -145,7 +147,7 @@ extension `Selector Tests` {
             value: String,
             expected: String
         ) {
-            let selector = AttributeSelector(attribute: attribute, value: value, operator: .equal)
+            let selector = W3C.CSS.AttributeSelector(attribute: attribute, value: value, operator: .equal)
             #expect(selector.description == expected)
         }
     }
@@ -155,27 +157,27 @@ extension `Selector Tests` {
     @Suite
     struct `Attribute Selector - Pattern Matching` {
         @Test func `attribute starts with value`() {
-            let selector = AttributeSelector(attribute: "href", value: "https", operator: .startsWith)
+            let selector = W3C.CSS.AttributeSelector(attribute: "href", value: "https", operator: .startsWith)
             #expect(selector.description == "[href^=\"https\"]")
         }
 
         @Test func `attribute ends with value`() {
-            let selector = AttributeSelector(attribute: "src", value: ".png", operator: .endsWith)
+            let selector = W3C.CSS.AttributeSelector(attribute: "src", value: ".png", operator: .endsWith)
             #expect(selector.description == "[src$=\".png\"]")
         }
 
         @Test func `attribute contains value`() {
-            let selector = AttributeSelector(attribute: "class", value: "btn", operator: .contains)
+            let selector = W3C.CSS.AttributeSelector(attribute: "class", value: "btn", operator: .contains)
             #expect(selector.description == "[class*=\"btn\"]")
         }
 
         @Test func `attribute contains word`() {
-            let selector = AttributeSelector(attribute: "class", value: "active", operator: .wordMatch)
+            let selector = W3C.CSS.AttributeSelector(attribute: "class", value: "active", operator: .wordMatch)
             #expect(selector.description == "[class~=\"active\"]")
         }
 
         @Test func `attribute hyphen match`() {
-            let selector = AttributeSelector(attribute: "lang", value: "en", operator: .hyphenMatch)
+            let selector = W3C.CSS.AttributeSelector(attribute: "lang", value: "en", operator: .hyphenMatch)
             #expect(selector.description == "[lang|=\"en\"]")
         }
     }
@@ -185,7 +187,7 @@ extension `Selector Tests` {
     @Suite
     struct `Attribute Selector - Case Sensitivity` {
         @Test func `case insensitive attribute selector`() {
-            let selector = AttributeSelector(
+            let selector = W3C.CSS.AttributeSelector(
                 attribute: "href",
                 value: "EXAMPLE",
                 operator: .equal,
@@ -195,7 +197,7 @@ extension `Selector Tests` {
         }
 
         @Test func `case sensitive attribute selector`() {
-            let selector = AttributeSelector(
+            let selector = W3C.CSS.AttributeSelector(
                 attribute: "href",
                 value: "EXAMPLE",
                 operator: .equal,
@@ -210,12 +212,12 @@ extension `Selector Tests` {
     @Suite
     struct `Nesting Selector - Basic` {
         @Test func `nesting selector creates ampersand`() {
-            let selector = NestingSelector()
+            let selector = W3C.CSS.NestingSelector()
             #expect(selector.description == "&")
         }
 
         @Test func `static nesting property`() {
-            #expect(NestingSelector.nesting.description == "&")
+            #expect(W3C.CSS.NestingSelector.nesting.description == "&")
         }
     }
 }
@@ -249,27 +251,27 @@ extension `Selector Tests` {
     @Suite
     struct `Selector - Edge Cases` {
         @Test func `empty string handling`() {
-            let selector = TypeSelector("")
+            let selector = W3C.CSS.TypeSelector("")
             #expect(selector.description.isEmpty)
         }
 
         @Test func `special characters in class names`() {
-            let selector = ClassSelector("btn-primary_large-123")
+            let selector = W3C.CSS.ClassSelector("btn-primary_large-123")
             #expect(selector.description == ".btn-primary_large-123")
         }
 
         @Test func `unicode characters in selectors`() {
-            let selector = ClassSelector("ボタン")
+            let selector = W3C.CSS.ClassSelector("ボタン")
             #expect(selector.description == ".ボタン")
         }
 
         @Test func `attribute with empty value`() {
-            let selector = AttributeSelector(attribute: "value", value: "", operator: .equal)
+            let selector = W3C.CSS.AttributeSelector(attribute: "value", value: "", operator: .equal)
             #expect(selector.description == "[value=\"\"]")
         }
 
         @Test func `attribute with quotes in value`() {
-            let selector = AttributeSelector(
+            let selector = W3C.CSS.AttributeSelector(
                 attribute: "title",
                 value: "It's \"quoted\"",
                 operator: .equal
@@ -283,25 +285,25 @@ extension `Selector Tests` {
     @Suite
     struct `Selector - Hashable Conformance` {
         @Test func `equal type selectors are equal`() {
-            let selector1 = TypeSelector("div")
-            let selector2 = TypeSelector("div")
+            let selector1 = W3C.CSS.TypeSelector("div")
+            let selector2 = W3C.CSS.TypeSelector("div")
             #expect(selector1 == selector2)
         }
 
         @Test func `different type selectors are not equal`() {
-            let selector1 = TypeSelector("div")
-            let selector2 = TypeSelector("span")
+            let selector1 = W3C.CSS.TypeSelector("div")
+            let selector2 = W3C.CSS.TypeSelector("span")
             #expect(selector1 != selector2)
         }
 
         @Test func `equal class selectors are equal`() {
-            let selector1 = ClassSelector("container")
-            let selector2 = ClassSelector("container")
+            let selector1 = W3C.CSS.ClassSelector("container")
+            let selector2 = W3C.CSS.ClassSelector("container")
             #expect(selector1 == selector2)
         }
 
         @Test func `selectors can be used in set`() {
-            let set: Set = [TypeSelector("div"), TypeSelector("span"), TypeSelector("div")]
+            let set: Set = [W3C.CSS.TypeSelector("div"), W3C.CSS.TypeSelector("span"), W3C.CSS.TypeSelector("div")]
             #expect(set.count == 2)
         }
     }
@@ -311,7 +313,7 @@ extension `Selector Tests` {
     @Suite
     struct `Selector - Sendable Conformance` {
         @Test func `selectors are sendable`() async {
-            let selector = TypeSelector("div")
+            let selector = W3C.CSS.TypeSelector("div")
 
             await Task {
                 #expect(selector.description == "div")
@@ -324,22 +326,22 @@ extension `Selector Tests` {
     @Suite
     struct `Selector - CSS Rule Usage` {
         @Test func `type selector in css rule`() {
-            let rule = "\(TypeSelector("div")) { color: red; }"
+            let rule = "\(W3C.CSS.TypeSelector("div")) { color: red; }"
             #expect(rule == "div { color: red; }")
         }
 
         @Test func `class selector in css rule`() {
-            let rule = "\(ClassSelector("container")) { width: 100%; }"
+            let rule = "\(W3C.CSS.ClassSelector("container")) { width: 100%; }"
             #expect(rule == ".container { width: 100%; }")
         }
 
         @Test func `id selector in css rule`() {
-            let rule = "\(IDSelector("header")) { position: fixed; }"
+            let rule = "\(W3C.CSS.IDSelector("header")) { position: fixed; }"
             #expect(rule == "#header { position: fixed; }")
         }
 
         @Test func `attribute selector in css rule`() {
-            let selector = AttributeSelector(attribute: "type", value: "text", operator: .equal)
+            let selector = W3C.CSS.AttributeSelector(attribute: "type", value: "text", operator: .equal)
             let rule = "\(selector) { border: 1px solid gray; }"
             #expect(rule.contains("[type=\"text\"]"))
         }
@@ -352,28 +354,28 @@ extension `Performance Tests` {
         @Test(.timeLimit(.minutes(1)))
         func `type selector creation 100K times`() {
             (0..<100_000).forEach { i in
-                _ = TypeSelector("div\(i)")
+                _ = W3C.CSS.TypeSelector("div\(i)")
             }
         }
 
         @Test(.timeLimit(.minutes(1)))
         func `class selector creation 100K times`() {
             (0..<100_000).forEach { i in
-                _ = ClassSelector("class-\(i)")
+                _ = W3C.CSS.ClassSelector("class-\(i)")
             }
         }
 
         @Test(.timeLimit(.minutes(1)))
         func `id selector creation 100K times`() {
             (0..<100_000).forEach { i in
-                _ = IDSelector("id-\(i)")
+                _ = W3C.CSS.IDSelector("id-\(i)")
             }
         }
 
         @Test(.timeLimit(.minutes(1)))
         func `attribute selector creation 50K times`() {
             (0..<50_000).forEach { i in
-                _ = AttributeSelector(
+                _ = W3C.CSS.AttributeSelector(
                     attribute: "data-id",
                     value: "\(i)",
                     operator: .equal
@@ -383,8 +385,8 @@ extension `Performance Tests` {
 
         @Test(.timeLimit(.minutes(1)))
         func `selector comparison 100K times`() {
-            let selector1 = TypeSelector("div")
-            let selector2 = TypeSelector("span")
+            let selector1 = W3C.CSS.TypeSelector("div")
+            let selector2 = W3C.CSS.TypeSelector("span")
 
             for _ in 0..<100_000 {
                 _ = selector1 == selector2

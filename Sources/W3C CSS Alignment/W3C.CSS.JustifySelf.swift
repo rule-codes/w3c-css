@@ -1,0 +1,65 @@
+public import W3C_CSS_Shared
+
+extension W3C.CSS {
+    public enum JustifySelf: Property, SelfPositionConvertible, BaselinePositionConvertible {
+
+        case auto
+
+        case normal
+
+        case stretch
+
+        case baseline(BaselinePosition)
+
+        case position(OverflowPosition?, SelfPosition)
+
+        case left
+
+        case right
+
+        case anchorCenter
+
+        case global(Global)
+    }
+}
+
+extension W3C.CSS.JustifySelf {
+    public static let property: String = "justify-self"
+}
+
+extension W3C.CSS.JustifySelf: CustomStringConvertible {
+
+    public var description: String {
+        switch self {
+        case .auto:
+            return "auto"
+
+        case .normal:
+            return "normal"
+
+        case .stretch:
+            return "stretch"
+
+        case .baseline(let position):
+            return position.description
+
+        case .position(let overflow, let position):
+            guard let overflow else {
+                return position.description
+            }
+            return "\(overflow) \(position)"
+
+        case .left:
+            return "left"
+
+        case .right:
+            return "right"
+
+        case .anchorCenter:
+            return "anchor-center"
+
+        case .global(let global):
+            return global.description
+        }
+    }
+}

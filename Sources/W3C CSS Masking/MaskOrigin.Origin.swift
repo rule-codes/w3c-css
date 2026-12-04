@@ -1,7 +1,7 @@
 public import W3C_CSS_Shared
 import W3C_CSS_Values
 
-extension MaskOrigin {
+extension W3C.CSS.MaskOrigin {
     public enum Origin: String, Sendable, Hashable {
 
         case borderBox = "border-box"

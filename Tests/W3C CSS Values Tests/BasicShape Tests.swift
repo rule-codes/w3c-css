@@ -1,4 +1,6 @@
 import Testing
+public import W3C
+public import W3C_CSS_Shared
 
 @testable import W3C_CSS_Values
 
@@ -8,7 +10,7 @@ extension `BasicShape Tests` {
     @Suite
     struct `BasicShape - Inset` {
         @Test func `inset without border radius renders correctly`() {
-            let inset = BasicShape.inset(
+            let inset = W3C.CSS.BasicShape.inset(
                 top: .px(20),
                 right: .px(50),
                 bottom: .px(10),
@@ -19,7 +21,7 @@ extension `BasicShape Tests` {
         }
 
         @Test func `inset with border radius renders correctly`() {
-            let insetWithRadius = BasicShape.inset(
+            let insetWithRadius = W3C.CSS.BasicShape.inset(
                 top: .px(20),
                 right: .px(50),
                 bottom: .px(10),
@@ -30,7 +32,7 @@ extension `BasicShape Tests` {
         }
 
         @Test func `inset with percentages renders correctly`() {
-            let insetWithPercentages = BasicShape.inset(
+            let insetWithPercentages = W3C.CSS.BasicShape.inset(
                 top: .percentage(10),
                 right: .percentage(20),
                 bottom: .percentage(10),
@@ -46,7 +48,7 @@ extension `BasicShape Tests` {
     @Suite
     struct `BasicShape - XYWH` {
         @Test func `xywh without border radius renders correctly`() {
-            let xywh = BasicShape.xywh(
+            let xywh = W3C.CSS.BasicShape.xywh(
                 x: .px(10),
                 y: .px(20),
                 width: .px(200),
@@ -57,7 +59,7 @@ extension `BasicShape Tests` {
         }
 
         @Test func `xywh with border radius renders correctly`() {
-            let xywhWithRadius = BasicShape.xywh(
+            let xywhWithRadius = W3C.CSS.BasicShape.xywh(
                 x: .px(10),
                 y: .px(20),
                 width: .px(200),
@@ -73,7 +75,7 @@ extension `BasicShape Tests` {
     @Suite
     struct `BasicShape - Rect` {
         @Test func `rect without border radius renders correctly`() {
-            let rect = BasicShape.rect(
+            let rect = W3C.CSS.BasicShape.rect(
                 top: .px(10),
                 right: .px(210),
                 bottom: .px(110),
@@ -84,7 +86,7 @@ extension `BasicShape Tests` {
         }
 
         @Test func `rect with border radius renders correctly`() {
-            let rectWithRadius = BasicShape.rect(
+            let rectWithRadius = W3C.CSS.BasicShape.rect(
                 top: .px(10),
                 right: .px(210),
                 bottom: .px(110),
@@ -100,31 +102,31 @@ extension `BasicShape Tests` {
     @Suite
     struct `BasicShape - Circle` {
         @Test(arguments: [
-            (BasicShape.ShapeRadius.length(.px(50)), Position.center, "circle(50px at center)"),
+            (W3C.CSS.BasicShape.ShapeRadius.length(.px(50)), W3C.CSS.Position.center, "circle(50px at center)"),
             (.percentage(50), .topLeft, "circle(50% at top left)"),
             (.closestSide, .bottom, "circle(closest-side at bottom)"),
         ])
         func `circle with radius and position renders correctly`(
-            radius: BasicShape.ShapeRadius,
-            position: Position,
+            radius: W3C.CSS.BasicShape.ShapeRadius,
+            position: W3C.CSS.Position,
             expected: String
         ) {
-            let circle = BasicShape.circle(radius: radius, at: position)
+            let circle = W3C.CSS.BasicShape.circle(radius: radius, at: position)
             #expect(circle.description == expected)
         }
 
         @Test func `circle with no position renders correctly`() {
-            let circleNoPosition = BasicShape.circle(radius: .length(.px(50)), at: nil)
+            let circleNoPosition = W3C.CSS.BasicShape.circle(radius: .length(.px(50)), at: nil)
             #expect(circleNoPosition.description == "circle(50px)")
         }
 
         @Test func `circle with no radius renders correctly`() {
-            let circleNoRadius = BasicShape.circle(radius: nil, at: .center)
+            let circleNoRadius = W3C.CSS.BasicShape.circle(radius: nil, at: .center)
             #expect(circleNoRadius.description == "circle( at center)")
         }
 
         @Test func `empty circle renders correctly`() {
-            let emptyCircle = BasicShape.circle(radius: nil, at: nil)
+            let emptyCircle = W3C.CSS.BasicShape.circle(radius: nil, at: nil)
             #expect(emptyCircle.description == "circle()")
         }
     }
@@ -134,7 +136,7 @@ extension `BasicShape Tests` {
     @Suite
     struct `BasicShape - Ellipse` {
         @Test func `ellipse with radii and position renders correctly`() {
-            let ellipse = BasicShape.ellipse(
+            let ellipse = W3C.CSS.BasicShape.ellipse(
                 radiusX: .length(.px(100)),
                 radiusY: .length(.px(50)),
                 at: .center
@@ -143,7 +145,7 @@ extension `BasicShape Tests` {
         }
 
         @Test func `ellipse with percentage radii renders correctly`() {
-            let ellipsePercentRadius = BasicShape.ellipse(
+            let ellipsePercentRadius = W3C.CSS.BasicShape.ellipse(
                 radiusX: .percentage(50),
                 radiusY: .percentage(25),
                 at: .topLeft
@@ -152,7 +154,7 @@ extension `BasicShape Tests` {
         }
 
         @Test func `ellipse with keyword radii renders correctly`() {
-            let ellipseWithKeywordRadius = BasicShape.ellipse(
+            let ellipseWithKeywordRadius = W3C.CSS.BasicShape.ellipse(
                 radiusX: .closestSide,
                 radiusY: .farthestSide,
                 at: .bottom
@@ -163,7 +165,7 @@ extension `BasicShape Tests` {
         }
 
         @Test func `ellipse with no position renders correctly`() {
-            let ellipseNoPosition = BasicShape.ellipse(
+            let ellipseNoPosition = W3C.CSS.BasicShape.ellipse(
                 radiusX: .length(.px(100)),
                 radiusY: .length(.px(50)),
                 at: nil
@@ -172,12 +174,12 @@ extension `BasicShape Tests` {
         }
 
         @Test func `ellipse with no radii renders correctly`() {
-            let ellipseNoRadii = BasicShape.ellipse(radiusX: nil, radiusY: nil, at: .center)
+            let ellipseNoRadii = W3C.CSS.BasicShape.ellipse(radiusX: nil, radiusY: nil, at: .center)
             #expect(ellipseNoRadii.description == "ellipse( at center)")
         }
 
         @Test func `empty ellipse renders correctly`() {
-            let emptyEllipse = BasicShape.ellipse(radiusX: nil, radiusY: nil, at: nil)
+            let emptyEllipse = W3C.CSS.BasicShape.ellipse(radiusX: nil, radiusY: nil, at: nil)
             #expect(emptyEllipse.description == "ellipse()")
         }
     }
@@ -188,25 +190,25 @@ extension `BasicShape Tests` {
     struct `BasicShape - Polygon` {
         @Test func `polygon with points renders correctly`() {
             let points = [
-                BasicShape.PolygonPoint(.percentage(50), .percentage(0)),
-                BasicShape.PolygonPoint(.percentage(100), .percentage(50)),
-                BasicShape.PolygonPoint(.percentage(50), .percentage(100)),
-                BasicShape.PolygonPoint(.percentage(0), .percentage(50)),
+                W3C.CSS.BasicShape.PolygonPoint(.percentage(50), .percentage(0)),
+                W3C.CSS.BasicShape.PolygonPoint(.percentage(100), .percentage(50)),
+                W3C.CSS.BasicShape.PolygonPoint(.percentage(50), .percentage(100)),
+                W3C.CSS.BasicShape.PolygonPoint(.percentage(0), .percentage(50)),
             ]
 
-            let polygon = BasicShape.polygon(points: points)
+            let polygon = W3C.CSS.BasicShape.polygon(points: points)
             #expect(polygon.description == "polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)")
         }
 
         @Test func `polygon with fill rule renders correctly`() {
             let points = [
-                BasicShape.PolygonPoint(.percentage(50), .percentage(0)),
-                BasicShape.PolygonPoint(.percentage(100), .percentage(50)),
-                BasicShape.PolygonPoint(.percentage(50), .percentage(100)),
-                BasicShape.PolygonPoint(.percentage(0), .percentage(50)),
+                W3C.CSS.BasicShape.PolygonPoint(.percentage(50), .percentage(0)),
+                W3C.CSS.BasicShape.PolygonPoint(.percentage(100), .percentage(50)),
+                W3C.CSS.BasicShape.PolygonPoint(.percentage(50), .percentage(100)),
+                W3C.CSS.BasicShape.PolygonPoint(.percentage(0), .percentage(50)),
             ]
 
-            let polygonWithFillRule = BasicShape.polygon(fillRule: .evenodd, points: points)
+            let polygonWithFillRule = W3C.CSS.BasicShape.polygon(fillRule: .evenodd, points: points)
             #expect(
                 polygonWithFillRule.description
                     == "polygon(evenodd, 50% 0%, 100% 50%, 50% 100%, 0% 50%)"
@@ -214,26 +216,26 @@ extension `BasicShape Tests` {
         }
 
         @Test func `polygon factory method with tuples works correctly`() {
-            let tuplePoints: [(LengthPercentage, LengthPercentage)] = [
+            let tuplePoints: [(W3C.CSS.LengthPercentage, W3C.CSS.LengthPercentage)] = [
                 (.percentage(50), .percentage(0)),
                 (.percentage(100), .percentage(50)),
                 (.percentage(50), .percentage(100)),
                 (.percentage(0), .percentage(50)),
             ]
 
-            let polygon = BasicShape.polygon(points: tuplePoints)
+            let polygon = W3C.CSS.BasicShape.polygon(points: tuplePoints)
             #expect(polygon.description == "polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)")
         }
 
         @Test func `polygon factory method with tuples and fill rule works correctly`() {
-            let tuplePoints: [(LengthPercentage, LengthPercentage)] = [
+            let tuplePoints: [(W3C.CSS.LengthPercentage, W3C.CSS.LengthPercentage)] = [
                 (.percentage(50), .percentage(0)),
                 (.percentage(100), .percentage(50)),
                 (.percentage(50), .percentage(100)),
                 (.percentage(0), .percentage(50)),
             ]
 
-            let polygonWithFillRule = BasicShape.polygon(fillRule: .evenodd, points: tuplePoints)
+            let polygonWithFillRule = W3C.CSS.BasicShape.polygon(fillRule: .evenodd, points: tuplePoints)
             #expect(
                 polygonWithFillRule.description
                     == "polygon(evenodd, 50% 0%, 100% 50%, 50% 100%, 0% 50%)"
@@ -246,12 +248,12 @@ extension `BasicShape Tests` {
     @Suite
     struct `BasicShape - Path` {
         @Test func `path without fill rule renders correctly`() {
-            let path = BasicShape.path(pathData: "M 0,0 H 100 V 100 H 0 Z")
+            let path = W3C.CSS.BasicShape.path(pathData: "M 0,0 H 100 V 100 H 0 Z")
             #expect(path.description == "path(\"M 0,0 H 100 V 100 H 0 Z\")")
         }
 
         @Test func `path with fill rule renders correctly`() {
-            let pathWithFillRule = BasicShape.path(
+            let pathWithFillRule = W3C.CSS.BasicShape.path(
                 fillRule: .evenodd,
                 pathData: "M 0,0 H 100 V 100 H 0 Z"
             )
@@ -264,12 +266,12 @@ extension `BasicShape Tests` {
     @Suite
     struct `BasicShape - ShapeRadius` {
         @Test(arguments: [
-            (BasicShape.ShapeRadius.length(.px(50)), "50px"),
+            (W3C.CSS.BasicShape.ShapeRadius.length(.px(50)), "50px"),
             (.percentage(75), "75%"),
             (.closestSide, "closest-side"),
             (.farthestSide, "farthest-side"),
         ])
-        func `shape radius renders correctly`(radius: BasicShape.ShapeRadius, expected: String) {
+        func `shape radius renders correctly`(radius: W3C.CSS.BasicShape.ShapeRadius, expected: String) {
             #expect(radius.description == expected)
         }
     }
@@ -279,14 +281,14 @@ extension `BasicShape Tests` {
     @Suite
     struct `BasicShape - FillRule Hashable` {
         @Test func `equal fill rules are equal`() {
-            let nonzero1 = BasicShape.FillRule.nonzero
-            let nonzero2 = BasicShape.FillRule.nonzero
+            let nonzero1 = W3C.CSS.BasicShape.FillRule.nonzero
+            let nonzero2 = W3C.CSS.BasicShape.FillRule.nonzero
             #expect(nonzero1 == nonzero2)
         }
 
         @Test func `different fill rules are not equal`() {
-            let nonzero = BasicShape.FillRule.nonzero
-            let evenodd = BasicShape.FillRule.evenodd
+            let nonzero = W3C.CSS.BasicShape.FillRule.nonzero
+            let evenodd = W3C.CSS.BasicShape.FillRule.evenodd
             #expect(nonzero != evenodd)
         }
     }
@@ -296,20 +298,20 @@ extension `BasicShape Tests` {
     @Suite
     struct `BasicShape - PolygonPoint Hashable` {
         @Test func `equal polygon points are equal`() {
-            let point1 = BasicShape.PolygonPoint(.percentage(50), .percentage(50))
-            let point2 = BasicShape.PolygonPoint(.percentage(50), .percentage(50))
+            let point1 = W3C.CSS.BasicShape.PolygonPoint(.percentage(50), .percentage(50))
+            let point2 = W3C.CSS.BasicShape.PolygonPoint(.percentage(50), .percentage(50))
             #expect(point1 == point2)
         }
 
         @Test func `different polygon points are not equal`() {
-            let point1 = BasicShape.PolygonPoint(.percentage(50), .percentage(50))
-            let point2 = BasicShape.PolygonPoint(.percentage(25), .percentage(75))
+            let point1 = W3C.CSS.BasicShape.PolygonPoint(.percentage(50), .percentage(50))
+            let point2 = W3C.CSS.BasicShape.PolygonPoint(.percentage(25), .percentage(75))
             #expect(point1 != point2)
         }
 
         @Test func `polygon points with different types are not equal`() {
-            let point1 = BasicShape.PolygonPoint(.percentage(50), .percentage(50))
-            let point2 = BasicShape.PolygonPoint(.px(50), .percentage(50))
+            let point1 = W3C.CSS.BasicShape.PolygonPoint(.percentage(50), .percentage(50))
+            let point2 = W3C.CSS.BasicShape.PolygonPoint(.px(50), .percentage(50))
             #expect(point1 != point2)
         }
     }
@@ -319,19 +321,19 @@ extension `BasicShape Tests` {
     @Suite
     struct `BasicShape - Edge Cases` {
         @Test func `polygon with single point`() {
-            let points = [BasicShape.PolygonPoint(.percentage(50), .percentage(50))]
-            let polygon = BasicShape.polygon(points: points)
+            let points = [W3C.CSS.BasicShape.PolygonPoint(.percentage(50), .percentage(50))]
+            let polygon = W3C.CSS.BasicShape.polygon(points: points)
             #expect(polygon.description == "polygon(50% 50%)")
         }
 
         @Test func `circle with farthest-side radius`() {
-            let circle = BasicShape.circle(radius: .farthestSide, at: .center)
+            let circle = W3C.CSS.BasicShape.circle(radius: .farthestSide, at: .center)
             #expect(circle.description == "circle(farthest-side at center)")
         }
 
         @Test func `path with complex SVG data`() {
             let complexPath = "M10 10 L90 10 L90 90 L10 90 Z M20 20 L80 20 L80 80 L20 80 Z"
-            let path = BasicShape.path(pathData: complexPath)
+            let path = W3C.CSS.BasicShape.path(pathData: complexPath)
             #expect(path.description == "path(\"\(complexPath)\")")
         }
     }
@@ -343,7 +345,7 @@ extension `Performance Tests` {
         @Test(.timeLimit(.minutes(1)))
         func `circle creation 100K times`() {
             (0..<100_000).forEach { i in
-                _ = BasicShape.circle(
+                _ = W3C.CSS.BasicShape.circle(
                     radius: .length(.px(Double(i % 100))),
                     at: .center
                 )
@@ -353,18 +355,18 @@ extension `Performance Tests` {
         @Test(.timeLimit(.minutes(1)))
         func `polygon creation 100K times`() {
             let points = [
-                BasicShape.PolygonPoint(.percentage(50), .percentage(0)),
-                BasicShape.PolygonPoint(.percentage(100), .percentage(50)),
-                BasicShape.PolygonPoint(.percentage(0), .percentage(50)),
+                W3C.CSS.BasicShape.PolygonPoint(.percentage(50), .percentage(0)),
+                W3C.CSS.BasicShape.PolygonPoint(.percentage(100), .percentage(50)),
+                W3C.CSS.BasicShape.PolygonPoint(.percentage(0), .percentage(50)),
             ]
             for _ in 0..<100_000 {
-                _ = BasicShape.polygon(points: points)
+                _ = W3C.CSS.BasicShape.polygon(points: points)
             }
         }
 
         @Test(.timeLimit(.minutes(1)))
         func `shape description generation 100K times`() {
-            let shape = BasicShape.circle(radius: .length(.px(50)), at: .center)
+            let shape = W3C.CSS.BasicShape.circle(radius: .length(.px(50)), at: .center)
             for _ in 0..<100_000 {
                 _ = shape.description
             }

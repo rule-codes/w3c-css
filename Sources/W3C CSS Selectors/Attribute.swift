@@ -1,32 +1,35 @@
-import W3C_CSS_Shared
+public import W3C
+public import W3C_CSS_Shared
 
-public struct AttributeSelector: Sendable, Hashable {
+extension W3C.CSS {
+    public struct AttributeSelector: Sendable, Hashable {
 
-    private let attribute: String
+        private let attribute: String
 
-    private let value: String?
+        private let value: String?
 
-    private let `operator`: Operator?
+        private let `operator`: Operator?
 
-    private let caseInsensitive: Bool
+        private let caseInsensitive: Bool
 
-    public init(attribute: String) {
-        self.attribute = attribute
-        self.value = nil
-        self.operator = nil
-        self.caseInsensitive = false
+        public init(attribute: String) {
+            self.attribute = attribute
+            self.value = nil
+            self.operator = nil
+            self.caseInsensitive = false
+        }
+
+        public init(attribute: String, value: String, operator: Operator, caseInsensitive: Bool = false) {
+            self.attribute = attribute
+            self.value = value
+            self.operator = `operator`
+            self.caseInsensitive = caseInsensitive
+        }
+
     }
-
-    public init(attribute: String, value: String, operator: Operator, caseInsensitive: Bool = false) {
-        self.attribute = attribute
-        self.value = value
-        self.operator = `operator`
-        self.caseInsensitive = caseInsensitive
-    }
-
 }
 
-extension AttributeSelector {
+extension W3C.CSS.AttributeSelector {
 
     public enum Operator: String, Sendable, Hashable {
 
@@ -44,7 +47,7 @@ extension AttributeSelector {
     }
 }
 
-extension AttributeSelector: CustomStringConvertible {
+extension W3C.CSS.AttributeSelector: CustomStringConvertible {
 
     public var description: String {
         guard let value, let op = `operator` else {

@@ -1,13 +1,13 @@
 public import W3C_CSS_Shared
 
 extension W3C.CSS.Compositing {
-    public enum Isolation: Property {
+    public enum Isolation: W3C.CSS.Property {
 
         case auto
 
         case isolate
 
-        case global(Global)
+        case global(W3C.CSS.Global)
     }
 }
 

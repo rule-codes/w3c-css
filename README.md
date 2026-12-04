@@ -1,6 +1,6 @@
 # w3c-css
 
-Use this package when you want to write CSS from Swift with typed values instead of strings: one type per CSS property, such as `Display`, `FontFamily` or `W3C_CSS_Color.Color`, built from value types such as `Length`, `Percentage`, `Angle` and `W3C_CSS_Values.Color`. Import one module per CSS specification, or `W3C CSS` for all of them. For a single facade over these types with CSSOM serialization, use swift-css-standard. To apply them to HTML views, use swift-css-html-render. `W3C CSS Compositing` also computes: `Compositing.Operator` and `BlendMode` carry the arithmetic of Compositing and Blending Level 1, applied by `composited(over:operator:blend:coverage:)` on `Compositing.Straight` and `Compositing.Premultiplied`.
+Use this package when you want to write CSS from Swift with typed values instead of strings: one type per CSS property, such as `W3C.CSS.Display`, `W3C.CSS.FontFamily` or `W3C.CSS.Color.Property`, built from value types such as `W3C.CSS.Length`, `W3C.CSS.Percentage`, `W3C.CSS.Angle` and `W3C.CSS.Color`. Import one module per CSS specification, or `W3C CSS` for all of them. For a single facade over these types with CSSOM serialization, use swift-css-standard. To apply them to HTML views, use swift-css-html-render. `W3C CSS Compositing` also computes: `Compositing.Operator` and `BlendMode` carry the arithmetic of Compositing and Blending Level 1, applied by `composited(over:operator:blend:coverage:)` on `Compositing.Straight` and `Compositing.Premultiplied`.
 
 ## Laws
 
@@ -11,8 +11,8 @@ Use this package when you want to write CSS from Swift with typed values instead
 - `Length`, `Angle` and `Frequency` compare by value and unit, so 1 turn is not equal to 360 degrees. `Time` compares by duration, so 1 second equals 1000 milliseconds, and adding two times keeps the left-hand unit.
 - Adding, subtracting or multiplying two `Length` values in the same unit computes the result. Any other combination, including mixed units and keywords, produces the expression as `calc()` text.
 - `CalcSum` wraps its expression in `calc()` unless the expression already starts with `calc(`, `min(`, `max(` or `clamp(` and ends with a closing parenthesis.
-- A `Percentage` holds percent, so 50 means 50%. The saturation, lightness, whiteness and blackness of `W3C_CSS_Values.Color` are in percent too.
-- `W3C_CSS_Values.Color` prints its components as given and never clamps them. `W3C_CSS_Color.Color.Safe` clamps red, green and blue to 0 to 255, alpha to 0 to 1, and the HSL and HWB percentages to 0 to 100.
+- A `Percentage` holds percent, so 50 means 50%. The saturation, lightness, whiteness and blackness of `W3C.CSS.Color` are in percent too.
+- `W3C.CSS.Color` prints its components as given and never clamps them. `W3C.CSS.Color.Property.Safe` clamps red, green and blue to 0 to 255, alpha to 0 to 1, and the HSL and HWB percentages to 0 to 100.
 - `HexColor` adds a missing # but does not check the digits; use `HexColor.isValid` for that. Two hex colors compare as text, so `#ff0000` and `#FF0000` differ. `HexColor.rgb(_:_:_:)` clamps each channel and writes uppercase digits.
 - A `Hue` prints as given. `Hue.normalizedDegrees()` converts grads, radians and turns to degrees and wraps the result into 0 up to 360.
 - `TypeSelector` lowercases the element name. `ClassSelector` and `IDSelector` drop one leading . or # from their input, so both spellings give the same selector. `AttributeSelector` puts its value in double quotes and adds the i flag when asked.

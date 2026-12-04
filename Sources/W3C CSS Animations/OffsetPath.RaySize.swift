@@ -2,7 +2,7 @@ import W3C_CSS_Masking
 public import W3C_CSS_Shared
 public import W3C_CSS_Values
 
-extension OffsetPath {
+extension W3C.CSS.OffsetPath {
     public enum RaySize: Sendable, Hashable {
 
         case closestSide
