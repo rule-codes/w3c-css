@@ -14,7 +14,7 @@ extension W3C.CSS.TextIndent {
 
 extension W3C.CSS.TextIndent.Keywords {
 
-    public static let hanging = Keywords(rawValue: 1 << 0)
+    public static let hanging = Self(rawValue: 1 << 0)
 
-    public static let eachLine = Keywords(rawValue: 1 << 1)
+    public static let eachLine = Self(rawValue: 1 << 1)
 }
