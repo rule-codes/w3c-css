@@ -18,9 +18,15 @@ extension W3C.CSS.CounterReset {
 }
 
 extension W3C.CSS.CounterReset.Counter {
-    @available(*, deprecated, message: "leave value out for no value, or pass the value itself")
+    @available(*, deprecated, message: "rewrite: init(name: $0)")
+    @_disfavoredOverload
+    public init(name: W3C.CSSOM.CustomIdent, value: Int?) {
+        self.init(name: name, value: value)
+    }
+
+    @available(*, deprecated, message: "rewrite: init(name: $0, reversed: $1)")
     @_disfavoredOverload
     public init(name: W3C.CSSOM.CustomIdent, reversed: Bool, value: Int?) {
-        self.init(name: name, reversed: reversed, value: value.map { value in value })
+        self.init(name: name, reversed: reversed, value: value)
     }
 }

@@ -167,7 +167,13 @@ let package = Package(
 
         .target(
             name: "W3C CSS Multicolumn",
-            dependencies: [.target(name: "W3C CSS Shared"), .target(name: "W3C CSS Values"), .target(name: "W3C CSS Color"), .target(name: "W3C CSS Backgrounds"), .product(name: "Cardinal", package: "cardinal")]
+            dependencies: [
+                .target(name: "W3C CSS Shared"),
+                .target(name: "W3C CSS Values"),
+                .target(name: "W3C CSS Color"),
+                .target(name: "W3C CSS Backgrounds"),
+                .product(name: "Cardinal", package: "cardinal"),
+            ]
         ),
 
         .target(
@@ -182,7 +188,14 @@ let package = Package(
 
         .target(
             name: "W3C CSS Fonts",
-            dependencies: [.target(name: "W3C CSS Variables"), .target(name: "W3C CSS Shared"), .target(name: "W3C CSS Values"), .target(name: "W3C CSS Syntax"), .target(name: "W3C CSS Text"), .product(name: "Ordinal", package: "ordinal")]
+            dependencies: [
+                .target(name: "W3C CSS Variables"),
+                .target(name: "W3C CSS Shared"),
+                .target(name: "W3C CSS Values"),
+                .target(name: "W3C CSS Syntax"),
+                .target(name: "W3C CSS Text"),
+                .product(name: "Ordinal", package: "ordinal"),
+            ]
         ),
 
         .target(
@@ -230,7 +243,13 @@ let package = Package(
 
         .target(
             name: "W3C CSS Animations",
-            dependencies: [.target(name: "W3C CSS Shared"), .target(name: "W3C CSS Easing"), .target(name: "W3C CSS Masking"), .target(name: "W3C CSS Positioning"), .product(name: "Cardinal", package: "cardinal")]
+            dependencies: [
+                .target(name: "W3C CSS Shared"),
+                .target(name: "W3C CSS Easing"),
+                .target(name: "W3C CSS Masking"),
+                .target(name: "W3C CSS Positioning"),
+                .product(name: "Cardinal", package: "cardinal"),
+            ]
         ),
 
         .target(

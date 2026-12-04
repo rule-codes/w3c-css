@@ -15,9 +15,9 @@ extension W3C.CSS.CounterIncrement {
 }
 
 extension W3C.CSS.CounterIncrement.Counter {
-    @available(*, deprecated, message: "leave value out for no value, or pass the value itself")
+    @available(*, deprecated, message: "rewrite: init(name: $0)")
     @_disfavoredOverload
     public init(name: W3C.CSSOM.CustomIdent, value: Int?) {
-        self.init(name: name, value: value.map { value in value })
+        self.init(name: name, value: value)
     }
 }
