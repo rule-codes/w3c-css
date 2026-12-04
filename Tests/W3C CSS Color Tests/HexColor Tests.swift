@@ -1,4 +1,3 @@
-import Foundation
 import Testing
 import W3C
 import W3C_CSS_Shared
@@ -242,7 +241,8 @@ extension `Performance Tests` {
         @Test(.timeLimit(.minutes(1)))
         func `hex color creation from string 100K times`() {
             (0..<100_000).forEach { i in
-                let hex = String(format: "#%06x", i % 0xFFFFFF)
+                let digits = String(i % 0xFFFFFF, radix: 16)
+                let hex = "#" + String(repeating: "0", count: 6 - digits.count) + digits
                 _ = W3C.CSS.HexColor(hex)
             }
         }
