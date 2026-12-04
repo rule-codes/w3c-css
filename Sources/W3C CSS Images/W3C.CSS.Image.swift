@@ -1,6 +1,6 @@
 public import W3C_CSS_Shared
 public import W3C_CSS_Values
-public import W3C_CSS_Variables
+import W3C_CSS_Variables
 
 extension W3C.CSS {
     public indirect enum Image: Sendable, Hashable {

@@ -1,7 +1,7 @@
 import Foundation
 import Testing
-public import W3C
-public import W3C_CSS_Shared
+import W3C
+import W3C_CSS_Shared
 import W3C_CSS_Values
 
 @testable import W3C_CSS_Color

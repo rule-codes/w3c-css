@@ -20,16 +20,15 @@ extension W3C.CSS {
         }
 
         public init(auto: Bool = true) {
-            if auto {
-                self = .auto
-            } else {
-                self = .sides(
+            self =
+                auto
+                ? .auto
+                : .sides(
                     top: .length(.px(0)),
                     right: .length(.px(0)),
                     bottom: .length(.px(0)),
                     left: .length(.px(0))
                 )
-            }
         }
 
         public init(vertical: LengthPercentage, horizontal: LengthPercentage) {
@@ -85,19 +84,14 @@ extension W3C.CSS.Inset {
 
         case .sides(let top, let right, let bottom, let left):
 
-            if top == right && right == bottom && bottom == left {
-
-                return top.description
+            return if top == right && right == bottom && bottom == left {
+                top.description
             } else if top == bottom && right == left {
-
-                return "\(top.description) \(right.description)"
+                "\(top.description) \(right.description)"
             } else if right == left {
-
-                return "\(top.description) \(right.description) \(bottom.description)"
+                "\(top.description) \(right.description) \(bottom.description)"
             } else {
-
-                return
-                    "\(top.description) \(right.description) \(bottom.description) \(left.description)"
+                "\(top.description) \(right.description) \(bottom.description) \(left.description)"
             }
 
         case .global(let global):

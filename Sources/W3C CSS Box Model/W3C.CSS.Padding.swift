@@ -44,7 +44,7 @@ extension W3C.CSS.Padding {
 
         case .named(let sides):
 
-            // The shorthand sets every side; a side not given takes the initial value, zero.
+            // WHY: The shorthand sets every side; a side not given takes the initial value, zero.
             let top = sides.top ?? .px(0)
             let right = sides.right ?? .px(0)
             let bottom = sides.bottom ?? .px(0)

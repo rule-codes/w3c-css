@@ -1,7 +1,7 @@
 import Testing
-public import W3C
-public import W3C_CSS_Shared
-public import W3C_CSS_Values
+import W3C
+import W3C_CSS_Shared
+import W3C_CSS_Values
 
 @testable import W3C_CSS_Color
 
@@ -112,6 +112,7 @@ extension `SystemColor Tests` {
 extension `SystemColor Tests` {
     @Suite
     struct `SystemColor - Deprecated Colors` {
+        @available(*, deprecated, message: "Tests a deprecated value")
         @Test(arguments: [
             (W3C.CSS.SystemColor.activeBorder, "ActiveBorder"),
             (.activeCaption, "ActiveCaption"),

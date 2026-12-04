@@ -1,6 +1,6 @@
 import Formatter
 public import W3C_CSS_Shared
-public import W3C_CSS_Variables
+import W3C_CSS_Variables
 
 extension W3C.CSS {
     /// A `<time>`: seconds, milliseconds, or the math function that computes it (CSS Values Level 4, section 7.2).
@@ -59,7 +59,7 @@ extension W3C.CSS.Time {
         _ lhs: W3C.CSS.Time,
         _ rhs: W3C.CSS.Time,
         _ literal: (Double, Double) -> Double,
-        _ node: (W3C.CSS.Calculation, W3C.CSS.Calculation) -> W3C.CSS.Calculation
+        node: (W3C.CSS.Calculation, W3C.CSS.Calculation) -> W3C.CSS.Calculation
     ) -> W3C.CSS.Time {
         switch (lhs, rhs) {
         case (.s(let left), .s(let right)): .s(literal(left, right))
@@ -71,11 +71,11 @@ extension W3C.CSS.Time {
     }
 
     public static func + (lhs: W3C.CSS.Time, rhs: W3C.CSS.Time) -> W3C.CSS.Time {
-        combined(lhs, rhs, +, W3C.CSS.Calculation.sum)
+        combined(lhs, rhs, +, node: W3C.CSS.Calculation.sum)
     }
 
     public static func - (lhs: W3C.CSS.Time, rhs: W3C.CSS.Time) -> W3C.CSS.Time {
-        combined(lhs, rhs, -, W3C.CSS.Calculation.difference)
+        combined(lhs, rhs, -, node: W3C.CSS.Calculation.difference)
     }
 
     @_disfavoredOverload

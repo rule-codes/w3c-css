@@ -1,6 +1,6 @@
 public import W3C_CSS_Shared
 public import W3C_CSS_Syntax
-public import W3C_CSS_Values
+import W3C_CSS_Values
 
 extension W3C.CSS {
     /// The prelude of `@container` (CSS Conditional Rules Level 5, section 6): an optional container name and

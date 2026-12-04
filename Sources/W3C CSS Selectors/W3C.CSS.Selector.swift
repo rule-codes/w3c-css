@@ -43,10 +43,10 @@ extension W3C.CSS.Selector {
     /// Appends a simple selector to the last compound selector.
     public func and(_ simple: Simple) -> Self {
         var copy = self
-        if copy.tail.isEmpty {
-            copy.head.parts.append(simple)
+        if let last = copy.tail.indices.last {
+            copy.tail[last].compound.parts.append(simple)
         } else {
-            copy.tail[copy.tail.count - 1].compound.parts.append(simple)
+            copy.head.parts.append(simple)
         }
         return copy
     }
@@ -99,7 +99,7 @@ extension W3C.CSS.Selector {
 
 extension W3C.CSS.Selector: CustomStringConvertible {
     public var description: String {
-        // CSSOM: a combinator other than whitespace has one space on each side.
+        // WHY: CSSOM: a combinator other than whitespace has one space on each side.
         tail.reduce(into: head.description) {
             $0 += ($1.combinator == .descendant ? " " : " " + $1.combinator.description + " ") + $1.compound.description
         }

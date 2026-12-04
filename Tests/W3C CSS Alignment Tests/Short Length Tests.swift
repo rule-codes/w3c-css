@@ -1,7 +1,7 @@
 import Testing
-public import W3C
+import W3C
 import W3C_CSS_Alignment
-public import W3C_CSS_Shared
+import W3C_CSS_Shared
 import W3C_CSS_Values
 
 @Suite

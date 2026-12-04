@@ -62,7 +62,7 @@ extension W3C.CSS.FontFamily.Family {
         switch self {
         case .specific(let name):
 
-            // A name that is not one plain identifier is written as a string, escaped.
+            // WHY: A name that is not one plain identifier is written as a string, escaped.
             let plain = W3C.CSSOM.Ident(name).description == name && !name.contains("-") && !name.contains(".")
             return plain ? name : W3C.CSSOM.String(name).description
 

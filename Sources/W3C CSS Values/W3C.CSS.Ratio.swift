@@ -9,12 +9,12 @@ extension W3C.CSS {
 
         public let height: Double
 
-        public init(_ width: Double, _ height: Double) throws(RatioError) {
+        public init(_ width: Double, _ height: Double) throws(Error) {
             guard width >= 0 else {
-                throw RatioError.invalidValue("Width component of ratio must be positive, got \(width)")
+                throw Error.invalidValue("Width component of ratio must be positive, got \(width)")
             }
             guard height >= 0 else {
-                throw RatioError.invalidValue(
+                throw Error.invalidValue(
                     "Height component of ratio must be positive, got \(height)"
                 )
             }
@@ -27,15 +27,21 @@ extension W3C.CSS {
             self.height = height
         }
 
-        public init(_ width: Int, _ height: Int) throws(RatioError) {
+        // swift-linter:disable:next throwing wrapper init
+        // REASON: an overload that converts its arguments to Double; init(_:_:) of two Doubles holds the invariant.
+        public init(_ width: Int, _ height: Int) throws(Error) {
             try self.init(Double(width), Double(height))
         }
 
-        public init(_ value: Double) throws(RatioError) {
+        // swift-linter:disable:next throwing wrapper init
+        // REASON: an overload that converts its arguments to Double; init(_:_:) of two Doubles holds the invariant.
+        public init(_ value: Double) throws(Error) {
             try self.init(value, 1)
         }
 
-        public init(_ value: Int) throws(RatioError) {
+        // swift-linter:disable:next throwing wrapper init
+        // REASON: an overload that converts its arguments to Double; init(_:_:) of two Doubles holds the invariant.
+        public init(_ value: Int) throws(Error) {
             try self.init(Double(value))
         }
     }
@@ -43,7 +49,7 @@ extension W3C.CSS {
 
 extension W3C.CSS.Ratio {
 
-    public enum RatioError: Swift::Error, Sendable {
+    public enum Error: Swift::Error, Sendable {
         case invalidValue(String)
     }
 
@@ -86,11 +92,8 @@ extension W3C.CSS.Ratio: ExpressibleByIntegerLiteral {
 
     public init(integerLiteral value: Int) {
 
-        do {
-            try self.init(value)
-        } catch {
-            fatalError("Ratio integer literal must be non-negative: \(error)")
-        }
+        precondition(value >= 0, "Ratio integer literal must be non-negative, got \(value)")
+        self.init(unchecked: Double(value), height: 1)
     }
 }
 
@@ -98,11 +101,8 @@ extension W3C.CSS.Ratio: ExpressibleByFloatLiteral {
 
     public init(floatLiteral value: Double) {
 
-        do {
-            try self.init(value)
-        } catch {
-            fatalError("Ratio float literal must be non-negative: \(error)")
-        }
+        precondition(value >= 0, "Ratio float literal must be non-negative, got \(value)")
+        self.init(unchecked: value, height: 1)
     }
 }
 
@@ -140,11 +140,9 @@ extension W3C.CSS.Ratio {
         }
 
         let divisor = gcd(width, height)
-
-        do {
-            return try W3C.CSS.Ratio(width / divisor, height / divisor)
-        } catch {
-            fatalError("Ratio simplification produced an invalid ratio: \(error)")
+        guard divisor > 0 else {
+            return self
         }
+        return W3C.CSS.Ratio(unchecked: width / divisor, height: height / divisor)
     }
 }

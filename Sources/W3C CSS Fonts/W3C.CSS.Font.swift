@@ -43,10 +43,10 @@ extension W3C.CSS.Font {
                 components.append(weight.description)
             }
 
-            components.append(size.description)
-
             if let lineHeight {
-                components[components.count - 1] += "/\(lineHeight)"
+                components.append("\(size)/\(lineHeight)")
+            } else {
+                components.append(size.description)
             }
 
             if let family {

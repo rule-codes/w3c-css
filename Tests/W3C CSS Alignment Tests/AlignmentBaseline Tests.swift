@@ -17,6 +17,7 @@ extension `AlignmentBaseline Tests` {
 extension `AlignmentBaseline Tests` {
     @Suite
     struct `AlignmentBaseline - Declaration Rendering` {
+        @available(*, deprecated, message: "Tests a deprecated value")
         @Test(arguments: [
             (W3C.CSS.AlignmentBaseline.baseline, "alignment-baseline:baseline"),
             (W3C.CSS.AlignmentBaseline.textTop, "alignment-baseline:text-top"),
@@ -80,6 +81,7 @@ extension `AlignmentBaseline Tests` {
 extension `AlignmentBaseline Tests` {
     @Suite
     struct `AlignmentBaseline - Deprecated Values` {
+        @available(*, deprecated, message: "Tests a deprecated value")
         @Test(arguments: [
             (W3C.CSS.AlignmentBaseline.auto, "auto"),
             (W3C.CSS.AlignmentBaseline.beforeEdge, "before-edge"),
@@ -132,6 +134,7 @@ extension `AlignmentBaseline Tests` {
             #expect(descriptions.count == values.count)
         }
 
+        @available(*, deprecated, message: "Tests a deprecated value")
         @Test func `deprecated edge values are properly formatted`() {
             #expect(W3C.CSS.AlignmentBaseline.beforeEdge.description.contains("-"))
             #expect(W3C.CSS.AlignmentBaseline.afterEdge.description.contains("-"))
@@ -139,6 +142,7 @@ extension `AlignmentBaseline Tests` {
             #expect(W3C.CSS.AlignmentBaseline.textAfterEdge.description.contains("-"))
         }
 
+        @available(*, deprecated, message: "Tests a deprecated value")
         @Test func `text edge values use hyphenated format`() {
             #expect(W3C.CSS.AlignmentBaseline.textTop.description == "text-top")
             #expect(W3C.CSS.AlignmentBaseline.textBottom.description == "text-bottom")
@@ -166,6 +170,7 @@ extension `AlignmentBaseline Tests` {
             #expect(css == "alignment-baseline: alphabetic")
         }
 
+        @available(*, deprecated, message: "Tests a deprecated value")
         @Test func `alignment-baseline renders correctly with deprecated values`() {
             let css = "alignment-baseline: \(W3C.CSS.AlignmentBaseline.hanging)"
             #expect(css == "alignment-baseline: hanging")
@@ -202,6 +207,7 @@ extension `AlignmentBaseline Tests` {
             }
         }
 
+        @available(*, deprecated, message: "Tests a deprecated value")
         @Test func `deprecated values include auto and edge values`() {
             let deprecatedValues = [
                 W3C.CSS.AlignmentBaseline.auto,

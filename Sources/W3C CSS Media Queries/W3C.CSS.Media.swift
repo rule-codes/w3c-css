@@ -115,7 +115,7 @@ extension W3C.CSS.Media.Query: CustomStringConvertible {
             return .type(type, modifier, joined(lhs, rhs))
 
         case (.type(let type, .not, let lhs), .type(let otherType, .not, let rhs)) where type == otherType:
-            // not (t and a) and not (t and b) is not (t and (a or b)).
+            // WHY: not (t and a) and not (t and b) is not (t and (a or b)).
             guard let lhs, let rhs else { return .type(type, .not) }
             return .type(type, .not, .or([lhs, rhs]))
 

@@ -101,7 +101,7 @@ extension Geometry.Path.Context {
         mid: Geometry<Double, W3C.CSS.Space>.Point<2>,
         end: Geometry<Double, W3C.CSS.Space>.Point<2>
     ) -> String {
-        // Angles grow toward the positive y axis, which points down in CSS: SVG's sweep flag 1.
+        // WHY: Angles grow toward the positive y axis, which points down in CSS: SVG's sweep flag 1.
         let sweepFlag = sweep > 0 ? 1 : 0
         let head = " A \(radii) \(rotation.formatted(Formatter.Number()))"
         func point(_ point: Geometry<Double, W3C.CSS.Space>.Point<2>) -> String {

@@ -22,11 +22,11 @@ extension W3C.CSS.AspectRatio {
     public static func ratio(
         _ width: Double,
         _ height: Double
-    ) throws(W3C.CSS.Ratio.RatioError) -> W3C.CSS.AspectRatio {
+    ) throws(W3C.CSS.Ratio.Error) -> W3C.CSS.AspectRatio {
         return try .ratio(W3C.CSS.Ratio(width, height))
     }
 
-    public static func ratio(_ width: Int, _ height: Int) throws(W3C.CSS.Ratio.RatioError) -> W3C.CSS.AspectRatio {
+    public static func ratio(_ width: Int, _ height: Int) throws(W3C.CSS.Ratio.Error) -> W3C.CSS.AspectRatio {
         return try .ratio(W3C.CSS.Ratio(width, height))
     }
 

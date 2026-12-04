@@ -42,7 +42,7 @@ extension W3C.CSS.Number: W3C.CSS.CalculationConvertible, W3C.CSS.SubstitutionCo
         _ lhs: W3C.CSS.Number,
         _ rhs: W3C.CSS.Number,
         _ literal: (Double, Double) -> Double,
-        _ node: (W3C.CSS.Calculation, W3C.CSS.Calculation) -> W3C.CSS.Calculation
+        node: (W3C.CSS.Calculation, W3C.CSS.Calculation) -> W3C.CSS.Calculation
     ) -> W3C.CSS.Number {
         guard case .literal(let left) = lhs, case .literal(let right) = rhs else { return .calculation(node(lhs.node, rhs.node)) }
         return .literal(literal(left, right))
@@ -71,27 +71,27 @@ extension W3C.CSS.Number {
 
     @_disfavoredOverload
     public static func + (lhs: W3C.CSS.Number, rhs: W3C.CSS.Number) -> W3C.CSS.Number {
-        return combined(lhs, rhs, +, W3C.CSS.Calculation.sum)
+        return combined(lhs, rhs, +, node: W3C.CSS.Calculation.sum)
     }
 
     @_disfavoredOverload
     public static func - (lhs: W3C.CSS.Number, rhs: W3C.CSS.Number) -> W3C.CSS.Number {
-        return combined(lhs, rhs, -, W3C.CSS.Calculation.difference)
+        return combined(lhs, rhs, -, node: W3C.CSS.Calculation.difference)
     }
 
     @_disfavoredOverload
     public static func * (lhs: W3C.CSS.Number, rhs: W3C.CSS.Number) -> W3C.CSS.Number {
-        return combined(lhs, rhs, *, W3C.CSS.Calculation.product)
+        return combined(lhs, rhs, *, node: W3C.CSS.Calculation.product)
     }
 
     @_disfavoredOverload
     public static func / (lhs: W3C.CSS.Number, rhs: W3C.CSS.Number) -> W3C.CSS.Number {
-        return combined(lhs, rhs, /, W3C.CSS.Calculation.quotient)
+        return combined(lhs, rhs, /, node: W3C.CSS.Calculation.quotient)
     }
 
     @_disfavoredOverload
     public static prefix func - (operand: W3C.CSS.Number) -> W3C.CSS.Number {
-        return combined(W3C.CSS.Number(-1), operand, *, W3C.CSS.Calculation.product)
+        return combined(W3C.CSS.Number(-1), operand, *, node: W3C.CSS.Calculation.product)
     }
 }
 
