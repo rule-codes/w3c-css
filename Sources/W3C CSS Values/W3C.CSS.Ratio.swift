@@ -49,10 +49,6 @@ extension W3C.CSS {
 
 extension W3C.CSS.Ratio {
 
-    public enum Error: Swift::Error, Sendable {
-        case invalidValue(String)
-    }
-
     public var quotient: Double {
         return width / height
     }

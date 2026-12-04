@@ -34,16 +34,3 @@ extension W3C.CSS.ColorProfile {
     }
 }
 
-extension W3C.CSS.ColorProfile {
-
-    public enum RenderingIntent: String, Hashable, Sendable {
-
-        case relativeColorimetric = "relative-colorimetric"
-
-        case absoluteColorimetric = "absolute-colorimetric"
-
-        case perceptual
-
-        case saturation
-    }
-}

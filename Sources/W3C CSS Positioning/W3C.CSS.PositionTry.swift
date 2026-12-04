@@ -86,36 +86,6 @@ extension W3C.CSS.PositionTry {
     }
 }
 
-extension W3C.CSS.PositionTry {
-
-    public enum PositionAreaValue: String, Hashable, Sendable {
-
-        case none
-    }
-
-    public enum AnchorValue: Hashable, Sendable {
-
-        case anchor(String)
-
-        case calc(String)
-    }
-
-    public enum SelfAlignment: String, Hashable, Sendable {
-
-        case auto
-        case normal
-        case start
-        case end
-        case center
-        case selfStart = "self-start"
-        case selfEnd = "self-end"
-        case flexStart = "flex-start"
-        case flexEnd = "flex-end"
-
-        case anchorCenter = "anchor-center"
-    }
-}
-
 extension W3C.CSS.PositionTry.AnchorValue {
 
     public var rawValue: String {

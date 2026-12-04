@@ -29,24 +29,6 @@ extension W3C.CSS {
     }
 }
 
-extension W3C.CSS.AttributeSelector {
-
-    public enum Operator: String, Sendable, Hashable {
-
-        case equal = "="
-
-        case wordMatch = "~="
-
-        case hyphenMatch = "|="
-
-        case startsWith = "^="
-
-        case endsWith = "$="
-
-        case contains = "*="
-    }
-}
-
 extension W3C.CSS.AttributeSelector: CustomStringConvertible {
 
     public var description: String {

@@ -16,60 +16,6 @@ extension W3C.CSS {
 extension W3C.CSS.WebkitMaskBoxImage {
     public static let property: String = "-webkit-mask-box-image"
 
-    public enum Source: Sendable, Hashable {
-
-        case url(W3C.CSSOM.Url)
-
-        case gradient(W3C.CSS.Gradient)
-    }
-
-    public struct EdgeOffset: Sendable, Hashable {
-
-        public let top: OffsetValue
-
-        public let right: OffsetValue?
-
-        public let bottom: OffsetValue?
-
-        public let left: OffsetValue?
-
-        public init(_ value: OffsetValue) {
-            self.top = value
-            self.right = nil
-            self.bottom = nil
-            self.left = nil
-        }
-
-        public init(
-            _ top: OffsetValue,
-            _ right: OffsetValue,
-            _ bottom: OffsetValue,
-            _ left: OffsetValue
-        ) {
-            self.top = top
-            self.right = right
-            self.bottom = bottom
-            self.left = left
-        }
-    }
-
-    public struct RepeatStyle: Sendable, Hashable {
-
-        public let horizontal: Style
-
-        public let vertical: Style?
-
-        public init(_ style: Style) {
-            self.horizontal = style
-            self.vertical = nil
-        }
-
-        public init(_ horizontal: Style, _ vertical: Style) {
-            self.horizontal = horizontal
-            self.vertical = vertical
-        }
-    }
-
     public var description: String {
         switch self {
         case .none:
@@ -130,18 +76,6 @@ extension W3C.CSS.WebkitMaskBoxImage {
     }
 }
 
-extension W3C.CSS.WebkitMaskBoxImage.EdgeOffset {
-
-    public enum OffsetValue: Sendable, Hashable, CustomStringConvertible {
-
-        case number(Int)
-
-        case length(W3C.CSS.Length)
-
-        case percentage(W3C.CSS.Percentage)
-    }
-}
-
 extension W3C.CSS.WebkitMaskBoxImage.EdgeOffset.OffsetValue {
     public var description: String {
         switch self {
@@ -157,16 +91,3 @@ extension W3C.CSS.WebkitMaskBoxImage.EdgeOffset.OffsetValue {
     }
 }
 
-extension W3C.CSS.WebkitMaskBoxImage.RepeatStyle {
-
-    public enum Style: String, Sendable, Hashable {
-
-        case stretch
-
-        case `repeat`
-
-        case round
-
-        case space
-    }
-}

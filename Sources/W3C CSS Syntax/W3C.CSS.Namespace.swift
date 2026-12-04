@@ -49,17 +49,6 @@ extension W3C.CSS.Namespace {
     }
 }
 
-extension W3C.CSS.Namespace {
-
-    public enum NamespaceURI: Hashable, Sendable {
-
-        case url(String)
-    }
-
-    public struct CommonNamespaces {
-    }
-}
-
 extension W3C.CSS.Namespace.NamespaceURI {
 
     var value: String {

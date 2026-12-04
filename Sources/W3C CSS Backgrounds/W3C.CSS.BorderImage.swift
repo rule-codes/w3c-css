@@ -48,36 +48,6 @@ extension W3C.CSS.BorderImage {
     public static let property: String = "border-image"
 }
 
-extension W3C.CSS.BorderImage {
-
-    public struct Configuration: Sendable, Hashable, CustomStringConvertible {
-
-        public let source: Source
-
-        public let slice: Slice
-
-        public let width: Width?
-
-        public let outset: Outset?
-
-        public let `repeat`: Repeat?
-
-        public init(
-            source: Source,
-            slice: Slice,
-            width: Width? = nil,
-            outset: Outset? = nil,
-            repeat: Repeat? = nil
-        ) {
-            self.source = source
-            self.slice = slice
-            self.width = width
-            self.outset = outset
-            self.repeat = `repeat`
-        }
-    }
-}
-
 extension W3C.CSS.BorderImage.Configuration {
 
     public var description: String {
@@ -209,72 +179,6 @@ extension W3C.CSS.BorderImage.Configuration {
     }
 }
 
-extension W3C.CSS.BorderImage {
-
-    public enum Source: Sendable, Hashable {
-
-        case none
-
-        case url(W3C.CSSOM.Url)
-
-        case linearGradient([String], String?)
-
-        case radialGradient([String], String?)
-
-        case repeatingLinearGradient([String], String?)
-
-        case repeatingRadialGradient([String], String?)
-    }
-}
-
-extension W3C.CSS.BorderImage {
-
-    public struct Slice: Sendable, Hashable {
-
-        public let top: SliceValue
-
-        public let right: SliceValue?
-
-        public let bottom: SliceValue?
-
-        public let left: SliceValue?
-
-        public let fill: Bool
-
-        public init(_ value: SliceValue, fill: Bool = false) {
-            self.top = value
-            self.right = nil
-            self.bottom = nil
-            self.left = nil
-            self.fill = fill
-        }
-
-        public init(
-            _ top: SliceValue,
-            _ right: SliceValue,
-            _ bottom: SliceValue,
-            _ left: SliceValue,
-            fill: Bool = false
-        ) {
-            self.top = top
-            self.right = right
-            self.bottom = bottom
-            self.left = left
-            self.fill = fill
-        }
-    }
-}
-
-extension W3C.CSS.BorderImage.Slice {
-
-    public enum SliceValue: Sendable, Hashable, CustomStringConvertible {
-
-        case number(W3C.CSS.Number)
-
-        case percentage(W3C.CSS.Percentage)
-    }
-}
-
 extension W3C.CSS.BorderImage.Slice.SliceValue {
 
     public var description: String {
@@ -296,53 +200,6 @@ extension W3C.CSS.BorderImage.Slice {
 
     public static func percentage(_ value: W3C.CSS.Percentage) -> W3C.CSS.BorderImage.Slice {
         return W3C.CSS.BorderImage.Slice(.percentage(value))
-    }
-}
-
-extension W3C.CSS.BorderImage {
-
-    public struct Width: Sendable, Hashable {
-
-        public let top: WidthValue
-
-        public let right: WidthValue?
-
-        public let bottom: WidthValue?
-
-        public let left: WidthValue?
-
-        public init(_ value: WidthValue) {
-            self.top = value
-            self.right = nil
-            self.bottom = nil
-            self.left = nil
-        }
-
-        public init(
-            _ top: WidthValue,
-            _ right: WidthValue,
-            _ bottom: WidthValue,
-            _ left: WidthValue
-        ) {
-            self.top = top
-            self.right = right
-            self.bottom = bottom
-            self.left = left
-        }
-    }
-}
-
-extension W3C.CSS.BorderImage.Width {
-
-    public enum WidthValue: Sendable, Hashable, CustomStringConvertible,
-        W3C.CSS.LengthPercentageConvertible
-    {
-
-        case auto
-
-        case number(W3C.CSS.Number)
-
-        case lengthPercentage(W3C.CSS.LengthPercentage)
     }
 }
 
@@ -371,49 +228,6 @@ extension W3C.CSS.BorderImage.Width {
     public static let auto = W3C.CSS.BorderImage.Width(.auto)
 }
 
-extension W3C.CSS.BorderImage {
-
-    public struct Outset: Sendable, Hashable {
-
-        public let top: OutsetValue
-
-        public let right: OutsetValue?
-
-        public let bottom: OutsetValue?
-
-        public let left: OutsetValue?
-
-        public init(_ value: OutsetValue) {
-            self.top = value
-            self.right = nil
-            self.bottom = nil
-            self.left = nil
-        }
-
-        public init(
-            _ top: OutsetValue,
-            _ right: OutsetValue,
-            _ bottom: OutsetValue,
-            _ left: OutsetValue
-        ) {
-            self.top = top
-            self.right = right
-            self.bottom = bottom
-            self.left = left
-        }
-    }
-}
-
-extension W3C.CSS.BorderImage.Outset {
-
-    public enum OutsetValue: Sendable, Hashable, CustomStringConvertible, W3C.CSS.LengthConvertible {
-
-        case number(W3C.CSS.Number)
-
-        case length(W3C.CSS.Length)
-    }
-}
-
 extension W3C.CSS.BorderImage.Outset.OutsetValue {
 
     public var description: String {
@@ -431,40 +245,6 @@ extension W3C.CSS.BorderImage.Outset {
 
     public static func number(_ number: W3C.CSS.Number) -> W3C.CSS.BorderImage.Outset {
         return W3C.CSS.BorderImage.Outset(.number(number))
-    }
-}
-
-extension W3C.CSS.BorderImage {
-
-    public struct Repeat: Sendable, Hashable {
-
-        public let horizontal: RepeatValue
-
-        public let vertical: RepeatValue?
-
-        public init(_ value: RepeatValue) {
-            self.horizontal = value
-            self.vertical = nil
-        }
-
-        public init(_ horizontal: RepeatValue, _ vertical: RepeatValue) {
-            self.horizontal = horizontal
-            self.vertical = vertical
-        }
-    }
-}
-
-extension W3C.CSS.BorderImage.Repeat {
-
-    public enum RepeatValue: Sendable, Hashable {
-
-        case stretch
-
-        case `repeat`
-
-        case round
-
-        case space
     }
 }
 

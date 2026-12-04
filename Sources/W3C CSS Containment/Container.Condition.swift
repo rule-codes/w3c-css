@@ -15,12 +15,6 @@ extension W3C.CSS.Container {
         case or([Condition])
     }
 
-    public enum SizeFeature: String, Sendable, Hashable {
-        case width
-        case height
-        case inlineSize = "inline-size"
-        case blockSize = "block-size"
-    }
 }
 
 extension W3C.CSS.Container.Condition {

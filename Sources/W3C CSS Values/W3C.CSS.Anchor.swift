@@ -20,23 +20,6 @@ extension W3C.CSS {
     }
 }
 
-extension W3C.CSS.Anchor {
-    public enum Side: Sendable, Hashable {
-        case inside
-        case outside
-        case top
-        case left
-        case right
-        case bottom
-        case start
-        case end
-        case selfStart
-        case selfEnd
-        case center
-        case percentage(W3C.CSS.Percentage)
-    }
-}
-
 extension W3C.CSS.Anchor.Side: CustomStringConvertible {
     public var description: String {
         switch self {
@@ -64,48 +47,12 @@ extension W3C.CSS.Anchor: CustomStringConvertible {
     }
 }
 
-extension W3C.CSS.Anchor {
-    /// The `anchor-size()` function: one dimension of an anchor element (CSS Anchor Positioning Level 1, section 4.1).
-    public struct Size: Sendable, Hashable {
-        /// The anchor's name, or nil for the element's default anchor.
-        public var name: W3C.CSSOM.DashedIdent?
-
-        /// The dimension to read, or nil for the dimension of the property it is used in.
-        public var dimension: Dimension?
-
-        /// The value to use where the anchor cannot be found.
-        public var fallback: W3C.CSS.LengthPercentage?
-
-        public init(_ name: W3C.CSSOM.DashedIdent? = nil, _ dimension: Dimension? = nil, fallback: W3C.CSS.LengthPercentage? = nil) {
-            self.name = name
-            self.dimension = dimension
-            self.fallback = fallback
-        }
-    }
-}
-
-extension W3C.CSS.Anchor.Size {
-    public enum Dimension: String, Sendable, Hashable, CaseIterable {
-        case width
-        case height
-        case block
-        case inline
-        case selfBlock = "self-block"
-        case selfInline = "self-inline"
-    }
-}
-
 extension W3C.CSS.Anchor.Size: CustomStringConvertible {
     public var description: String {
         var parts = [name?.description, dimension?.rawValue].compactMap { $0 }.joined(separator: " ")
         if let fallback { parts += parts.isEmpty ? fallback.description : ", \(fallback)" }
         return "anchor-size(\(parts))"
     }
-}
-
-extension W3C.CSS {
-    /// A property that accepts `anchor()`: the inset properties (CSS Anchor Positioning Level 1, section 3.2).
-    public protocol AnchorConvertible: CalculationConvertible {}
 }
 
 extension W3C.CSS.AnchorConvertible {
@@ -118,12 +65,6 @@ extension W3C.CSS.AnchorConvertible {
     public static func anchor(_ name: W3C.CSSOM.DashedIdent? = nil, _ side: W3C.CSS.Anchor.Side, fallback: W3C.CSS.LengthPercentage? = nil) -> Self {
         .calc(.anchor(.init(name, side, fallback: fallback)))
     }
-}
-
-extension W3C.CSS {
-    /// A property that accepts `anchor-size()`: the sizing, inset and margin properties
-    /// (CSS Anchor Positioning Level 1, section 4.1).
-    public protocol AnchorSizeConvertible: CalculationConvertible {}
 }
 
 extension W3C.CSS.AnchorSizeConvertible {

@@ -18,27 +18,6 @@ extension W3C.CSS {
     }
 }
 
-extension W3C.CSS.Media {
-    /// One media query: a media type, perhaps negated or marked `only`, with a condition; or a condition alone.
-    public enum Query: Sendable, Hashable {
-        case type(MediaType, Modifier? = nil, Condition? = nil)
-        case condition(Condition)
-    }
-
-    public enum Modifier: String, Sendable, Hashable {
-        case not
-        case only
-    }
-
-    /// A media condition: features joined by `and`, `or` and `not`, nested as they are meant.
-    public indirect enum Condition: Sendable, Hashable {
-        case feature(String, String? = nil)
-        case not(Condition)
-        case and([Condition])
-        case or([Condition])
-    }
-}
-
 extension W3C.CSS.Media.Condition: CustomStringConvertible {
     public var description: String {
         switch self {
@@ -210,18 +189,6 @@ extension W3C.CSS.Media {
 
 extension W3C.CSS.Media {
 
-    public enum MediaType: String, Hashable, Sendable {
-
-        case all
-
-        case print
-
-        case screen
-    }
-}
-
-extension W3C.CSS.Media {
-
     public static func width(_ value: W3C.CSS.LengthPercentage) -> W3C.CSS.Media {
         feature("width", value)
     }
@@ -324,77 +291,6 @@ extension W3C.CSS.Media {
 
     public static func update(_ value: UpdateFrequency) -> W3C.CSS.Media {
         feature("update", value.rawValue)
-    }
-}
-
-extension W3C.CSS.Media {
-
-    public enum Orientation: String, Hashable, Sendable {
-        case portrait
-        case landscape
-    }
-
-    public enum ColorScheme: String, Hashable, Sendable {
-        case light
-        case dark
-    }
-
-    public enum ReducedMotion: String, Hashable, Sendable {
-        case reduce
-        case noPreference = "no-preference"
-    }
-
-    public enum ReducedTransparency: String, Hashable, Sendable {
-        case reduce
-        case noPreference = "no-preference"
-    }
-
-    public enum ForcedColors: String, Hashable, Sendable {
-        case active
-        case none
-    }
-
-    public enum Contrast: String, Hashable, Sendable {
-        case more
-        case less
-        case custom
-        case noPreference = "no-preference"
-    }
-
-    public enum ReducedData: String, Hashable, Sendable {
-        case reduce
-        case noPreference = "no-preference"
-    }
-
-    public enum HoverCapability: String, Hashable, Sendable {
-        case hover
-        case none
-    }
-
-    public enum PointerCapability: String, Hashable, Sendable {
-        case none
-        case coarse
-        case fine
-    }
-
-    public enum DisplayMode: String, Hashable, Sendable {
-        case fullscreen
-        case standalone
-        case minimalUi = "minimal-ui"
-        case browser
-        case pictureInPicture = "picture-in-picture"
-    }
-
-    public enum ScriptingState: String, Hashable, Sendable {
-        case enabled
-        case initialOnly = "initial-only"
-        case none
-    }
-
-    public enum UpdateFrequency: String, Hashable, Sendable {
-        case none
-        case slow
-        case fast
     }
 }
 

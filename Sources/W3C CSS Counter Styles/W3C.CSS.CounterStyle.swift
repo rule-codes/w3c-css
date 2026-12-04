@@ -84,50 +84,6 @@ extension W3C.CSS.CounterStyle {
     }
 }
 
-extension W3C.CSS.CounterStyle {
-
-    public enum System: String, Hashable, Sendable {
-
-        case cyclic
-
-        case numeric
-
-        case alphabetic
-
-        case symbolic
-
-        case additive
-
-        case fixed
-
-        case extends
-    }
-
-    public enum Range: CustomStringConvertible, Hashable, Sendable {
-
-        case specific(min: Int, max: Int)
-
-        case auto
-
-        case infinite
-    }
-
-    public enum SpeakAs: String, Hashable, Sendable {
-
-        case numbers
-
-        case words
-
-        case counters
-
-        case countersStyle = "counters style"
-
-        case none
-
-        case auto
-    }
-}
-
 extension W3C.CSS.CounterStyle.Range {
     public var description: String {
         switch self {

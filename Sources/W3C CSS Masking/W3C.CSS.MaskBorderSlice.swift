@@ -46,13 +46,6 @@ extension W3C.CSS {
 extension W3C.CSS.MaskBorderSlice {
     public static let property: String = "mask-border-slice"
 
-    public enum SliceValue: Sendable, Hashable, CustomStringConvertible {
-
-        case number(W3C.CSS.Number)
-
-        case percentage(W3C.CSS.Percentage)
-    }
-
     public static func number(_ number: W3C.CSS.Number, fill: Bool = false) -> W3C.CSS.MaskBorderSlice {
         return W3C.CSS.MaskBorderSlice(.number(number), fill: fill)
     }

@@ -55,42 +55,6 @@ extension W3C.CSS.Rule.Property {
     }
 }
 
-extension W3C.CSS.Rule.Property {
-
-    public enum SyntaxType: String, Hashable, Sendable {
-
-        case universal = "*"
-
-        case color = "<color>"
-
-        case length = "<length>"
-
-        case percentage = "<percentage>"
-
-        case lengthPercentage = "<length-percentage>"
-
-        case number = "<number>"
-
-        case integer = "<integer>"
-
-        case angle = "<angle>"
-
-        case time = "<time>"
-
-        case resolution = "<resolution>"
-
-        case transformFunction = "<transform-function>"
-
-        case customIdent = "<custom-ident>"
-
-        case image = "<image>"
-
-        case url = "<url>"
-
-        case gradient = "<gradient>"
-    }
-}
-
 extension W3C.CSS.Rule.Property.SyntaxType {
 
     public static func oneOrMore(_ type: W3C.CSS.Rule.Property.SyntaxType) -> String {

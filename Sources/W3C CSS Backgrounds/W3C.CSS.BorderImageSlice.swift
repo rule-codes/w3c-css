@@ -47,16 +47,6 @@ extension W3C.CSS.BorderImageSlice {
     public static let property: String = "border-image-slice"
 }
 
-extension W3C.CSS.BorderImageSlice {
-
-    public enum SliceValue: Sendable, Hashable, CustomStringConvertible {
-
-        case number(W3C.CSS.Number)
-
-        case percentage(W3C.CSS.Percentage)
-    }
-}
-
 extension W3C.CSS.BorderImageSlice.SliceValue {
 
     public var description: String {

@@ -14,18 +14,6 @@ extension W3C.CSS {
     }
 }
 
-extension W3C.CSS.Supports {
-    public indirect enum Condition: Sendable, Hashable {
-        case declaration(W3C.CSS.Declaration)
-        case selector(W3C.CSS.Selector)
-        case fontTech(FontTechnology)
-        case fontFormat(FontFormat)
-        case not(Condition)
-        case and([Condition])
-        case or([Condition])
-    }
-}
-
 extension W3C.CSS.Supports.Condition: CustomStringConvertible {
     public var description: String {
         switch self {
@@ -106,35 +94,3 @@ extension W3C.CSS.Import {
     }
 }
 
-extension W3C.CSS.Supports {
-
-    public enum FontTechnology: String, Hashable, Sendable {
-
-        case colorCOLRv0 = "color-COLRv0"
-        case colorCOLRv1 = "color-COLRv1"
-        case colorSVG = "color-svg"
-        case colorSBIX = "color-sbix"
-        case colorCBDT = "color-cbdt"
-
-        case featuresOpenType = "features-opentype"
-        case featuresAAT = "features-aat"
-        case featuresGraphite = "features-graphite"
-
-        case incrementalPatch = "incremental-patch"
-        case incrementalRange = "incremental-range"
-        case incrementalAuto = "incremental-auto"
-
-        case variations = "variations"
-        case palettes = "palettes"
-    }
-
-    public enum FontFormat: String, Hashable, Sendable {
-        case collection = "collection"
-        case embeddedOpenType = "embedded-opentype"
-        case opentype = "opentype"
-        case svg = "svg"
-        case truetype = "truetype"
-        case woff = "woff"
-        case woff2 = "woff2"
-    }
-}

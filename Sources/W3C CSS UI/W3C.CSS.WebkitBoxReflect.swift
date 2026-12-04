@@ -22,13 +22,6 @@ extension W3C.CSS {
 extension W3C.CSS.WebkitBoxReflect {
     public static let property: String = "-webkit-box-reflect"
 
-    public enum ReflectionMask: Sendable, Hashable {
-
-        case gradient(W3C.CSS.Gradient)
-
-        case url(W3C.CSSOM.Url)
-    }
-
     public var description: String {
         switch self {
         case .none:

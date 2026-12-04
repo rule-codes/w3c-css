@@ -58,31 +58,6 @@ extension W3C.CSS.Keyframes {
     }
 }
 
-extension W3C.CSS.Keyframes {
-
-    /// One keyframe: where in the animation it holds, and what it declares there.
-    public struct Keyframe: Sendable, Hashable {
-        public var selectors: [KeyframeSelector]
-        public var declarations: [W3C.CSS.Declaration]
-
-        public init(selectors: [KeyframeSelector], declarations: [W3C.CSS.Declaration]) {
-            self.selectors = selectors
-            self.declarations = declarations
-        }
-    }
-
-    public enum KeyframeSelector: Sendable, Hashable {
-
-        case from
-
-        case to
-
-        case percentage(Int)
-
-        case timelineRange(String, Int)
-    }
-}
-
 extension W3C.CSS.Keyframes.KeyframeSelector {
     public var rawValue: String {
         switch self {

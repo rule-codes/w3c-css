@@ -52,17 +52,6 @@ extension W3C.CSS.TextDecorationSkipValue {
     }
 }
 
-extension W3C.CSS {
-    public enum TextDecorationSkip: Property {
-
-        case value(TextDecorationSkipValue)
-
-        case values([TextDecorationSkipValue])
-
-        case global(Global)
-    }
-}
-
 extension W3C.CSS.TextDecorationSkip {
     public static let property: String = "text-decoration-skip"
 }

@@ -76,54 +76,6 @@ extension W3C.CSS.Page {
     }
 }
 
-extension W3C.CSS.Page {
-
-    public enum PageSize: Hashable, Sendable {
-
-        case a3
-        case a4
-        case a5
-        case b4
-        case b5
-
-        case letter
-        case legal
-        case ledger
-
-        case auto
-
-        case custom(width: W3C.CSS.LengthPercentage, height: W3C.CSS.LengthPercentage)
-    }
-
-    public enum PageOrientation: String, Hashable, Sendable {
-        case portrait
-        case landscape
-    }
-
-    public enum MarginBox: String, Hashable, Sendable {
-
-        case topLeftCorner = "top-left-corner"
-        case topLeft = "top-left"
-        case topCenter = "top-center"
-        case topRight = "top-right"
-        case topRightCorner = "top-right-corner"
-
-        case bottomLeftCorner = "bottom-left-corner"
-        case bottomLeft = "bottom-left"
-        case bottomCenter = "bottom-center"
-        case bottomRight = "bottom-right"
-        case bottomRightCorner = "bottom-right-corner"
-
-        case leftTop = "left-top"
-        case leftMiddle = "left-middle"
-        case leftBottom = "left-bottom"
-
-        case rightTop = "right-top"
-        case rightMiddle = "right-middle"
-        case rightBottom = "right-bottom"
-    }
-}
-
 extension W3C.CSS.Page.PageSize {
     public var rawValue: String {
         switch self {
