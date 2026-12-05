@@ -1,5 +1,5 @@
 import IEEE_754
-import RFC_4648
+import IETF_RFC_4648
 public import W3C
 public import W3C_CSS_Shared
 
@@ -27,7 +27,7 @@ extension W3C.CSS.HexColor {
             Byte(UInt8(Swift.min(Swift.max(0, green), 255))),
             Byte(UInt8(Swift.min(Swift.max(0, blue), 255))),
         ]
-        let hexBytes: [ASCII.Code] = IETF.RFC.`4648`.Base16.encode(bytes, uppercase: true)
+        let hexBytes: [ASCII.Code] = IETF.RFC.`4648`.Base16.encode(bytes, case: .upper)
         let hexString = "#" + String(decoding: hexBytes.map({ $0.underlying }), as: UTF8.self)
         return W3C.CSS.HexColor(hexString)
     }
@@ -44,7 +44,7 @@ extension W3C.CSS.HexColor {
             Byte(UInt8(Swift.min(Swift.max(0, blue), 255))),
             Byte(UInt8(alphaInt)),
         ]
-        let hexBytes: [ASCII.Code] = IETF.RFC.`4648`.Base16.encode(bytes, uppercase: true)
+        let hexBytes: [ASCII.Code] = IETF.RFC.`4648`.Base16.encode(bytes, case: .upper)
         let hexString = "#" + String(decoding: hexBytes.map({ $0.underlying }), as: UTF8.self)
         return W3C.CSS.HexColor(hexString)
     }

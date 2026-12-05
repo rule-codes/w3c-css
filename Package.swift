@@ -114,7 +114,7 @@ let package = Package(
                 .target(name: "W3C CSS Variables"),
                 .product(name: "IEEE 754", package: "ieee-754"),
                 .product(name: "IEC 61966", package: "iec-61966"),
-                .product(name: "RFC 4648", package: "ietf-rfc-4648"),
+                .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
             ]
         ),
 
