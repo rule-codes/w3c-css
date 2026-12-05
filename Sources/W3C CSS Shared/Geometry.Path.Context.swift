@@ -25,7 +25,7 @@ extension Geometry.Path.Context {
                 d += " M"
             }
             d +=
-                " \(subpath.startPoint.x.formatted(Formatter.Number())) \(subpath.startPoint.y.formatted(Formatter.Number()))"
+                " \(subpath.start.x.formatted(Formatter.Number())) \(subpath.start.y.formatted(Formatter.Number()))"
 
             for segment in subpath.segments {
                 switch segment {
@@ -71,17 +71,17 @@ extension Geometry.Path.Context {
                         radii: "\(radius) \(radius)",
                         rotation: 0,
                         sweep: arc.sweep.underlying,
-                        mid: arc.midPoint,
-                        end: arc.endPoint
+                        mid: arc.point(at: 0.5),
+                        end: arc.point(at: 1)
                     )
 
                 case .ellipticalArc(let arc):
                     d += Self.arc(
-                        radii: "\(arc.semiMajor.formatted(Formatter.Number())) \(arc.semiMinor.formatted(Formatter.Number()))",
+                        radii: "\(arc.semiaxes.major.formatted(Formatter.Number())) \(arc.semiaxes.minor.formatted(Formatter.Number()))",
                         rotation: arc.rotation.underlying * 180 / Double.pi,
                         sweep: arc.sweep.underlying,
-                        mid: arc.midPoint,
-                        end: arc.endPoint
+                        mid: arc.point(at: 0.5),
+                        end: arc.point(at: 1)
                     )
                 }
             }

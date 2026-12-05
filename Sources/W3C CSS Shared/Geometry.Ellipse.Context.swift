@@ -15,10 +15,10 @@ extension Geometry.Ellipse.Context {
     // swift-linter:disable:next raw concept
     // REASON: CSS text for the clip-path property (a basic shape such as `circle(...)`), not a file path.
     public var clipPath: String? {
-        guard ellipse.semiMajor.underlying >= 0, ellipse.semiMinor.underlying >= 0 else {
+        guard ellipse.semiaxes.major.underlying >= 0, ellipse.semiaxes.minor.underlying >= 0 else {
             return nil
         }
         return
-            "ellipse(\(ellipse.semiMajor.formatted(Formatter.Number()))px \(ellipse.semiMinor.formatted(Formatter.Number()))px at \(ellipse.center.x.formatted(Formatter.Number()))px \(ellipse.center.y.formatted(Formatter.Number()))px)"
+            "ellipse(\(ellipse.semiaxes.major.formatted(Formatter.Number()))px \(ellipse.semiaxes.minor.formatted(Formatter.Number()))px at \(ellipse.center.x.formatted(Formatter.Number()))px \(ellipse.center.y.formatted(Formatter.Number()))px)"
     }
 }
