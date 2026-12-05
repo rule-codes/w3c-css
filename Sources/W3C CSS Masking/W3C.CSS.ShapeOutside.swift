@@ -26,14 +26,14 @@ extension W3C.CSS.ShapeOutside {
         case .none:
             return "none"
 
-        case .box(let box):
-            return box.rawValue
+        case .box(let shapeBox):
+            return shapeBox.rawValue
 
         case .shape(let shape):
             return shape.description
 
-        case .shapeWithBox(let shape, let box):
-            return "\(shape.description) \(box.rawValue)"
+        case .shapeWithBox(let shape, let shapeBox):
+            return "\(shape.description) \(shapeBox.rawValue)"
 
         case .image(let url):
             return url.description

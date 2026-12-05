@@ -7,9 +7,17 @@ extension W3C.CSS.CounterSet {
 
         public let value: Int?
 
-        public init(name: W3C.CSSOM.CustomIdent, value: Int? = nil) {
+        public init(name: W3C.CSSOM.CustomIdent, value: (some BinaryInteger)? = Int?.none) {
             self.name = name
-            self.value = value
+            self.value = value.map { value in Int(value) }
         }
+    }
+}
+
+extension W3C.CSS.CounterSet.Counter {
+    @available(*, deprecated, message: "rewrite: init(name: $0)")
+    @_disfavoredOverload
+    public init(name: W3C.CSSOM.CustomIdent, value: Int?) {
+        self.init(name: name, value: value)
     }
 }

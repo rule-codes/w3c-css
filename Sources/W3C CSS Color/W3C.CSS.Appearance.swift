@@ -38,8 +38,8 @@ extension W3C.CSS.Appearance: CustomStringConvertible {
         case .textfield:
             return "textfield"
 
-        case .compat(let compat):
-            return compat.rawValue
+        case .compat(let compatAuto):
+            return compatAuto.rawValue
 
         case .global(let global):
             return global.description

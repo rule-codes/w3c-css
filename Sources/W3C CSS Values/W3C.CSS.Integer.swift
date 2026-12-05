@@ -8,8 +8,8 @@ extension W3C.CSS {
 
         case calculation(W3C.CSS.Calculation)
 
-        public init(_ value: Int) {
-            self = .literal(value)
+        public init(_ value: some BinaryInteger) {
+            self = .literal(Int(value))
         }
     }
 }

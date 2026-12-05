@@ -91,8 +91,8 @@ extension W3C.CSS.Calculation {
         case .resolution(let value): value.description
         case .flex(let value): value.description
 
-        case .environment(let variable, let fallback):
-            fallback.map { "env(\(variable.rawValue), \($0.argument))" } ?? "env(\(variable.rawValue))"
+        case .environment(let environment, let fallback):
+            fallback.map { "env(\(environment.rawValue), \($0.argument))" } ?? "env(\(environment.rawValue))"
 
         case .anchor(let anchor): anchor.description
         case .anchorSize(let size): size.description

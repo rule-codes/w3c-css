@@ -119,12 +119,12 @@ extension W3C.CSS.Color {
         return .hex(W3C.CSS.HexColor(hex))
     }
 
-    public static func rgb(red: Int, green: Int, blue: Int) -> W3C.CSS.Color {
-        return .rgb(red, green, blue)
+    public static func rgb(red: some BinaryInteger, green: some BinaryInteger, blue: some BinaryInteger) -> W3C.CSS.Color {
+        return .rgb(Int(red), Int(green), Int(blue))
     }
 
-    public static func rgba(red: Int, green: Int, blue: Int, alpha: Double) -> W3C.CSS.Color {
-        return .rgba(red, green, blue, alpha)
+    public static func rgba(red: some BinaryInteger, green: some BinaryInteger, blue: some BinaryInteger, alpha: Double) -> W3C.CSS.Color {
+        return .rgba(Int(red), Int(green), Int(blue), alpha)
     }
 
     public static func hsl(hue: W3C.CSS.Hue, saturation: Double, lightness: Double) -> W3C.CSS.Color {

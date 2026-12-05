@@ -9,11 +9,11 @@ extension W3C.CSS.Color.Property {
 
 extension W3C.CSS.Color.Property.Safe {
 
-    public static func rgb(_ red: Int, _ green: Int, _ blue: Int) -> W3C.CSS.Color.Property {
+    public static func rgb(_ red: some BinaryInteger, _ green: some BinaryInteger, _ blue: some BinaryInteger) -> W3C.CSS.Color.Property {
         return W3C.CSS.Color.Property.validatedRGB(red, green, blue)
     }
 
-    public static func rgba(_ red: Int, _ green: Int, _ blue: Int, _ alpha: Double) -> W3C.CSS.Color.Property {
+    public static func rgba(_ red: some BinaryInteger, _ green: some BinaryInteger, _ blue: some BinaryInteger, _ alpha: Double) -> W3C.CSS.Color.Property {
         return W3C.CSS.Color.Property.validatedRGBA(red, green, blue, alpha)
     }
 

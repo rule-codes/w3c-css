@@ -102,7 +102,7 @@ extension W3C.CSS.FontFeatureSettings {
         .features([Feature("frac")])
     }
 
-    public static func stylisticSet(_ number: Int) -> Self {
+    public static func stylisticSet(_ number: some BinaryInteger) -> Self {
         guard number >= 1 && number <= 20 else {
             return .normal
         }

@@ -58,7 +58,7 @@ extension W3C.CSS.Position: CustomStringConvertible {
             return value.description
 
         case .keywords(let keyword1, let keyword2):
-            return "\(keyword1.rawValue) \(keyword2.rawValue)"
+            return [keyword1, keyword2].map { keyword in keyword.rawValue }.joined(separator: " ")
 
         case .keywordValue(let keyword, let value):
             return "\(keyword.rawValue) \(value)"
@@ -70,7 +70,8 @@ extension W3C.CSS.Position: CustomStringConvertible {
             return "\(value1) \(value2)"
 
         case .offsets(let keyword1, let offset1, let keyword2, let offset2):
-            return "\(keyword1.rawValue) \(offset1) \(keyword2.rawValue) \(offset2)"
+            let keywords = [keyword1, keyword2].map { keyword in keyword.rawValue }
+            return "\(keywords[0]) \(offset1) \(keywords[1]) \(offset2)"
         }
     }
 }

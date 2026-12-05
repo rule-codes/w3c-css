@@ -40,7 +40,7 @@ extension W3C.CSS.MaskComposite: CustomStringConvertible {
             return "exclude"
 
         case .multiple(let operations):
-            return operations.map { $0.rawValue }.joined(separator: ", ")
+            return operations.map { compositeOperation in compositeOperation.rawValue }.joined(separator: ", ")
 
         case .global(let global):
             return global.description

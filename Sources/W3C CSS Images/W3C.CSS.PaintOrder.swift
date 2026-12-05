@@ -28,7 +28,7 @@ extension W3C.CSS.PaintOrder: CustomStringConvertible {
                 return "normal"
             }
 
-            return layers.map { $0.rawValue }.joined(separator: " ")
+            return layers.map { paintLayer in paintLayer.rawValue }.joined(separator: " ")
 
         case .global(let global):
             return global.description

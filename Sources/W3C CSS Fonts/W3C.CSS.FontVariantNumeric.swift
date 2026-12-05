@@ -36,7 +36,7 @@ extension W3C.CSS.FontVariantNumeric: CustomStringConvertible {
             return "normal"
 
         case .options(let options):
-            return options.map { $0.rawValue }.joined(separator: " ")
+            return options.map { numericOption in numericOption.rawValue }.joined(separator: " ")
 
         case .global(let global):
             return global.description

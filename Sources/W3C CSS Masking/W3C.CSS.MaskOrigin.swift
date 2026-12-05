@@ -50,7 +50,7 @@ extension W3C.CSS.MaskOrigin: CustomStringConvertible {
             return "view-box"
 
         case .multiple(let origins):
-            return origins.map { $0.rawValue }.joined(separator: ", ")
+            return origins.map { origin in origin.rawValue }.joined(separator: ", ")
 
         case .global(let global):
             return global.description

@@ -5,7 +5,7 @@ extension W3C.CSS {
     public struct NthLastOfType: PseudoClass {
         public let description: String
 
-        public init(_ n: Int) {
+        public init(_ n: some BinaryInteger) {
             self.description = ":nth-last-of-type(\(n))"
         }
 

@@ -35,11 +35,11 @@ extension W3C.CSS.Page {
     }
 
     public func size(_ value: Size) -> W3C.CSS.Page {
-        return setting("size", "\(value.rawValue)")
+        return setting("size", value.description)
     }
 
     public func size(_ value: Size, _ orientation: Orientation) -> W3C.CSS.Page {
-        return setting("size", "\(value.rawValue) \(orientation.rawValue)")
+        return setting("size", "\(value.description) \(orientation.rawValue)")
     }
 
     public func margin(_ value: W3C.CSS.LengthPercentage) -> W3C.CSS.Page {

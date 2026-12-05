@@ -66,7 +66,7 @@ extension W3C.CSS.TransformFunction {
         .scale(sx: .number(W3C.CSS.Number(value)))
     }
 
-    public static func scale(_ value: Int) -> Self {
+    public static func scale(_ value: some BinaryInteger) -> Self {
         .scale(sx: .number(W3C.CSS.Number(value)))
     }
 
@@ -88,7 +88,7 @@ extension W3C.CSS.TransformFunction {
         )
     }
 
-    public static func matrix(a: Int, b: Int, c: Int, d: Int, tx: Int, ty: Int) -> Self {
+    public static func matrix(a: some BinaryInteger, b: some BinaryInteger, c: some BinaryInteger, d: some BinaryInteger, tx: some BinaryInteger, ty: some BinaryInteger) -> Self {
         .matrix(
             a: W3C.CSS.Number(a),
             b: W3C.CSS.Number(b),
@@ -103,7 +103,7 @@ extension W3C.CSS.TransformFunction {
         .rotate3d(x: W3C.CSS.Number(x), y: W3C.CSS.Number(y), z: W3C.CSS.Number(z), angle: angle)
     }
 
-    public static func rotate3d(x: Int, y: Int, z: Int, angle: W3C.CSS.Angle) -> Self {
+    public static func rotate3d(x: some BinaryInteger, y: some BinaryInteger, z: some BinaryInteger, angle: W3C.CSS.Angle) -> Self {
         .rotate3d(x: W3C.CSS.Number(x), y: W3C.CSS.Number(y), z: W3C.CSS.Number(z), angle: angle)
     }
 
@@ -111,7 +111,7 @@ extension W3C.CSS.TransformFunction {
         .scale3d(sx: W3C.CSS.Number(sx), sy: W3C.CSS.Number(sy), sz: W3C.CSS.Number(sz))
     }
 
-    public static func scale3d(sx: Int, sy: Int, sz: Int) -> Self {
+    public static func scale3d(sx: some BinaryInteger, sy: some BinaryInteger, sz: some BinaryInteger) -> Self {
         .scale3d(sx: W3C.CSS.Number(sx), sy: W3C.CSS.Number(sy), sz: W3C.CSS.Number(sz))
     }
 
@@ -119,7 +119,7 @@ extension W3C.CSS.TransformFunction {
         .scaleX(W3C.CSS.Number(factor))
     }
 
-    public static func scaleX(_ factor: Int) -> Self {
+    public static func scaleX(_ factor: some BinaryInteger) -> Self {
         .scaleX(W3C.CSS.Number(factor))
     }
 
@@ -127,7 +127,7 @@ extension W3C.CSS.TransformFunction {
         .scaleY(W3C.CSS.Number(factor))
     }
 
-    public static func scaleY(_ factor: Int) -> Self {
+    public static func scaleY(_ factor: some BinaryInteger) -> Self {
         .scaleY(W3C.CSS.Number(factor))
     }
 
@@ -135,7 +135,7 @@ extension W3C.CSS.TransformFunction {
         .scaleZ(W3C.CSS.Number(factor))
     }
 
-    public static func scaleZ(_ factor: Int) -> Self {
+    public static func scaleZ(_ factor: some BinaryInteger) -> Self {
         .scaleZ(W3C.CSS.Number(factor))
     }
 }
@@ -236,7 +236,7 @@ extension W3C.CSS.TransformFunction {
         return .translate(.percentage(x), .percentage(y))
     }
 
-    public static func translate(_ x: Int, _ y: Int) -> W3C.CSS.TransformFunction {
+    public static func translate(_ x: some BinaryInteger, _ y: some BinaryInteger) -> W3C.CSS.TransformFunction {
         return Self.translate(W3C.CSS.Length.px(Double(x)), W3C.CSS.Length.px(Double(y)))
     }
 

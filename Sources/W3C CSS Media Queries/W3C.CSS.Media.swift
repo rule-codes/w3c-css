@@ -119,15 +119,15 @@ extension W3C.CSS.Media {
         feature("max-height", value)
     }
 
-    public static func aspectRatio(_ width: Int, _ height: Int) -> W3C.CSS.Media {
+    public static func aspectRatio(_ width: some BinaryInteger, _ height: some BinaryInteger) -> W3C.CSS.Media {
         feature("aspect-ratio", "\(width) / \(height)")
     }
 
-    public static func minAspectRatio(_ width: Int, _ height: Int) -> W3C.CSS.Media {
+    public static func minAspectRatio(_ width: some BinaryInteger, _ height: some BinaryInteger) -> W3C.CSS.Media {
         feature("min-aspect-ratio", "\(width) / \(height)")
     }
 
-    public static func maxAspectRatio(_ width: Int, _ height: Int) -> W3C.CSS.Media {
+    public static func maxAspectRatio(_ width: some BinaryInteger, _ height: some BinaryInteger) -> W3C.CSS.Media {
         feature("max-aspect-ratio", "\(width) / \(height)")
     }
 

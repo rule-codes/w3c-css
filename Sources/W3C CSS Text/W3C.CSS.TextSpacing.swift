@@ -42,7 +42,7 @@ extension W3C.CSS.TextSpacing: CustomStringConvertible {
             return "auto"
 
         case .custom(let options):
-            return options.map { $0.rawValue }.joined(separator: " ")
+            return options.map { textSpacingOption in textSpacingOption.rawValue }.joined(separator: " ")
 
         case .global(let global):
             return global.description

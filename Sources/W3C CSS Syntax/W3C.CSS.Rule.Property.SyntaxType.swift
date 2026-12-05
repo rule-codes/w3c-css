@@ -55,7 +55,7 @@ extension W3C.CSS.Rule.Property.SyntaxType {
     }
 
     public static func any(_ types: W3C.CSS.Rule.Property.SyntaxType...) -> String {
-        let typeList = types.map { $0.rawValue }.joined(separator: " | ")
+        let typeList = types.map { syntaxType in syntaxType.rawValue }.joined(separator: " | ")
         return "[ \(typeList) ]+"
     }
 }

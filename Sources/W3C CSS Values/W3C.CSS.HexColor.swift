@@ -21,27 +21,27 @@ extension W3C.CSS {
 
 extension W3C.CSS.HexColor {
 
-    public static func rgb(_ red: Int, _ green: Int, _ blue: Int) -> W3C.CSS.HexColor {
+    public static func rgb(_ red: some BinaryInteger, _ green: some BinaryInteger, _ blue: some BinaryInteger) -> W3C.CSS.HexColor {
         let bytes: [Byte] = [
-            Byte(UInt8(Swift.min(Swift.max(0, red), 255))),
-            Byte(UInt8(Swift.min(Swift.max(0, green), 255))),
-            Byte(UInt8(Swift.min(Swift.max(0, blue), 255))),
+            Byte(UInt8(clamping: red)),
+            Byte(UInt8(clamping: green)),
+            Byte(UInt8(clamping: blue)),
         ]
         let hexBytes: [ASCII.Code] = IETF.RFC.`4648`.Base16.encode(bytes, case: .upper)
         let hexString = "#" + String(decoding: hexBytes.map({ $0.underlying }), as: UTF8.self)
         return W3C.CSS.HexColor(hexString)
     }
 
-    public static func rgba(_ red: Int, _ green: Int, _ blue: Int, _ alpha: Double) -> W3C.CSS.HexColor {
+    public static func rgba(_ red: some BinaryInteger, _ green: some BinaryInteger, _ blue: some BinaryInteger, _ alpha: Double) -> W3C.CSS.HexColor {
 
         let alphaInt = Int(
             (Swift.min(Swift.max(0.0, alpha), 1.0) * 255).rounded()
         )
 
         let bytes: [Byte] = [
-            Byte(UInt8(Swift.min(Swift.max(0, red), 255))),
-            Byte(UInt8(Swift.min(Swift.max(0, green), 255))),
-            Byte(UInt8(Swift.min(Swift.max(0, blue), 255))),
+            Byte(UInt8(clamping: red)),
+            Byte(UInt8(clamping: green)),
+            Byte(UInt8(clamping: blue)),
             Byte(UInt8(alphaInt)),
         ]
         let hexBytes: [ASCII.Code] = IETF.RFC.`4648`.Base16.encode(bytes, case: .upper)

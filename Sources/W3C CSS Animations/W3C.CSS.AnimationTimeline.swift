@@ -37,8 +37,8 @@ extension W3C.CSS.AnimationTimeline: CustomStringConvertible {
 
         case .scroll(let scroller, let axis):
             var params: [String] = []
-            if let scroller {
-                params.append(scroller.rawValue)
+            if let scrollerValue = scroller {
+                params.append(scrollerValue.rawValue)
             }
             if let axis {
                 params.append(axis.rawValue)

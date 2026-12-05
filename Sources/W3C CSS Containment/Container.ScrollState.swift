@@ -11,8 +11,12 @@ extension W3C.CSS.Container {
     }
 }
 
-extension W3C.CSS.Container.ScrollState {
+extension W3C.CSS.Container.ScrollState: CustomStringConvertible {
     public var rawValue: String {
+        description
+    }
+
+    public var description: String {
         switch self {
         case .scrollable(let direction): "scrollable: \(direction.rawValue)"
         case .stuck(let direction): "stuck: \(direction.rawValue)"

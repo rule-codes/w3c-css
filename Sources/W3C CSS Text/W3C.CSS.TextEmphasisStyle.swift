@@ -21,8 +21,8 @@ extension W3C.CSS.TextEmphasisStyle {
         case .none:
             return "none"
 
-        case .shape(let shape, let fill):
-            return "\(fill.rawValue) \(shape.rawValue)"
+        case .shape(let emphasisShape, let emphasisFill):
+            return "\(emphasisFill.rawValue) \(emphasisShape.rawValue)"
 
         case .string(let string):
             return string.description

@@ -21,8 +21,8 @@ extension W3C.CSS.Supports.Condition: CustomStringConvertible {
             "(\(declaration.name.text): \(declaration.value)\(declaration.isImportant ? " !important" : ""))"
 
         case .selector(let selector): "selector(\(selector))"
-        case .fontTech(let technology): "font-tech(\(technology.rawValue))"
-        case .fontFormat(let format): "font-format(\(format.rawValue))"
+        case .fontTech(let fontTechnology): "font-tech(\(fontTechnology.rawValue))"
+        case .fontFormat(let fontFormat): "font-format(\(fontFormat.rawValue))"
         case .not(let condition): "not " + condition.inParens
         case .and(let conditions): conditions.map(\.inParens).joined(separator: " and ")
         case .or(let conditions): conditions.map(\.inParens).joined(separator: " or ")

@@ -32,11 +32,16 @@ extension W3C.CSS {
 extension W3C.CSS.AttributeSelector: CustomStringConvertible {
 
     public var description: String {
-        guard let value, let op = `operator` else {
+        guard let value, let `operator` else {
             return "[\(W3C.CSSOM.Ident(attribute))]"
         }
 
         let caseFlag = caseInsensitive ? " i" : ""
-        return "[\(W3C.CSSOM.Ident(attribute))\(op.rawValue)\(W3C.CSSOM.String(value))\(caseFlag)]"
+        return "[\(W3C.CSSOM.Ident(attribute))\(Self.spelling(of: `operator`))\(W3C.CSSOM.String(value))\(caseFlag)]"
+    }
+
+    /// The operator as it is written between the attribute and its value.
+    private static func spelling(of symbol: Operator) -> String {
+        symbol.rawValue
     }
 }

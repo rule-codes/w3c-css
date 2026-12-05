@@ -68,6 +68,8 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/w3c", branch: "main"),
+        .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ordinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/w3c-compositing", branch: "main"),
         .package(url: "https://github.com/rule-codes/w3c-cssom", branch: "main"),
         .package(
@@ -155,7 +157,7 @@ let package = Package(
 
         .target(
             name: "W3C CSS Grid",
-            dependencies: [.target(name: "W3C CSS Shared"), .target(name: "W3C CSS Values")]
+            dependencies: [.target(name: "W3C CSS Shared"), .target(name: "W3C CSS Values"), .product(name: "Cardinal", package: "cardinal")]
         ),
 
         .target(
@@ -165,7 +167,13 @@ let package = Package(
 
         .target(
             name: "W3C CSS Multicolumn",
-            dependencies: [.target(name: "W3C CSS Shared"), .target(name: "W3C CSS Values"), .target(name: "W3C CSS Color"), .target(name: "W3C CSS Backgrounds")]
+            dependencies: [
+                .target(name: "W3C CSS Shared"),
+                .target(name: "W3C CSS Values"),
+                .target(name: "W3C CSS Color"),
+                .target(name: "W3C CSS Backgrounds"),
+                .product(name: "Cardinal", package: "cardinal"),
+            ]
         ),
 
         .target(
@@ -175,12 +183,19 @@ let package = Package(
 
         .target(
             name: "W3C CSS Text",
-            dependencies: [.target(name: "W3C CSS Shared"), .target(name: "W3C CSS Values"), .target(name: "W3C CSS Color")]
+            dependencies: [.target(name: "W3C CSS Shared"), .target(name: "W3C CSS Values"), .target(name: "W3C CSS Color"), .product(name: "Cardinal", package: "cardinal")]
         ),
 
         .target(
             name: "W3C CSS Fonts",
-            dependencies: [.target(name: "W3C CSS Variables"), .target(name: "W3C CSS Shared"), .target(name: "W3C CSS Values"), .target(name: "W3C CSS Syntax"), .target(name: "W3C CSS Text")]
+            dependencies: [
+                .target(name: "W3C CSS Variables"),
+                .target(name: "W3C CSS Shared"),
+                .target(name: "W3C CSS Values"),
+                .target(name: "W3C CSS Syntax"),
+                .target(name: "W3C CSS Text"),
+                .product(name: "Ordinal", package: "ordinal"),
+            ]
         ),
 
         .target(
@@ -228,7 +243,13 @@ let package = Package(
 
         .target(
             name: "W3C CSS Animations",
-            dependencies: [.target(name: "W3C CSS Shared"), .target(name: "W3C CSS Easing"), .target(name: "W3C CSS Masking"), .target(name: "W3C CSS Positioning")]
+            dependencies: [
+                .target(name: "W3C CSS Shared"),
+                .target(name: "W3C CSS Easing"),
+                .target(name: "W3C CSS Masking"),
+                .target(name: "W3C CSS Positioning"),
+                .product(name: "Cardinal", package: "cardinal"),
+            ]
         ),
 
         .target(
@@ -236,6 +257,7 @@ let package = Package(
             dependencies: [
                 .target(name: "W3C CSS Shared"), .target(name: "W3C CSS Values"), .target(name: "W3C CSS Easing"), .target(name: "W3C CSS Color"), .target(name: "W3C CSS Syntax"),
                 .product(name: "Standard Library Extensions", package: "standard-library-extensions"),
+                .product(name: "Cardinal", package: "cardinal"),
             ]
         ),
 
@@ -296,12 +318,12 @@ let package = Package(
 
         .target(
             name: "W3C CSS Counter Styles",
-            dependencies: [.target(name: "W3C CSS Shared"), .target(name: "W3C CSS Syntax")]
+            dependencies: [.target(name: "W3C CSS Shared"), .target(name: "W3C CSS Syntax"), .product(name: "Cardinal", package: "cardinal")]
         ),
 
         .target(
             name: "W3C CSS Paged",
-            dependencies: [.target(name: "W3C CSS Shared"), .target(name: "W3C CSS Values"), .target(name: "W3C CSS Syntax")]
+            dependencies: [.target(name: "W3C CSS Shared"), .target(name: "W3C CSS Values"), .target(name: "W3C CSS Syntax"), .product(name: "Cardinal", package: "cardinal")]
         ),
 
         .target(
@@ -490,6 +512,7 @@ let package = Package(
             dependencies: [
                 .target(name: "W3C CSS Fonts"),
                 .target(name: "W3C CSS Shared"),
+                .product(name: "Ordinal", package: "ordinal"),
             ]
         ),
         .testTarget(

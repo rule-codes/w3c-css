@@ -1,3 +1,4 @@
+public import Cardinal
 public import W3C_CSS_Shared
 
 extension W3C.CSS {
@@ -18,7 +19,14 @@ extension W3C.CSS {
 extension W3C.CSS.GridArea {
     public static let property: String = "grid-area"
 
-    public static func span(_ value: Int) -> Self {
+    /// A span over `count` tracks.
+    public static func span(_ count: Cardinal) -> Self {
+        .span(count.description)
+    }
+
+    @available(*, deprecated, message: "rewrite: span(Cardinal(UInt(clamping: $0)))")
+    @_disfavoredOverload
+    public static func span(_ value: some BinaryInteger) -> Self {
         .span("\(value)")
     }
 

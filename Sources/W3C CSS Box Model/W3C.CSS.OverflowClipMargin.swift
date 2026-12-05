@@ -22,11 +22,11 @@ extension W3C.CSS.OverflowClipMargin {
         case .length(let length):
             return length.description
 
-        case .visualBox(let box):
-            return box.rawValue
+        case .visualBox(let visualBox):
+            return visualBox.rawValue
 
-        case .boxWithLength(let box, let length):
-            return "\(box.rawValue) \(length.description)"
+        case .boxWithLength(let visualBox, let length):
+            return "\(visualBox.rawValue) \(length.description)"
 
         case .global(let global):
             return global.description

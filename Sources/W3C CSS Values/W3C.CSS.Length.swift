@@ -134,7 +134,7 @@ extension W3C.CSS.Length: Numeric {
 extension W3C.CSS.Length {
 
     @_disfavoredOverload
-    public static func / (lhs: W3C.CSS.Length, rhs: Int) -> W3C.CSS.Length {
+    public static func / (lhs: W3C.CSS.Length, rhs: some BinaryInteger) -> W3C.CSS.Length {
         return lhs / Double(rhs)
     }
 }

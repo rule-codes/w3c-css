@@ -207,8 +207,8 @@ extension `GenericFamily Tests` {
                 .systemUi, .uiSerif, .uiSansSerif, .uiMonospace, .uiRounded,
                 .math, .emoji, .fangsong,
             ]
-            for family in allFamilies {
-                #expect(!family.rawValue.contains(where: { $0.isUppercase }))
+            for genericFamily in allFamilies {
+                #expect(!genericFamily.rawValue.contains(where: { $0.isUppercase }))
             }
         }
     }

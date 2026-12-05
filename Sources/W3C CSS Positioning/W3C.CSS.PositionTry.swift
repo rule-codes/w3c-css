@@ -37,23 +37,23 @@ extension W3C.CSS.PositionTry {
     }
 
     public func top(_ value: AnchorValue) -> W3C.CSS.PositionTry {
-        setting("top", "\(value.rawValue)")
+        setting("top", value.description)
     }
 
     public func right(_ value: AnchorValue) -> W3C.CSS.PositionTry {
-        setting("right", "\(value.rawValue)")
+        setting("right", value.description)
     }
 
     public func bottom(_ value: AnchorValue) -> W3C.CSS.PositionTry {
-        setting("bottom", "\(value.rawValue)")
+        setting("bottom", value.description)
     }
 
     public func left(_ value: AnchorValue) -> W3C.CSS.PositionTry {
-        setting("left", "\(value.rawValue)")
+        setting("left", value.description)
     }
 
     public func inset(_ value: AnchorValue) -> W3C.CSS.PositionTry {
-        setting("inset", "\(value.rawValue)")
+        setting("inset", value.description)
     }
 
     public func width(_ value: W3C.CSS.LengthPercentage) -> W3C.CSS.PositionTry {

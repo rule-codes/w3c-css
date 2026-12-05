@@ -35,7 +35,7 @@ extension W3C.CSS.InsetInlineEnd {
         self = .lengthPercentage(.px(value))
     }
 
-    public init(_ value: Int) {
+    public init(_ value: some BinaryInteger) {
         self = .lengthPercentage(.px(Double(value)))
     }
 }

@@ -17,7 +17,7 @@ extension W3C.CSS.NumberConvertible {
         self = .number(W3C.CSS.Number(value))
     }
 
-    public init(_ value: Int) {
+    public init(_ value: some BinaryInteger) {
         self = .number(W3C.CSS.Number(value))
     }
 }

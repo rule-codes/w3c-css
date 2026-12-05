@@ -11,14 +11,14 @@ extension W3C.CSS {
 
         public let columnEnd: GridLine?
 
-        public init(_ rowStart: Int, _ columnStart: Int) {
+        public init(_ rowStart: some BinaryInteger, _ columnStart: some BinaryInteger) {
             self.rowStart = GridLine(rowStart)
             self.columnStart = GridLine(columnStart)
             self.rowEnd = nil
             self.columnEnd = nil
         }
 
-        public init(_ rowStart: Int, _ columnStart: Int, _ rowEnd: Int, _ columnEnd: Int) {
+        public init(_ rowStart: some BinaryInteger, _ columnStart: some BinaryInteger, _ rowEnd: some BinaryInteger, _ columnEnd: some BinaryInteger) {
             self.rowStart = GridLine(rowStart)
             self.columnStart = GridLine(columnStart)
             self.rowEnd = GridLine(rowEnd)

@@ -9,6 +9,8 @@ extension W3C.CSS {
         // REASON: A CSS namespace name, compared as text and never fetched; CSSOM writes it as a url(). RFC_3986.URI would bring swift-rfc-3986 into all of CSS.
         public var uri: String
 
+        // swift-linter:disable:next raw concept
+        // REASON: the namespace name of the stored `uri` above, taken as the same text.
         public init(prefix: String? = nil, uri: String) {
             self.prefix = prefix
             self.uri = uri
