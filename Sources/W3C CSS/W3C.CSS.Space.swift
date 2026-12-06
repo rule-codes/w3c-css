@@ -1,4 +1,3 @@
-public import Geometry
 public import Linear
 public import W3C
 

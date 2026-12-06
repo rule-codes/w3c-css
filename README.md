@@ -1,6 +1,6 @@
 # w3c-css
 
-Use this package when you want to write CSS from Swift with typed values instead of strings: one type per CSS property, such as `W3C.CSS.Display`, `W3C.CSS.FontFamily` or `W3C.CSS.Color.Property`, built from value types such as `W3C.CSS.Length`, `W3C.CSS.Percentage`, `W3C.CSS.Angle` and `W3C.CSS.Color`. Import one module per CSS specification, or `W3C CSS` for all of them. For a single facade over these types with CSSOM serialization, use swift-css-standard. To apply them to HTML views, use swift-css-html-render. `W3C CSS Compositing` also computes: `Compositing.Operator` and `BlendMode` carry the arithmetic of Compositing and Blending Level 1, applied by `composited(over:operator:blend:coverage:)` on `Compositing.Straight` and `Compositing.Premultiplied`.
+Use this package when you want to write CSS from Swift with typed values instead of strings: one type per CSS property, such as `W3C.CSS.Display`, `W3C.CSS.FontFamily` or `W3C.CSS.Color.Property`, built from value types such as `W3C.CSS.Length`, `W3C.CSS.Percentage`, `W3C.CSS.Angle` and `W3C.CSS.Color`. Import one module per CSS specification; `W3C CSS` holds the namespace and what they share. For a single facade over these types with CSSOM serialization, use swift-css-standard. To apply them to HTML views, use swift-css-html-render. `W3C CSS Compositing` also computes: `Compositing.Operator` and `BlendMode` carry the arithmetic of Compositing and Blending Level 1, applied by `composited(over:operator:blend:coverage:)` on `Compositing.Straight` and `Compositing.Premultiplied`.
 
 ## Laws
 
