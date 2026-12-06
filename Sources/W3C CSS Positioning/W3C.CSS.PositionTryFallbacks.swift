@@ -41,7 +41,7 @@ extension W3C.CSS.PositionTryFallbacks {
             return option.description
 
         case .combined(let options):
-            return W3C.CSS.Serialization.joined(options, separator: ", ")
+            return W3C.CSS.Serialization.joined(options, separator: ", ") { $0.description }
 
         case .global(let global):
             return global.description
