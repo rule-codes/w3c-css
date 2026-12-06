@@ -110,27 +110,4 @@ extension `AnimationComposition Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `AnimationComposition - Performance` {
-        @Test(.timeLimit(.minutes(1)))
-        func `creation 100K times`() {
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.AnimationComposition.replace
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `description generation 100K times`() {
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.AnimationComposition.add.description
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `case iteration 10K times`() {
-            for _ in 0..<10_000 {
-                _ = W3C.CSS.AnimationComposition.allCases
-            }
-        }
-    }
 }

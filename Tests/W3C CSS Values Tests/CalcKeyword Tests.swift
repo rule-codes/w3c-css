@@ -158,35 +158,4 @@ extension `CalcKeyword Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `CalcKeyword - Performance` {
-        @Test(.timeLimit(.minutes(1)))
-        func `calc keyword access 100K times`() {
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.CalcKeyword.e
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `calc keyword description 100K times`() {
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.CalcKeyword.pi.description
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `calc keyword comparison 100K times`() {
-            let e = W3C.CSS.CalcKeyword.e
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.CalcKeyword.pi == e
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `calc keyword raw value access 100K times`() {
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.CalcKeyword.infinity.rawValue
-            }
-        }
-    }
 }

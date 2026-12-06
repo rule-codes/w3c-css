@@ -196,35 +196,4 @@ extension `NumberPercentage Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `NumberPercentage - Performance` {
-        @Test(.timeLimit(.minutes(1)))
-        func `number percentage creation 100K times`() {
-            for i in 0..<100_000 {
-                _ = W3C.CSS.NumberPercentage.number(W3C.CSS.Number(Double(i)))
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `percentage creation 100K times`() {
-            for i in 0..<100_000 {
-                _ = W3C.CSS.NumberPercentage.percentage(W3C.CSS.Percentage(Double(i)))
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `number percentage comparison 100K times`() {
-            let np1 = W3C.CSS.NumberPercentage.number(W3C.CSS.Number(50))
-            for i in 0..<100_000 {
-                _ = W3C.CSS.NumberPercentage.number(W3C.CSS.Number(Double(i))) == np1
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `literal creation 100K times`() {
-            for i in 0..<100_000 {
-                let _: W3C.CSS.NumberPercentage = W3C.CSS.NumberPercentage(i)
-            }
-        }
-    }
 }

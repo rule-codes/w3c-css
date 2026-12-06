@@ -1,6 +1,6 @@
 import Testing
-import W3C_CSS_Color
 import W3C_CSS
+import W3C_CSS_Color
 import W3C_CSS_Values
 
 extension W3C.CSS.Opacity {

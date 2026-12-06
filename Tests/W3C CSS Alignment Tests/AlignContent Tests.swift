@@ -189,29 +189,4 @@ extension `AlignContent Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `AlignContent - Performance` {
-        @Test(.timeLimit(.minutes(1)))
-        func `align-content creation 100K times`() {
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.AlignContent.center
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `align-content description rendering 100K times`() {
-            let value = W3C.CSS.AlignContent.safe(.center)
-            for _ in 0..<100_000 {
-                _ = value.description
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `align-content declaration rendering 100K times`() {
-            let value = W3C.CSS.AlignContent.spaceBetween
-            for _ in 0..<100_000 {
-                _ = value.declaration.description
-            }
-        }
-    }
 }

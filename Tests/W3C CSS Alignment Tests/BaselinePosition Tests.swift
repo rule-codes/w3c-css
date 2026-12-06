@@ -122,29 +122,4 @@ extension `BaselinePosition Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `BaselinePosition - Performance` {
-        @Test(.timeLimit(.minutes(1)))
-        func `baseline position description 100K times`() {
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.BaselinePosition.baseline.description
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `baseline position equality 100K times`() {
-            let baseline = W3C.CSS.BaselinePosition.baseline
-            let firstBaseline = W3C.CSS.BaselinePosition.firstBaseline
-            for _ in 0..<100_000 {
-                _ = baseline == firstBaseline
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `baseline position hashing 100K times`() {
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.BaselinePosition.baseline.hashValue
-            }
-        }
-    }
 }

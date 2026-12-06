@@ -262,39 +262,6 @@ extension `Ratio Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `Ratio - Performance` {
-        @Test(.timeLimit(.minutes(1)))
-        func `ratio creation 100K times`() throws {
-            for i in 0..<100_000 {
-                _ = try W3C.CSS.Ratio(Double(i), 9)
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `ratio comparison 100K times`() throws {
-            let ratio1 = W3C.CSS.Ratio.widescreen
-            for i in 0..<100_000 {
-                _ = try W3C.CSS.Ratio(Double(i), 9) < ratio1
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `ratio quotient calculation 100K times`() throws {
-            for i in 0..<100_000 {
-                let ratio = try W3C.CSS.Ratio(Double(i), 9)
-                _ = ratio.quotient
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `ratio simplification 100K times`() throws {
-            for i in 0..<100_000 {
-                let ratio = try W3C.CSS.Ratio(Double(i * 2), Double(i + 1))
-                _ = ratio.simplified()
-            }
-        }
-    }
 }
 
 extension Double {

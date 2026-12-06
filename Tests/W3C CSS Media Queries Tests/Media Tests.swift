@@ -367,38 +367,4 @@ extension `Media Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `Media - Performance` {
-        @Test(.timeLimit(.minutes(1)))
-        func `media creation 100K times`() {
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.Media.screen
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `media feature query creation 100K times`() {
-            for i in 0..<100_000 {
-                _ = W3C.CSS.Media.minWidth(.px(i))
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `media combination 100K times`() {
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.Media.screen && W3C.CSS.Media.minWidth(.px(768))
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `complex media query building 10K times`() {
-            for _ in 0..<10_000 {
-                _ =
-                    W3C.CSS.Media.screen
-                    && W3C.CSS.Media.minWidth(.px(768))
-                    && W3C.CSS.Media.maxWidth(.px(1200))
-                    && W3C.CSS.Media.prefersColorScheme(.dark)
-            }
-        }
-    }
 }

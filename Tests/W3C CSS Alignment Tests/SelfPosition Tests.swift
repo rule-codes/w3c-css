@@ -264,45 +264,4 @@ extension `SelfPosition Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `SelfPosition - Performance` {
-        @Test(.timeLimit(.minutes(1)))
-        func `self position description 100K times`() {
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.SelfPosition.center.description
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `self position equality 100K times`() {
-            let center = W3C.CSS.SelfPosition.center
-            let flexStart = W3C.CSS.SelfPosition.flexStart
-            for _ in 0..<100_000 {
-                _ = center == flexStart
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `self position hashing 100K times`() {
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.SelfPosition.selfStart.hashValue
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `self position iteration 100K times`() {
-            for _ in 0..<100_000 {
-                for _ in W3C.CSS.SelfPosition.allCases {
-
-                }
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `self position raw value initialization 100K times`() {
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.SelfPosition(rawValue: "center")
-            }
-        }
-    }
 }

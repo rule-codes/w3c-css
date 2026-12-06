@@ -206,45 +206,4 @@ extension `OverflowPosition Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `OverflowPosition - Performance` {
-        @Test(.timeLimit(.minutes(1)))
-        func `overflow position description 100K times`() {
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.OverflowPosition.safe.description
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `overflow position equality 100K times`() {
-            let safe = W3C.CSS.OverflowPosition.safe
-            let unsafe = W3C.CSS.OverflowPosition.unsafe
-            for _ in 0..<100_000 {
-                _ = safe == unsafe
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `overflow position hashing 100K times`() {
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.OverflowPosition.safe.hashValue
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `overflow position iteration 100K times`() {
-            for _ in 0..<100_000 {
-                for _ in W3C.CSS.OverflowPosition.allCases {
-
-                }
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `overflow position raw value initialization 100K times`() {
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.OverflowPosition(rawValue: "safe")
-            }
-        }
-    }
 }

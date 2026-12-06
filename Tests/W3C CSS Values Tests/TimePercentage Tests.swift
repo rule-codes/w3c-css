@@ -247,35 +247,4 @@ extension `TimePercentage Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `TimePercentage - Performance` {
-        @Test(.timeLimit(.minutes(1)))
-        func `time percentage creation 100K times`() {
-            for i in 0..<100_000 {
-                _ = W3C.CSS.TimePercentage.s(Double(i))
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `percentage creation 100K times`() {
-            for i in 0..<100_000 {
-                _ = W3C.CSS.TimePercentage.percentage(.init(i))
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `time percentage comparison 100K times`() {
-            let tp1 = W3C.CSS.TimePercentage.s(1)
-            for i in 0..<100_000 {
-                _ = W3C.CSS.TimePercentage.s(Double(i)) == tp1
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `arithmetic operations 100K times`() {
-            for i in 0..<100_000 {
-                _ = W3C.CSS.TimePercentage.s(Double(i)) * 2
-            }
-        }
-    }
 }

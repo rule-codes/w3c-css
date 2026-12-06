@@ -1,7 +1,7 @@
 import Testing
 import W3C
-import W3C_CSS_Images
 import W3C_CSS
+import W3C_CSS_Images
 
 @Suite struct `PaintOrder Tests` {
     @Test func `layers keep the order written`() {

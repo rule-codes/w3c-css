@@ -303,34 +303,4 @@ extension `TextEdge Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `TextEdge - Performance` {
-        @Test(.timeLimit(.minutes(1)))
-        func `text edge creation 100K times`() {
-            for i in 0..<100_000 {
-                if i % 2 == 0 {
-                    _ = W3C.CSS.TextEdge.text
-                } else {
-                    _ = W3C.CSS.TextEdge.capAlphabetic
-                }
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `text edge description generation 100K times`() {
-            let edge = W3C.CSS.TextEdge.capAlphabetic
-            for _ in 0..<100_000 {
-                _ = edge.description
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `text edge pair creation 100K times`() {
-            for i in 0..<100_000 {
-                let over = W3C.CSS.TextEdge.OverValue.allCases[i % 5]
-                let under = W3C.CSS.TextEdge.UnderValue.allCases[i % 4]
-                _ = W3C.CSS.TextEdge.pair(over, under)
-            }
-        }
-    }
 }

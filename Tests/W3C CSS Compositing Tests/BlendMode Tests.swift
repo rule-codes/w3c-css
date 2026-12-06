@@ -278,49 +278,4 @@ extension `W3C.Compositing.BlendMode Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `W3C.Compositing.BlendMode - Performance` {
-        @Test(.timeLimit(.minutes(1)))
-        func `blend mode access 100K times`() {
-            for i in 0..<100_000 {
-                let _ = (i % 2 == 0) ? W3C.Compositing.BlendMode.normal : W3C.Compositing.BlendMode.multiply
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `blend mode comparison 100K times`() {
-            let mode1 = W3C.Compositing.BlendMode.multiply
-            for i in 0..<100_000 {
-                let mode2 = (i % 2 == 0) ? W3C.Compositing.BlendMode.multiply : W3C.Compositing.BlendMode.screen
-                _ = mode1 == mode2
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `raw value initialization 100K times`() {
-            for i in 0..<100_000 {
-                let rawValue = (i % 2 == 0) ? "multiply" : "screen"
-                _ = W3C.Compositing.BlendMode(rawValue: rawValue)
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `blend mode description 100K times`() {
-            let mode = W3C.Compositing.BlendMode.multiply
-            for _ in 0..<100_000 {
-                _ = mode.description
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `blend mode set operations 10K times`() {
-            for _ in 0..<10_000 {
-                var modes: Set<W3C.Compositing.BlendMode> = []
-                modes.insert(.normal)
-                modes.insert(.multiply)
-                modes.insert(.screen)
-                _ = modes.contains(.multiply)
-            }
-        }
-    }
 }

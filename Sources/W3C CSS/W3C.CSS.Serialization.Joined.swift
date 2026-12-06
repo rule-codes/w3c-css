@@ -2,7 +2,7 @@ extension W3C.CSS.Serialization {
 
     /// The text of `values`, with `separator` between each two, written into one string and no array.
     @inlinable
-    public static func joined<Values: Sequence>(
+    public static func joined<Values: Swift.Sequence>(
         _ values: Values,
         separator: String,
         _ text: (Values.Element) -> String
@@ -19,7 +19,7 @@ extension W3C.CSS.Serialization {
 
     /// The descriptions of `values`, with `separator` between each two, written into one string and no array.
     @inlinable
-    public static func joined<Values: Sequence>(
+    public static func joined<Values: Swift.Sequence>(
         _ values: Values,
         separator: String
     ) -> String where Values.Element: CustomStringConvertible {

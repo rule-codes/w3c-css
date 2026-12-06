@@ -1,6 +1,6 @@
 import Testing
-import W3C_CSS_Positioning
 import W3C_CSS
+import W3C_CSS_Positioning
 import W3C_CSS_Values
 
 @Suite struct `Anchor Tests` {

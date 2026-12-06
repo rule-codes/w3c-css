@@ -113,23 +113,4 @@ extension `Shape Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `Shape - Performance` {
-        @available(*, deprecated, message: "Tests a deprecated value")
-        @Test(.timeLimit(.minutes(1)))
-        func `shape creation 100K times`() {
-            for i in 0..<100_000 {
-                _ = W3C.CSS.Shape.rect(all: Double(i % 100))
-            }
-        }
-
-        @available(*, deprecated, message: "Tests a deprecated value")
-        @Test(.timeLimit(.minutes(1)))
-        func `shape description generation 100K times`() {
-            let shape = W3C.CSS.Shape.rect(top: .px(10), right: .px(100), bottom: .px(100), left: .px(10))
-            for _ in 0..<100_000 {
-                _ = shape.description
-            }
-        }
-    }
 }

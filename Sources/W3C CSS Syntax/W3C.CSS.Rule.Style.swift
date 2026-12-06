@@ -1,5 +1,5 @@
-public import W3C_CSS_Selectors
 public import W3C_CSS
+public import W3C_CSS_Selectors
 
 extension W3C.CSS.Rule {
     /// A style rule: a selector list, the declarations it applies in the order written, and the rules

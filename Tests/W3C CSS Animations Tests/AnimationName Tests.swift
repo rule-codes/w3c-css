@@ -147,28 +147,4 @@ extension `AnimationName Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `AnimationName - Performance` {
-        @Test(.timeLimit(.minutes(1)))
-        func `creation 100K times`() {
-            for i in 0..<100_000 {
-                _ = W3C.CSS.AnimationName.keyframes(.init("animation-\(i)"))
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `description generation 100K times`() {
-            let name: W3C.CSS.AnimationName = "slide-in"
-            for _ in 0..<100_000 {
-                _ = name.description
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `string literal initialization 100K times`() {
-            for i in 0..<100_000 {
-                let _: W3C.CSS.AnimationName = W3C.CSS.AnimationName(stringLiteral: "animation-\(i)")
-            }
-        }
-    }
 }

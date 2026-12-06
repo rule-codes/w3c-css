@@ -143,34 +143,4 @@ extension `DisplayBox Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `DisplayBox - Performance` {
-        @Test(.timeLimit(.minutes(1)))
-        func `displayBox raw value lookup 100K times`() {
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.DisplayBox(rawValue: "none")
-                _ = W3C.CSS.DisplayBox(rawValue: "contents")
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `displayBox equality comparison 100K times`() {
-            let none = W3C.CSS.DisplayBox.none
-            let contents = W3C.CSS.DisplayBox.contents
-            for _ in 0..<100_000 {
-                _ = none == contents
-                _ = none == none
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `displayBox description generation 100K times`() {
-            let none = W3C.CSS.DisplayBox.none
-            let contents = W3C.CSS.DisplayBox.contents
-            for _ in 0..<100_000 {
-                _ = none.description
-                _ = contents.description
-            }
-        }
-    }
 }

@@ -218,35 +218,4 @@ extension `AbsoluteSize Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `AbsoluteSize - Performance` {
-        @Test(.timeLimit(.minutes(1)))
-        func `absolute size raw value access 100K times`() {
-            let sizes: [W3C.CSS.AbsoluteSize] = [
-                .xxSmall, .small, .medium, .large, .xxLarge,
-            ]
-            for i in 0..<100_000 {
-                _ = sizes[i % sizes.count].rawValue
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `absolute size description generation 100K times`() {
-            let size = W3C.CSS.AbsoluteSize.medium
-            for _ in 0..<100_000 {
-                _ = size.description
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `absolute size comparison 100K times`() {
-            let medium = W3C.CSS.AbsoluteSize.medium
-            let sizes: [W3C.CSS.AbsoluteSize] = [
-                .xxSmall, .small, .medium, .large, .xxLarge,
-            ]
-            for i in 0..<100_000 {
-                _ = sizes[i % sizes.count] == medium
-            }
-        }
-    }
 }

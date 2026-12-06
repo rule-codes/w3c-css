@@ -1,5 +1,5 @@
-import W3C_CSS_Color
 public import W3C_CSS
+import W3C_CSS_Color
 import W3C_CSS_Values
 import W3C_CSS_Variables
 

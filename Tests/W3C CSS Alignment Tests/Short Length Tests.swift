@@ -1,7 +1,7 @@
 import Testing
 import W3C
-import W3C_CSS_Alignment
 import W3C_CSS
+import W3C_CSS_Alignment
 import W3C_CSS_Values
 
 extension W3C.CSS.VerticalAlign {

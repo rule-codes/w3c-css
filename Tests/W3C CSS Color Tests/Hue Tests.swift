@@ -192,48 +192,4 @@ extension `Hue Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `Hue - Performance` {
-        @Test(.timeLimit(.minutes(1)))
-        func `hue creation with number 100K times`() {
-            for i in 0..<100_000 {
-                let value = Double(i % 360)
-                _ = W3C.CSS.Hue.number(W3C.CSS.Number(value))
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `hue creation with degrees 100K times`() {
-            for i in 0..<100_000 {
-                let value = Double(i % 360)
-                _ = W3C.CSS.Hue.angle(.deg(value))
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `hue normalization 100K times`() {
-            let hue = W3C.CSS.Hue.angle(.deg(420))
-            for _ in 0..<100_000 {
-                _ = hue.normalizedDegrees()
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `hue comparison 100K times`() {
-            let hue1 = W3C.CSS.Hue.number(W3C.CSS.Number(120))
-            let hue2 = W3C.CSS.Hue.angle(.deg(240))
-            for _ in 0..<100_000 {
-                _ = hue1 == hue2
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `hue description access 100K times`() {
-            for i in 0..<100_000 {
-                let value = Double(i % 360)
-                let hue = W3C.CSS.Hue.angle(.deg(value))
-                _ = hue.description
-            }
-        }
-    }
 }

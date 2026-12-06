@@ -1,6 +1,6 @@
 import Testing
-import W3C_CSSOM
 import W3C_CSS
+import W3C_CSSOM
 import W3C_CSS_Values
 
 @Suite struct `Percentage Tests` {

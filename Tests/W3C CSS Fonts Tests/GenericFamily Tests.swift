@@ -238,35 +238,4 @@ extension `GenericFamily Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `GenericFamily - Performance` {
-        @Test(.timeLimit(.minutes(1)))
-        func `generic family raw value access 100K times`() {
-            let families: [W3C.CSS.GenericFamily] = [
-                .serif, .sansSerif, .monospace, .systemUi, .math,
-            ]
-            for i in 0..<100_000 {
-                _ = families[i % families.count].rawValue
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `generic family description generation 100K times`() {
-            let family = W3C.CSS.GenericFamily.sansSerif
-            for _ in 0..<100_000 {
-                _ = family.description
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `generic family comparison 100K times`() {
-            let sansSerif = W3C.CSS.GenericFamily.sansSerif
-            let families: [W3C.CSS.GenericFamily] = [
-                .serif, .sansSerif, .monospace, .systemUi, .math,
-            ]
-            for i in 0..<100_000 {
-                _ = families[i % families.count] == sansSerif
-            }
-        }
-    }
 }

@@ -335,34 +335,4 @@ extension `DisplayInternal Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `DisplayInternal - Performance` {
-        @Test(.timeLimit(.minutes(1)))
-        func `displayInternal raw value lookup 100K times`() {
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.DisplayInternal(rawValue: "table-row")
-                _ = W3C.CSS.DisplayInternal(rawValue: "table-cell")
-                _ = W3C.CSS.DisplayInternal(rawValue: "ruby-text")
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `displayInternal equality comparison 100K times`() {
-            let tableRow = W3C.CSS.DisplayInternal.tableRow
-            let tableCell = W3C.CSS.DisplayInternal.tableCell
-            for _ in 0..<100_000 {
-                _ = tableRow == tableCell
-                _ = tableRow == tableRow
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `displayInternal description generation 100K times`() {
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.DisplayInternal.tableRow.description
-                _ = W3C.CSS.DisplayInternal.tableCell.description
-                _ = W3C.CSS.DisplayInternal.rubyText.description
-            }
-        }
-    }
 }

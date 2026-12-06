@@ -1,6 +1,6 @@
 import Testing
-import W3C_CSS_Containment
 import W3C_CSS
+import W3C_CSS_Containment
 import W3C_CSS_Syntax
 import W3C_CSS_Values
 

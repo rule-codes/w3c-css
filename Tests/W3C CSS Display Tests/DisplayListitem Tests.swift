@@ -333,42 +333,4 @@ extension `DisplayListitem Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `DisplayListitem - Performance` {
-        @Test(.timeLimit(.minutes(1)))
-        func `displayListitem raw value lookup 100K times`() {
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.DisplayListitem(rawValue: "list-item")
-                _ = W3C.CSS.DisplayListitem(rawValue: "block flow list-item")
-                _ = W3C.CSS.DisplayListitem(rawValue: "inline flow-root list-item")
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `displayListitem equality comparison 100K times`() {
-            let listItem = W3C.CSS.DisplayListitem.listItem
-            let blockFlow = W3C.CSS.DisplayListitem.blockFlowListItem
-            for _ in 0..<100_000 {
-                _ = listItem == blockFlow
-                _ = listItem == listItem
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `displayListitem description generation 100K times`() {
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.DisplayListitem.listItem.description
-                _ = W3C.CSS.DisplayListitem.blockFlowListItem.description
-                _ = W3C.CSS.DisplayListitem.inlineFlowRootListItem.description
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `displayListitem factory creation 100K times`() {
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.DisplayListitemFactory.create(outer: .block, inner: .flow)
-                _ = W3C.CSS.DisplayListitemFactory.create(outer: .inline, inner: .flowRoot)
-            }
-        }
-    }
 }

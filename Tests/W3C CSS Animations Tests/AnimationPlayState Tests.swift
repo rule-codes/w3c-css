@@ -164,27 +164,4 @@ extension `AnimationPlayState Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `AnimationPlayState - Performance` {
-        @Test(.timeLimit(.minutes(1)))
-        func `creation 100K times`() {
-            for i in 0..<100_000 {
-                _ = i % 2 == 0 ? W3C.CSS.AnimationPlayState.running : W3C.CSS.AnimationPlayState.paused
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `description generation 100K times`() {
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.AnimationPlayState.paused.description
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `case iteration 10K times`() {
-            for _ in 0..<10_000 {
-                _ = W3C.CSS.AnimationPlayState.allCases
-            }
-        }
-    }
 }

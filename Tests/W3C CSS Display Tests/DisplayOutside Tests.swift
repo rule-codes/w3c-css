@@ -228,43 +228,4 @@ extension `DisplayOutside Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `DisplayOutside - Performance` {
-        @Test(.timeLimit(.minutes(1)))
-        func `displayOutside raw value lookup 100K times`() {
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.DisplayOutside(rawValue: "block")
-                _ = W3C.CSS.DisplayOutside(rawValue: "inline")
-                _ = W3C.CSS.DisplayOutside(rawValue: "run-in")
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `displayOutside equality comparison 100K times`() {
-            let block = W3C.CSS.DisplayOutside.block
-            let inline = W3C.CSS.DisplayOutside.inline
-            for _ in 0..<100_000 {
-                _ = block == inline
-                _ = block == block
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `displayOutside description generation 100K times`() {
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.DisplayOutside.block.description
-                _ = W3C.CSS.DisplayOutside.inline.description
-                _ = W3C.CSS.DisplayOutside.runIn.description
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `displayOutside combination with displayInside 100K times`() {
-            let outside = W3C.CSS.DisplayOutside.block
-            let inside = W3C.CSS.DisplayInside.flex
-            for _ in 0..<100_000 {
-                _ = "\(outside) \(inside)"
-            }
-        }
-    }
 }

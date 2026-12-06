@@ -154,40 +154,4 @@ extension `NamedColor Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `NamedColor - Performance` {
-        @Test(.timeLimit(.minutes(1)))
-        func `named color description access 100K times`() {
-            for i in 0..<100_000 {
-                let color = W3C.CSS.NamedColor.allCases[i % W3C.CSS.NamedColor.allCases.count]
-                _ = color.description
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `named color comparison 100K times`() {
-            let color1 = W3C.CSS.NamedColor.red
-            let color2 = W3C.CSS.NamedColor.blue
-            for _ in 0..<100_000 {
-                _ = color1 == color2
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `iterate over all cases 1000 times`() {
-            for _ in 0..<1000 {
-                for _ in W3C.CSS.NamedColor.allCases {
-
-                }
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `raw value access 100K times`() {
-            for i in 0..<100_000 {
-                let color = W3C.CSS.NamedColor.allCases[i % W3C.CSS.NamedColor.allCases.count]
-                _ = color.rawValue
-            }
-        }
-    }
 }

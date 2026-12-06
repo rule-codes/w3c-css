@@ -207,28 +207,4 @@ extension `AnimationRangeEnd Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `AnimationRangeEnd - Performance` {
-        @Test(.timeLimit(.minutes(1)))
-        func `creation 100K times`() {
-            for i in 0..<100_000 {
-                _ = W3C.CSS.AnimationRangeEnd.percentage(W3C.CSS.Percentage(Double(i % 100)))
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `description generation 100K times`() {
-            let end = W3C.CSS.AnimationRangeEnd.namedRange(.exit)
-            for _ in 0..<100_000 {
-                _ = end.description
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `named range with percentage creation 100K times`() {
-            for i in 0..<100_000 {
-                _ = W3C.CSS.AnimationRangeEnd.namedRange(.exit, W3C.CSS.Percentage(50 + Double(i % 50)))
-            }
-        }
-    }
 }

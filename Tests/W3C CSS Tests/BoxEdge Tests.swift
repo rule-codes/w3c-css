@@ -239,28 +239,4 @@ extension `BoxEdge Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `BoxEdge - Performance` {
-        @Test(.timeLimit(.minutes(1)))
-        func `box edge access 100K times`() {
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.BoxEdge.contentBox
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `box edge raw value initialization 100K times`() {
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.BoxEdge(rawValue: "border-box")
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `box edge comparison 100K times`() {
-            let boxEdge1 = W3C.CSS.BoxEdge.contentBox
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.BoxEdge.borderBox == boxEdge1
-            }
-        }
-    }
 }

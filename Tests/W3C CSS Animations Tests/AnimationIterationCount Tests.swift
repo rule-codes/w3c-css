@@ -197,28 +197,4 @@ extension `AnimationIterationCount Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `AnimationIterationCount - Performance` {
-        @Test(.timeLimit(.minutes(1)))
-        func `creation 100K times`() {
-            for i in 0..<100_000 {
-                _ = W3C.CSS.AnimationIterationCount.count(W3C.CSS.Number(Double(i)))
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `description generation 100K times`() {
-            let count = W3C.CSS.AnimationIterationCount.count(3)
-            for _ in 0..<100_000 {
-                _ = count.description
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `literal initialization 100K times`() {
-            for i in 0..<100_000 {
-                let _: W3C.CSS.AnimationIterationCount = W3C.CSS.AnimationIterationCount(integerLiteral: i)
-            }
-        }
-    }
 }

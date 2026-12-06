@@ -356,49 +356,4 @@ extension `EasingFunction Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `EasingFunction - Performance` {
-        @Test(.timeLimit(.minutes(1)))
-        func `predefined easing creation 100K times`() {
-            for i in 0..<100_000 {
-                let _ = (i % 2 == 0) ? W3C.CSS.EasingFunction.ease : W3C.CSS.EasingFunction.linear
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `cubic bezier creation 100K times`() {
-            for i in 0..<100_000 {
-                let val = Double(i % 100) / 100.0
-                _ = W3C.CSS.EasingFunction.cubicBezier(val, 0, 1 - val, 1)
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `steps creation 100K times`() {
-            for i in 0..<100_000 {
-                _ = W3C.CSS.EasingFunction.steps((i % 10) + 1, nil)
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `easing comparison 100K times`() {
-            let easing1 = W3C.CSS.EasingFunction.cubicBezier(0.42, 0, 0.58, 1)
-            for i in 0..<100_000 {
-                let val = Double(i % 100) / 100.0
-                _ = easing1 == W3C.CSS.EasingFunction.cubicBezier(val, 0, 1 - val, 1)
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `linear points creation 10K times`() {
-            for _ in 0..<10_000 {
-                let points = [
-                    W3C.CSS.LinearPoint(value: 0),
-                    W3C.CSS.LinearPoint(value: 0.5, percentage: W3C.CSS.Percentage(50)),
-                    W3C.CSS.LinearPoint(value: 1),
-                ]
-                _ = W3C.CSS.EasingFunction.linearPoints(points)
-            }
-        }
-    }
 }

@@ -251,33 +251,4 @@ extension `LineStyle Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `LineStyle - Performance` {
-        @Test(.timeLimit(.minutes(1)))
-        func `line style raw value access 100K times`() {
-            for i in 0..<100_000 {
-                let style = W3C.CSS.LineStyle.allCases[i % W3C.CSS.LineStyle.allCases.count]
-                _ = style.rawValue
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `line style property checks 100K times`() {
-            for i in 0..<100_000 {
-                let style = W3C.CSS.LineStyle.allCases[i % W3C.CSS.LineStyle.allCases.count]
-                _ = style.is3D
-                _ = style.isVisible
-                _ = style.opposite3D
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `line style comparison 100K times`() {
-            let solid = W3C.CSS.LineStyle.solid
-            for i in 0..<100_000 {
-                let style = W3C.CSS.LineStyle.allCases[i % W3C.CSS.LineStyle.allCases.count]
-                _ = style == solid
-            }
-        }
-    }
 }

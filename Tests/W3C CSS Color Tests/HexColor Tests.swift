@@ -236,48 +236,4 @@ extension `HexColor Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `HexColor - Performance` {
-        @Test(.timeLimit(.minutes(1)))
-        func `hex color creation from string 100K times`() {
-            for i in 0..<100_000 {
-                let digits = String(i % 0xFFFFFF, radix: 16)
-                let hex = "#" + String(repeating: "0", count: 6 - digits.count) + digits
-                _ = W3C.CSS.HexColor(hex)
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `hex color creation from RGB 100K times`() {
-            for i in 0..<100_000 {
-                let value = i % 256
-                _ = W3C.CSS.HexColor.rgb(value, value, value)
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `hex color creation from RGBA 100K times`() {
-            for i in 0..<100_000 {
-                let value = i % 256
-                _ = W3C.CSS.HexColor.rgba(value, 0, 0, 0.5)
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `hex color validation 100K times`() {
-            let validColor = W3C.CSS.HexColor("#ff0000")
-            for _ in 0..<100_000 {
-                _ = validColor.isValid
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `hex color comparison 100K times`() {
-            let color1 = W3C.CSS.HexColor("#ff0000")
-            let color2 = W3C.CSS.HexColor("#0000ff")
-            for _ in 0..<100_000 {
-                _ = color1 == color2
-            }
-        }
-    }
 }

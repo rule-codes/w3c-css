@@ -1,5 +1,5 @@
-public import W3C_CSS_Selectors
 public import W3C_CSS
+public import W3C_CSS_Selectors
 import W3C_CSS_Syntax
 
 extension W3C.CSS.Supports {

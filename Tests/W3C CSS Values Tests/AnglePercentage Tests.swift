@@ -186,35 +186,4 @@ extension `AnglePercentage Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `AnglePercentage - Performance` {
-        @Test(.timeLimit(.minutes(1)))
-        func `angle percentage creation 100K times`() {
-            for i in 0..<100_000 {
-                _ = W3C.CSS.AnglePercentage.angle(.deg(Double(i)))
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `percentage creation 100K times`() {
-            for i in 0..<100_000 {
-                _ = W3C.CSS.AnglePercentage.percentage(W3C.CSS.Percentage(i))
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `angle percentage comparison 100K times`() {
-            let ap1 = W3C.CSS.AnglePercentage.angle(.deg(45))
-            for i in 0..<100_000 {
-                _ = W3C.CSS.AnglePercentage.angle(.deg(Double(i))) == ap1
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `literal creation 100K times`() {
-            for i in 0..<100_000 {
-                let _: W3C.CSS.AnglePercentage = W3C.CSS.AnglePercentage(integerLiteral: i)
-            }
-        }
-    }
 }

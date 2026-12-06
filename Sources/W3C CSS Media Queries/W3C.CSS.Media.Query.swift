@@ -20,8 +20,8 @@ extension W3C.CSS.Media.Query: CustomStringConvertible {
         case .type(.all, nil, let condition?):
             return condition.description
 
-        case .type(let mediaType, let modifier, let condition):
-            let head = (modifier.map { modifier in modifier.rawValue + " " } ?? "") + mediaType.rawValue
+        case .type(let category, let modifier, let condition):
+            let head = (modifier.map { modifier in modifier.rawValue + " " } ?? "") + category.rawValue
             return head + (condition.map { " and " + $0.withoutOr } ?? "")
         }
     }

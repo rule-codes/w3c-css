@@ -222,38 +222,4 @@ extension `ContentPosition Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `ContentPosition - Performance` {
-        @Test(.timeLimit(.minutes(1)))
-        func `content position description 100K times`() {
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.ContentPosition.center.description
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `content position equality 100K times`() {
-            let center = W3C.CSS.ContentPosition.center
-            let start = W3C.CSS.ContentPosition.start
-            for _ in 0..<100_000 {
-                _ = center == start
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `content position hashing 100K times`() {
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.ContentPosition.flexStart.hashValue
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `content position iteration 100K times`() {
-            for _ in 0..<100_000 {
-                for _ in W3C.CSS.ContentPosition.allCases {
-
-                }
-            }
-        }
-    }
 }

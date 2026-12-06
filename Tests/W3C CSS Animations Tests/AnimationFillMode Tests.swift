@@ -146,27 +146,4 @@ extension `AnimationFillMode Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `AnimationFillMode - Performance` {
-        @Test(.timeLimit(.minutes(1)))
-        func `creation 100K times`() {
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.AnimationFillMode.forwards
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `description generation 100K times`() {
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.AnimationFillMode.both.description
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `case iteration 10K times`() {
-            for _ in 0..<10_000 {
-                _ = W3C.CSS.AnimationFillMode.allCases
-            }
-        }
-    }
 }

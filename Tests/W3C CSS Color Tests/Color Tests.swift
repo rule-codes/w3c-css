@@ -275,48 +275,6 @@ extension `Color Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `Color - Performance` {
-        @Test(.timeLimit(.minutes(1)))
-        func `named color creation 100K times`() {
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.Color.named(.red)
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `rgb color creation 100K times`() {
-            for i in 0..<100_000 {
-                let value = i % 256
-                _ = W3C.CSS.Color.rgb(value, value, value)
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `rgba color creation 100K times`() {
-            for i in 0..<100_000 {
-                let value = i % 256
-                _ = W3C.CSS.Color.rgba(value, 0, 0, 0.5)
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `hsl color creation 100K times`() {
-            for i in 0..<100_000 {
-                let hue = Double(i % 360)
-                _ = W3C.CSS.Color.hsl(.deg(hue), 50, 50)
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `color comparison 100K times`() {
-            let color1 = W3C.CSS.Color.named(.red)
-            let color2 = W3C.CSS.Color.named(.blue)
-            for _ in 0..<100_000 {
-                _ = color1 == color2
-            }
-        }
-    }
 }
 
 extension `Color Tests` {

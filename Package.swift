@@ -15,6 +15,7 @@ let package = Package(
 
         .library(name: "W3C CSS", targets: ["W3C CSS"]),
         .library(name: "W3C CSS Values", targets: ["W3C CSS Values"]),
+        .library(name: "W3C CSS IEC 61966", targets: ["W3C CSS IEC 61966"]),
         .library(name: "W3C CSS Color", targets: ["W3C CSS Color"]),
         .library(name: "W3C CSS Syntax", targets: ["W3C CSS Syntax"]),
         .library(name: "W3C CSS Cascade", targets: ["W3C CSS Cascade"]),
@@ -61,6 +62,9 @@ let package = Package(
 
         .library(name: "W3C CSS Visual", targets: ["W3C CSS Visual"]),
     ],
+    traits: [
+        .trait(name: "IEC61966", description: "The sRGB values of the named colors, from IEC 61966-2-1")
+    ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/w3c", branch: "main"),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
@@ -77,18 +81,15 @@ let package = Package(
             branch: "main",
             traits: ["Affine"]
         ),
-        .package(url: "https://github.com/rule-codes/ieee-754", branch: "main"),
         .package(url: "https://github.com/rule-codes/iec-61966", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/ascii",
             branch: "main"
         ),
-        .package(url: "https://github.com/rule-codes/ietf-rfc-4648", branch: "main"),
         .package(url: "https://github.com/rule-codes/binary", branch: "main", traits: ["Serializer"]),
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
         .package(url: "https://github.com/rule-codes/linear", branch: "main"),
         .package(url: "https://github.com/rule-codes/numeric", branch: "main"),
-        .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
         .package(url: "https://github.com/rule-codes/benchmark", branch: "main"),
         .package(url: "https://github.com/rule-codes/apple-darwin", branch: "main"),
         .package(url: "https://github.com/rule-codes/linux-kernel", branch: "main"),
@@ -108,6 +109,8 @@ let package = Package(
                 .product(name: "Geometry", package: "geometry"),
                 .product(name: "Linear", package: "linear"),
                 .product(name: "Numeric", package: "numeric"),
+                .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "Ordinal", package: "ordinal"),
             ]
         ),
 
@@ -116,9 +119,15 @@ let package = Package(
             dependencies: [
                 .target(name: "W3C CSS"),
                 .target(name: "W3C CSS Variables"),
-                .product(name: "IEEE 754", package: "ieee-754"),
+            ]
+        ),
+
+        .target(
+            name: "W3C CSS IEC 61966",
+            dependencies: [
+                .target(name: "W3C CSS"),
+                .target(name: "W3C CSS Values"),
                 .product(name: "IEC 61966", package: "iec-61966"),
-                .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
             ]
         ),
 
@@ -159,7 +168,7 @@ let package = Package(
 
         .target(
             name: "W3C CSS Grid",
-            dependencies: [.target(name: "W3C CSS"), .target(name: "W3C CSS Values"), .product(name: "Cardinal", package: "cardinal")]
+            dependencies: [.target(name: "W3C CSS"), .target(name: "W3C CSS Values")]
         ),
 
         .target(
@@ -174,7 +183,6 @@ let package = Package(
                 .target(name: "W3C CSS Values"),
                 .target(name: "W3C CSS Color"),
                 .target(name: "W3C CSS Backgrounds"),
-                .product(name: "Cardinal", package: "cardinal"),
             ]
         ),
 
@@ -185,7 +193,7 @@ let package = Package(
 
         .target(
             name: "W3C CSS Text",
-            dependencies: [.target(name: "W3C CSS"), .target(name: "W3C CSS Values"), .target(name: "W3C CSS Color"), .product(name: "Cardinal", package: "cardinal")]
+            dependencies: [.target(name: "W3C CSS"), .target(name: "W3C CSS Values"), .target(name: "W3C CSS Color")]
         ),
 
         .target(
@@ -196,7 +204,6 @@ let package = Package(
                 .target(name: "W3C CSS Values"),
                 .target(name: "W3C CSS Syntax"),
                 .target(name: "W3C CSS Text"),
-                .product(name: "Ordinal", package: "ordinal"),
             ]
         ),
 
@@ -250,7 +257,6 @@ let package = Package(
                 .target(name: "W3C CSS Easing"),
                 .target(name: "W3C CSS Masking"),
                 .target(name: "W3C CSS Positioning"),
-                .product(name: "Cardinal", package: "cardinal"),
             ]
         ),
 
@@ -258,8 +264,6 @@ let package = Package(
             name: "W3C CSS Transitions",
             dependencies: [
                 .target(name: "W3C CSS"), .target(name: "W3C CSS Values"), .target(name: "W3C CSS Easing"), .target(name: "W3C CSS Color"), .target(name: "W3C CSS Syntax"),
-                .product(name: "Standard Library Extensions", package: "standard-library-extensions"),
-                .product(name: "Cardinal", package: "cardinal"),
             ]
         ),
 
@@ -315,12 +319,12 @@ let package = Package(
 
         .target(
             name: "W3C CSS Counter Styles",
-            dependencies: [.target(name: "W3C CSS"), .target(name: "W3C CSS Syntax"), .product(name: "Cardinal", package: "cardinal")]
+            dependencies: [.target(name: "W3C CSS"), .target(name: "W3C CSS Syntax")]
         ),
 
         .target(
             name: "W3C CSS Paged",
-            dependencies: [.target(name: "W3C CSS"), .target(name: "W3C CSS Values"), .target(name: "W3C CSS Syntax"), .product(name: "Cardinal", package: "cardinal")]
+            dependencies: [.target(name: "W3C CSS"), .target(name: "W3C CSS Values"), .target(name: "W3C CSS Syntax")]
         ),
 
         .target(
@@ -433,7 +437,6 @@ let package = Package(
             dependencies: [
                 .target(name: "W3C CSS Fonts"),
                 .target(name: "W3C CSS"),
-                .product(name: "Ordinal", package: "ordinal"),
             ]
         ),
         .testTarget(

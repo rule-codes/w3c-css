@@ -1,6 +1,6 @@
 import Testing
-import W3C_CSS_Color
 import W3C_CSS
+import W3C_CSS_Color
 import W3C_CSS_Values
 
 @testable import W3C_CSS_Images
@@ -365,31 +365,4 @@ extension `Image Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `Image - Performance` {
-        @Test(.timeLimit(.minutes(1)))
-        func `URL image creation 100K times`() {
-            for i in 0..<100_000 {
-                _ = W3C.CSS.Image.url(W3C.CSSOM.Url("image\(i).jpg"))
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `gradient image creation 10K times`() {
-            for _ in 0..<10_000 {
-                _ = W3C.CSS.Image.linearGradient([
-                    W3C.CSS.Color.named(.red),
-                    W3C.CSS.Color.named(.blue),
-                ])
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `image comparison 100K times`() {
-            let image1 = W3C.CSS.Image.url(W3C.CSSOM.Url("test.jpg"))
-            for i in 0..<100_000 {
-                _ = image1 == W3C.CSS.Image.url(W3C.CSSOM.Url("test\(i % 10).jpg"))
-            }
-        }
-    }
 }

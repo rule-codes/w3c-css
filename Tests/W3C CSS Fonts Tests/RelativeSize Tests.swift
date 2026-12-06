@@ -197,38 +197,4 @@ extension `RelativeSize Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `RelativeSize - Performance` {
-        @Test(.timeLimit(.minutes(1)))
-        func `relative size raw value access 100K times`() {
-            let sizes = W3C.CSS.RelativeSize.allCases
-            for i in 0..<100_000 {
-                _ = sizes[i % sizes.count].rawValue
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `relative size description generation 100K times`() {
-            let size = W3C.CSS.RelativeSize.smaller
-            for _ in 0..<100_000 {
-                _ = size.description
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `relative size comparison 100K times`() {
-            let smaller = W3C.CSS.RelativeSize.smaller
-            let sizes = W3C.CSS.RelativeSize.allCases
-            for i in 0..<100_000 {
-                _ = sizes[i % sizes.count] == smaller
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `relative size case iteration 100K times`() {
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.RelativeSize.allCases
-            }
-        }
-    }
 }

@@ -1,7 +1,7 @@
 import Testing
+import W3C_CSS
 import W3C_CSS_Images
 import W3C_CSS_Masking
-import W3C_CSS
 import W3C_CSS_Values
 import W3C_CSS_Variables
 

@@ -1,6 +1,6 @@
 import Testing
-import W3C_CSS_Box_Model
 import W3C_CSS
+import W3C_CSS_Box_Model
 
 extension W3C.CSS.MaxHeight {
     @Suite struct Naming {

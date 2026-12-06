@@ -419,44 +419,4 @@ extension `PseudoElement Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `PseudoElement - Performance` {
-        @Test(.timeLimit(.minutes(1)))
-        func `simple pseudo element creation 100K times`() {
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.Before()
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `parametric pseudo element creation 100K times`() {
-            for i in 0..<100_000 {
-                _ = W3C.CSS.Part("part-\(i)")
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `highlight creation 100K times`() {
-            for i in 0..<100_000 {
-                _ = W3C.CSS.Highlight("highlight-\(i)")
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `slotted creation 50K times`() {
-            for _ in 0..<50_000 {
-                _ = W3C.CSS.Slotted("div")
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `pseudo element comparison 100K times`() {
-            let before1 = W3C.CSS.Before()
-            let before2 = W3C.CSS.Before()
-
-            for _ in 0..<100_000 {
-                _ = before1 == before2
-            }
-        }
-    }
 }

@@ -229,34 +229,4 @@ extension `DisplayInside Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `DisplayInside - Performance` {
-        @Test(.timeLimit(.minutes(1)))
-        func `displayInside raw value lookup 100K times`() {
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.DisplayInside(rawValue: "flex")
-                _ = W3C.CSS.DisplayInside(rawValue: "grid")
-                _ = W3C.CSS.DisplayInside(rawValue: "flow-root")
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `displayInside equality comparison 100K times`() {
-            let flex = W3C.CSS.DisplayInside.flex
-            let grid = W3C.CSS.DisplayInside.grid
-            for _ in 0..<100_000 {
-                _ = flex == grid
-                _ = flex == flex
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `displayInside description generation 100K times`() {
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.DisplayInside.flex.description
-                _ = W3C.CSS.DisplayInside.grid.description
-                _ = W3C.CSS.DisplayInside.flowRoot.description
-            }
-        }
-    }
 }

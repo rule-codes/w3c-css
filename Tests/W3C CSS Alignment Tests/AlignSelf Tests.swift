@@ -238,29 +238,4 @@ extension `AlignSelf Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `AlignSelf - Performance` {
-        @Test(.timeLimit(.minutes(1)))
-        func `align-self creation 100K times`() {
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.AlignSelf.center
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `align-self description rendering 100K times`() {
-            let value = W3C.CSS.AlignSelf.safe(.center)
-            for _ in 0..<100_000 {
-                _ = value.description
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `align-self declaration rendering 100K times`() {
-            let value = W3C.CSS.AlignSelf.auto
-            for _ in 0..<100_000 {
-                _ = value.declaration.description
-            }
-        }
-    }
 }

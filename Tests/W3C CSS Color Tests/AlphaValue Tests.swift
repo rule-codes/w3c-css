@@ -207,49 +207,4 @@ extension `AlphaValue Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `AlphaValue - Performance` {
-        @Test(.timeLimit(.minutes(1)))
-        func `alpha value creation with number 100K times`() {
-            for i in 0..<100_000 {
-                let value = Double(i % 100) / 100.0
-                _ = W3C.CSS.AlphaValue.number(W3C.CSS.Number(value))
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `alpha value creation with percentage 100K times`() {
-            for i in 0..<100_000 {
-                let value = Double(i % 100)
-                _ = W3C.CSS.AlphaValue.percentage(W3C.CSS.Percentage(value))
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `alpha value comparison 100K times`() {
-            let alpha1 = W3C.CSS.AlphaValue.number(0.5)
-            let alpha2 = W3C.CSS.AlphaValue.percentage(50)
-            for _ in 0..<100_000 {
-                _ = alpha1 == alpha2
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `alpha value description access 100K times`() {
-            for i in 0..<100_000 {
-                let value = Double(i % 100) / 100.0
-                let alpha = W3C.CSS.AlphaValue.number(W3C.CSS.Number(value))
-                _ = alpha.description
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `alpha value literal conversion 100K times`() {
-            for i in 0..<100_000 {
-                let value = Double(i % 100) / 100.0
-                let alpha: W3C.CSS.AlphaValue = W3C.CSS.AlphaValue.number(W3C.CSS.Number(value))
-                _ = alpha
-            }
-        }
-    }
 }

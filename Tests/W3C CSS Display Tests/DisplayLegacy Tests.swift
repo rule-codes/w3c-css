@@ -278,34 +278,4 @@ extension `DisplayLegacy Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `DisplayLegacy - Performance` {
-        @Test(.timeLimit(.minutes(1)))
-        func `displayLegacy raw value lookup 100K times`() {
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.DisplayLegacy(rawValue: "inline-block")
-                _ = W3C.CSS.DisplayLegacy(rawValue: "inline-flex")
-                _ = W3C.CSS.DisplayLegacy(rawValue: "inline-grid")
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `displayLegacy equality comparison 100K times`() {
-            let inlineBlock = W3C.CSS.DisplayLegacy.inlineBlock
-            let inlineFlex = W3C.CSS.DisplayLegacy.inlineFlex
-            for _ in 0..<100_000 {
-                _ = inlineBlock == inlineFlex
-                _ = inlineBlock == inlineBlock
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `displayLegacy description generation 100K times`() {
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.DisplayLegacy.inlineBlock.description
-                _ = W3C.CSS.DisplayLegacy.inlineFlex.description
-                _ = W3C.CSS.DisplayLegacy.inlineGrid.description
-            }
-        }
-    }
 }

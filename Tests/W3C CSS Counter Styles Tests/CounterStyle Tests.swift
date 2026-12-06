@@ -1,6 +1,6 @@
 import Testing
-import W3C_CSS_Counter_Styles
 import W3C_CSS
+import W3C_CSS_Counter_Styles
 import W3C_CSS_Syntax
 
 @Suite struct `CounterStyle Tests` {

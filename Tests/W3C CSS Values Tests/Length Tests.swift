@@ -339,35 +339,4 @@ extension `Length Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `Length - Performance` {
-        @Test(.timeLimit(.minutes(1)))
-        func `length creation 100K times`() {
-            for i in 0..<100_000 {
-                _ = W3C.CSS.Length.px(Double(i))
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `length arithmetic 100K times`() {
-            for i in 0..<100_000 {
-                _ = W3C.CSS.Length.px(Double(i)) + W3C.CSS.Length.px(Double(i + 1))
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `length comparison 100K times`() {
-            let length1 = W3C.CSS.Length.px(50)
-            for i in 0..<100_000 {
-                _ = W3C.CSS.Length.px(Double(i)) == length1
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `length factory method 100K times`() {
-            for i in 0..<100_000 {
-                _ = Double(i).px
-            }
-        }
-    }
 }

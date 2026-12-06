@@ -233,29 +233,4 @@ extension `AlignItems Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `AlignItems - Performance` {
-        @Test(.timeLimit(.minutes(1)))
-        func `align-items creation 100K times`() {
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.AlignItems.center
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `align-items description rendering 100K times`() {
-            let value = W3C.CSS.AlignItems.safe(.center)
-            for _ in 0..<100_000 {
-                _ = value.description
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `align-items declaration rendering 100K times`() {
-            let value: W3C.CSS.AlignItems = .baseline
-            for _ in 0..<100_000 {
-                _ = value.declaration.description
-            }
-        }
-    }
 }

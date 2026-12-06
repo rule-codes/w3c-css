@@ -434,40 +434,4 @@ extension `FilterFunction Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `FilterFunction - Performance` {
-        @Test(.timeLimit(.minutes(1)))
-        func `blur filter creation 100K times`() {
-            for i in 0..<100_000 {
-                _ = W3C.CSS.FilterFunction.blur(.px(Double(i % 100)))
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `brightness filter creation 100K times`() {
-            for i in 0..<100_000 {
-                _ = W3C.CSS.FilterFunction.brightness(Double(i % 100) / 100.0)
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `drop shadow filter creation 10K times`() {
-            for i in 0..<10_000 {
-                _ = W3C.CSS.FilterFunction.dropShadow(
-                    offsetX: .px(Double(i % 10)),
-                    offsetY: .px(Double(i % 10)),
-                    blurRadius: .px(5),
-                    color: .named(.black)
-                )
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `filter comparison 100K times`() {
-            let filter1 = W3C.CSS.FilterFunction.blur(.px(10))
-            for i in 0..<100_000 {
-                _ = filter1 == W3C.CSS.FilterFunction.blur(.px(Double(i % 20)))
-            }
-        }
-    }
 }

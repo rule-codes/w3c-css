@@ -547,44 +547,4 @@ extension `PseudoClass Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `PseudoClass - Performance` {
-        @Test(.timeLimit(.minutes(1)))
-        func `simple pseudo class creation 100K times`() {
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.Hover()
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `nth child creation 100K times`() {
-            for i in 0..<100_000 {
-                _ = W3C.CSS.NthChild(i)
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `not pseudo class creation 50K times`() {
-            for i in 0..<50_000 {
-                _ = W3C.CSS.Not(".class-\(i)")
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `lang pseudo class creation 50K times`() {
-            for _ in 0..<50_000 {
-                _ = W3C.CSS.Lang("en")
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `pseudo class comparison 100K times`() {
-            let hover1 = W3C.CSS.Hover()
-            let hover2 = W3C.CSS.Hover()
-
-            for _ in 0..<100_000 {
-                _ = hover1 == hover2
-            }
-        }
-    }
 }

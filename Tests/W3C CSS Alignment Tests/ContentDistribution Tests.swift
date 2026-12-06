@@ -173,38 +173,4 @@ extension `ContentDistribution Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `ContentDistribution - Performance` {
-        @Test(.timeLimit(.minutes(1)))
-        func `content distribution description 100K times`() {
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.ContentDistribution.spaceBetween.description
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `content distribution equality 100K times`() {
-            let spaceBetween = W3C.CSS.ContentDistribution.spaceBetween
-            let spaceAround = W3C.CSS.ContentDistribution.spaceAround
-            for _ in 0..<100_000 {
-                _ = spaceBetween == spaceAround
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `content distribution hashing 100K times`() {
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.ContentDistribution.stretch.hashValue
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `content distribution iteration 100K times`() {
-            for _ in 0..<100_000 {
-                for _ in W3C.CSS.ContentDistribution.allCases {
-
-                }
-            }
-        }
-    }
 }

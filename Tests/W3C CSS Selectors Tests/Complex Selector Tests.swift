@@ -1,6 +1,6 @@
 import Testing
-import W3C_CSS_Selectors
 import W3C_CSS
+import W3C_CSS_Selectors
 
 extension W3C.CSS.Selector {
     @Suite struct Combining {

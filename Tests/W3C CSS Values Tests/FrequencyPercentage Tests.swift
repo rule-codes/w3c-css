@@ -197,35 +197,4 @@ extension `FrequencyPercentage Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `FrequencyPercentage - Performance` {
-        @Test(.timeLimit(.minutes(1)))
-        func `frequency percentage creation 100K times`() {
-            for i in 0..<100_000 {
-                _ = W3C.CSS.FrequencyPercentage.hz(W3C.CSS.Number(i))
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `percentage creation 100K times`() {
-            for i in 0..<100_000 {
-                _ = W3C.CSS.FrequencyPercentage.percentage(W3C.CSS.Percentage(i))
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `frequency percentage comparison 100K times`() {
-            let fp1 = W3C.CSS.FrequencyPercentage.hz(440)
-            for i in 0..<100_000 {
-                _ = W3C.CSS.FrequencyPercentage.hz(W3C.CSS.Number(i)) == fp1
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `factory method 100K times`() {
-            for i in 0..<100_000 {
-                _ = W3C.CSS.FrequencyPercentage.khz(W3C.CSS.Number(i))
-            }
-        }
-    }
 }

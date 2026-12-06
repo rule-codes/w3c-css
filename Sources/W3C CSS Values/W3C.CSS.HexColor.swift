@@ -1,5 +1,4 @@
-import IEEE_754
-import IETF_RFC_4648
+import ASCII
 public import W3C
 public import W3C_CSS
 
@@ -22,31 +21,26 @@ extension W3C.CSS {
 extension W3C.CSS.HexColor {
 
     public static func rgb(_ red: some BinaryInteger, _ green: some BinaryInteger, _ blue: some BinaryInteger) -> W3C.CSS.HexColor {
-        let bytes: [Byte] = [
-            Byte(UInt8(clamping: red)),
-            Byte(UInt8(clamping: green)),
-            Byte(UInt8(clamping: blue)),
-        ]
-        let hexBytes: [ASCII.Code] = IETF.RFC.`4648`.Base16.encode(bytes, case: .upper)
-        let hexString = "#" + String(decoding: hexBytes.map({ $0.underlying }), as: UTF8.self)
-        return W3C.CSS.HexColor(hexString)
+        var text = "#"
+        append(UInt8(clamping: red), to: &text)
+        append(UInt8(clamping: green), to: &text)
+        append(UInt8(clamping: blue), to: &text)
+        return W3C.CSS.HexColor(text)
     }
 
     public static func rgba(_ red: some BinaryInteger, _ green: some BinaryInteger, _ blue: some BinaryInteger, _ alpha: Double) -> W3C.CSS.HexColor {
+        var text = "#"
+        append(UInt8(clamping: red), to: &text)
+        append(UInt8(clamping: green), to: &text)
+        append(UInt8(clamping: blue), to: &text)
+        append(UInt8((Swift.min(Swift.max(0.0, alpha), 1.0) * 255).rounded()), to: &text)
+        return W3C.CSS.HexColor(text)
+    }
 
-        let alphaInt = Int(
-            (Swift.min(Swift.max(0.0, alpha), 1.0) * 255).rounded()
-        )
-
-        let bytes: [Byte] = [
-            Byte(UInt8(clamping: red)),
-            Byte(UInt8(clamping: green)),
-            Byte(UInt8(clamping: blue)),
-            Byte(UInt8(alphaInt)),
-        ]
-        let hexBytes: [ASCII.Code] = IETF.RFC.`4648`.Base16.encode(bytes, case: .upper)
-        let hexString = "#" + String(decoding: hexBytes.map({ $0.underlying }), as: UTF8.self)
-        return W3C.CSS.HexColor(hexString)
+    /// Appends the two upper-case hexadecimal digits of `byte`.
+    private static func append(_ byte: UInt8, to text: inout String) {
+        if let high = ASCII.Hexadecimal.code(byte >> 4) { text.unicodeScalars.append(Unicode.Scalar(high.underlying)) }
+        if let low = ASCII.Hexadecimal.code(byte & 0x0F) { text.unicodeScalars.append(Unicode.Scalar(low.underlying)) }
     }
 
     public var isValid: Bool {

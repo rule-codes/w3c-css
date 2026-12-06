@@ -1,6 +1,6 @@
 import Testing
-import W3C_CSS_Backgrounds
 import W3C_CSS
+import W3C_CSS_Backgrounds
 
 @Suite struct `BorderImageSource Tests` {
     @Test func `a url is wrapped once`() {

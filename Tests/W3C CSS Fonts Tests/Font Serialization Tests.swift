@@ -1,6 +1,6 @@
 import Testing
-import W3C_CSS_Fonts
 import W3C_CSS
+import W3C_CSS_Fonts
 
 extension W3C.CSS.FontFamily {
     @Suite struct Serialization {

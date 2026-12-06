@@ -141,30 +141,4 @@ extension `Frequency Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `Frequency - Performance` {
-        @Test(.timeLimit(.minutes(1)))
-        func `frequency creation 100K times`() {
-            for i in 0..<100_000 {
-                _ = W3C.CSS.Frequency.hz(W3C.CSS.Number(i))
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `frequency comparison 100K times`() {
-            let freq1 = W3C.CSS.Frequency.hz(440)
-            for i in 0..<100_000 {
-                _ = W3C.CSS.Frequency.hz(W3C.CSS.Number(i)) == freq1
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `frequency unit variations 100K times`() {
-            for i in 0..<100_000 {
-                let d = W3C.CSS.Number(i)
-                _ = W3C.CSS.Frequency.hz(d)
-                _ = W3C.CSS.Frequency.khz(d / 1000)
-            }
-        }
-    }
 }

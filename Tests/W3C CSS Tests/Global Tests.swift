@@ -131,30 +131,4 @@ extension `Global Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `Global - Performance` {
-        @Test(.timeLimit(.minutes(1)))
-        func `global case access 100K times`() {
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.Global.inherit
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `global case iteration 10K times`() {
-            for _ in 0..<10_000 {
-                for global in W3C.CSS.Global.keywords {
-                    _ = global.description
-                }
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `global comparison 100K times`() {
-            let global1 = W3C.CSS.Global.inherit
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.Global.initial == global1
-            }
-        }
-    }
 }

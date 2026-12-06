@@ -1,5 +1,5 @@
-public import W3C_CSSOM
 public import W3C_CSS
+public import W3C_CSSOM
 public import W3C_CSS_Syntax
 
 extension W3C.CSS.Rule {

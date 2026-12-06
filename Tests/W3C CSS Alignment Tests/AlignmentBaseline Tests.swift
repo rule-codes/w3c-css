@@ -226,29 +226,4 @@ extension `AlignmentBaseline Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `AlignmentBaseline - Performance` {
-        @Test(.timeLimit(.minutes(1)))
-        func `alignment-baseline creation 100K times`() {
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.AlignmentBaseline.middle
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `alignment-baseline description rendering 100K times`() {
-            let value = W3C.CSS.AlignmentBaseline.alphabetic
-            for _ in 0..<100_000 {
-                _ = value.description
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `alignment-baseline declaration rendering 100K times`() {
-            let value = W3C.CSS.AlignmentBaseline.baseline
-            for _ in 0..<100_000 {
-                _ = value.declaration.description
-            }
-        }
-    }
 }

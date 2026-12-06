@@ -1,5 +1,5 @@
-public import W3C_CSS_Selectors
 public import W3C_CSS
+public import W3C_CSS_Selectors
 
 extension W3C.CSS.Selector.Pseudo.Class {
     /// Defined by HTML: an element whose popover is showing.

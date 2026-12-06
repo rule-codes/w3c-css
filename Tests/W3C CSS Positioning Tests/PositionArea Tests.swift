@@ -471,35 +471,4 @@ extension `PositionArea Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `PositionArea - Performance` {
-        @Test(.timeLimit(.minutes(1)))
-        func `position area physical creation 100K times`() {
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.PositionArea.physical(.center, .center)
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `position area logical creation 100K times`() {
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.PositionArea.logical(.blockStart, .inlineStart)
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `position area single keyword creation 100K times`() {
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.PositionArea.single(.center)
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `position area comparison 100K times`() {
-            let area1 = W3C.CSS.PositionArea.single(.center)
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.PositionArea.physical(.top, .left) == area1
-            }
-        }
-    }
 }

@@ -1,6 +1,6 @@
 import Testing
-import W3C_CSS_Positioning
 import W3C_CSS
+import W3C_CSS_Positioning
 
 @Suite struct `PositionTryFallbacks Tests` {
     @Test func `a position area and a custom option are written as values, not strings`() {

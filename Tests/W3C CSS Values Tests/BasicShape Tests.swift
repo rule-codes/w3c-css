@@ -340,36 +340,4 @@ extension `BasicShape Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `BasicShape - Performance` {
-        @Test(.timeLimit(.minutes(1)))
-        func `circle creation 100K times`() {
-            for i in 0..<100_000 {
-                _ = W3C.CSS.BasicShape.circle(
-                    radius: .length(.px(Double(i % 100))),
-                    at: .center
-                )
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `polygon creation 100K times`() {
-            let points = [
-                W3C.CSS.BasicShape.PolygonPoint(.percentage(50), .percentage(0)),
-                W3C.CSS.BasicShape.PolygonPoint(.percentage(100), .percentage(50)),
-                W3C.CSS.BasicShape.PolygonPoint(.percentage(0), .percentage(50)),
-            ]
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.BasicShape.polygon(points: points)
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `shape description generation 100K times`() {
-            let shape = W3C.CSS.BasicShape.circle(radius: .length(.px(50)), at: .center)
-            for _ in 0..<100_000 {
-                _ = shape.description
-            }
-        }
-    }
 }

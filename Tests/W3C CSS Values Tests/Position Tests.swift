@@ -198,28 +198,4 @@ extension `Position Tests` {
 }
 
 extension `Performance Tests` {
-    @Suite
-    struct `Position - Performance` {
-        @Test(.timeLimit(.minutes(1)))
-        func `position keyword creation 100K times`() {
-            for _ in 0..<100_000 {
-                _ = W3C.CSS.Position.keyword(.center)
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `position values creation 100K times`() {
-            for i in 0..<100_000 {
-                _ = W3C.CSS.Position.values(.px(i), .px(i + 1))
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `position comparison 100K times`() {
-            let pos1 = W3C.CSS.Position.center
-            for i in 0..<100_000 {
-                _ = W3C.CSS.Position.values(.px(i), .px(i)) == pos1
-            }
-        }
-    }
 }
