@@ -27,13 +27,17 @@ extension W3C.CSS {
 extension W3C.CSS.TransitionTimingFunction {
     public static let property: String = "transition-timing-function"
 
-    public var description: String {
-        switch self {
-        case .list(let functions):
-            return functions.map { $0.description }.joined(separator: ", ")
+    public var description: String { String(self) }
+}
 
-        case .global(let global):
-            return global.description
+extension W3C.CSS.TransitionTimingFunction: Binary.Serializable {
+    public static func serialize<Buffer: RangeReplaceableCollection>(
+        _ function: borrowing Self,
+        into buffer: inout Buffer
+    ) where Buffer.Element == Byte {
+        switch function {
+        case .list(let functions): W3C.CSS.Serialization.append(functions, separator: ", ", into: &buffer)
+        case .global(let global): W3C.CSS.Global.serialize(global, into: &buffer)
         }
     }
 }

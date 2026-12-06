@@ -89,9 +89,14 @@ let package = Package(
             branch: "main"
         ),
         .package(url: "https://github.com/rule-codes/ietf-rfc-4648", branch: "main"),
+        .package(url: "https://github.com/rule-codes/binary", branch: "main", traits: ["Serializer"]),
+        .package(url: "https://github.com/rule-codes/byte", branch: "main"),
         .package(url: "https://github.com/rule-codes/linear", branch: "main"),
         .package(url: "https://github.com/rule-codes/numeric", branch: "main"),
         .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
+        .package(url: "https://github.com/rule-codes/benchmark", branch: "main"),
+        .package(url: "https://github.com/rule-codes/apple-darwin", branch: "main"),
+        .package(url: "https://github.com/rule-codes/linux-kernel", branch: "main"),
     ],
     targets: [
 
@@ -102,6 +107,8 @@ let package = Package(
                 .product(name: "W3C Compositing", package: "w3c-compositing"),
                 .product(name: "W3C CSSOM", package: "w3c-cssom"),
                 .product(name: "ASCII", package: "ascii"),
+                .product(name: "Binary", package: "binary"),
+                .product(name: "Byte", package: "byte"),
                 .product(name: "Formatter", package: "formatter"),
                 .product(name: "Geometry", package: "geometry"),
                 .product(name: "Linear", package: "linear"),
@@ -648,6 +655,17 @@ let package = Package(
             dependencies: [
                 .target(name: "W3C CSS Transitions"),
                 .target(name: "W3C CSS Shared"),
+                .target(name: "W3C CSS Values"),
+                .target(name: "W3C CSS Easing"),
+                .product(name: "Benchmark", package: "benchmark"),
+                .product(name: "Apple Darwin", package: "apple-darwin", condition: .when(platforms: [.macOS])),
+                .product(name: "Apple Darwin Memory", package: "apple-darwin", condition: .when(platforms: [.macOS])),
+                .product(name: "Linux Kernel", package: "linux-kernel", condition: .when(platforms: [.linux])),
+                .product(
+                    name: "Linux Kernel Memory Standard",
+                    package: "linux-kernel",
+                    condition: .when(platforms: [.linux])
+                ),
             ]
         ),
         .testTarget(

@@ -1,4 +1,3 @@
-import Formatter
 public import W3C_CSS_Shared
 
 extension W3C.CSS {
@@ -46,14 +45,25 @@ extension W3C.CSS.Percentage {
     public static let full = W3C.CSS.Percentage(100)
 }
 
-extension W3C.CSS.Percentage: CustomStringConvertible {
+extension W3C.CSS.Percentage: Binary.Serializable {
+    /// A calculation is written by `W3C.CSS.Calculation.description`, which builds a new string.
+    public static func serialize<Buffer: RangeReplaceableCollection>(
+        _ percentage: borrowing Self,
+        into buffer: inout Buffer
+    ) where Buffer.Element == Byte {
+        switch percentage {
+        case .literal(let value):
+            W3C.CSS.Serialization.append(value, into: &buffer)
+            W3C.CSS.Serialization.append("%", into: &buffer)
 
-    public var description: String {
-        switch self {
-        case .literal(let value): value.formatted(Formatter.Number()) + "%"
-        case .calculation(let calculation): calculation.description
+        case .calculation(let calculation):
+            W3C.CSS.Serialization.append(calculation.description, into: &buffer)
         }
     }
+}
+
+extension W3C.CSS.Percentage: CustomStringConvertible {
+    public var description: String { String(self) }
 }
 
 extension W3C.CSS.Percentage: ExpressibleByIntegerLiteral {

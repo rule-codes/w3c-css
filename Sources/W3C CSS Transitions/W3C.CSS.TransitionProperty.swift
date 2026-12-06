@@ -35,22 +35,20 @@ extension W3C.CSS {
 extension W3C.CSS.TransitionProperty {
     public static let property: String = "transition-property"
 
-    public var description: String {
-        switch self {
-        case .all:
-            return "all"
+    public var description: String { String(self) }
+}
 
-        case .none:
-            return "none"
-
-        case .custom(let property):
-            return property.description
-
-        case .list(let properties):
-            return properties.map(\.description).joined(separator: ", ")
-
-        case .global(let global):
-            return global.description
+extension W3C.CSS.TransitionProperty: Binary.Serializable {
+    public static func serialize<Buffer: RangeReplaceableCollection>(
+        _ property: borrowing Self,
+        into buffer: inout Buffer
+    ) where Buffer.Element == Byte {
+        switch property {
+        case .all: W3C.CSS.Serialization.append("all", into: &buffer)
+        case .none: W3C.CSS.Serialization.append("none", into: &buffer)
+        case .custom(let name): W3C.CSS.Declaration.Name.serialize(name, into: &buffer)
+        case .list(let names): W3C.CSS.Serialization.append(names, separator: ", ", into: &buffer)
+        case .global(let global): W3C.CSS.Global.serialize(global, into: &buffer)
         }
     }
 }

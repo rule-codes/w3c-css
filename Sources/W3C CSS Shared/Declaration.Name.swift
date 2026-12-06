@@ -38,6 +38,15 @@ extension W3C.CSS.Declaration.Name: CustomStringConvertible {
     public var description: String { text }
 }
 
+extension W3C.CSS.Declaration.Name: Binary.Serializable {
+    public static func serialize<Buffer: RangeReplaceableCollection>(
+        _ name: borrowing Self,
+        into buffer: inout Buffer
+    ) where Buffer.Element == Byte {
+        W3C.CSS.Serialization.append(name.text, into: &buffer)
+    }
+}
+
 extension W3C.CSS.Declaration.Name: ExpressibleByStringLiteral {
     /// A property by its identifier, or a custom property where the text starts with two dashes.
     public init(stringLiteral value: String) {

@@ -17,10 +17,24 @@ extension W3C.CSS {
     }
 }
 
-extension W3C.CSS.Substitution: CustomStringConvertible {
-    public var description: String {
-        fallback.map { "var(\(name), \($0))" } ?? "var(\(name))"
+extension W3C.CSS.Substitution: Binary.Serializable {
+    /// The name is escaped by `W3C.CSSOM.DashedIdent.description`, which builds a new string (rule-codes/w3c-cssom#1).
+    public static func serialize<Buffer: RangeReplaceableCollection>(
+        _ substitution: borrowing Self,
+        into buffer: inout Buffer
+    ) where Buffer.Element == Byte {
+        W3C.CSS.Serialization.append("var(", into: &buffer)
+        W3C.CSS.Serialization.append(substitution.name.description, into: &buffer)
+        if let fallback = substitution.fallback {
+            W3C.CSS.Serialization.append(", ", into: &buffer)
+            W3C.CSS.Serialization.append(fallback, into: &buffer)
+        }
+        W3C.CSS.Serialization.append(")", into: &buffer)
     }
+}
+
+extension W3C.CSS.Substitution: CustomStringConvertible {
+    public var description: String { String(self) }
 }
 
 extension W3C.CSS.Substitution: ExpressibleByStringLiteral {

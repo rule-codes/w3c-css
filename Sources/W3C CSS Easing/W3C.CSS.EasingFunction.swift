@@ -38,52 +38,71 @@ extension W3C.CSS.StepPosition {
     }
 }
 
-extension W3C.CSS.EasingFunction: CustomStringConvertible {
-
-    public var description: String {
-        switch self {
+extension W3C.CSS.EasingFunction: Binary.Serializable {
+    public static func serialize<Buffer: RangeReplaceableCollection>(
+        _ function: borrowing Self,
+        into buffer: inout Buffer
+    ) where Buffer.Element == Byte {
+        switch function {
         case .linear:
-            return "linear"
+            W3C.CSS.Serialization.append("linear", into: &buffer)
 
         case .linearPoints(let points):
-            let pointsString = points.map { point in
-                guard let percentage = point.percentage else {
-                    return point.value.formatted(Formatter.Number())
+            W3C.CSS.Serialization.append("linear(", into: &buffer)
+            for index in points.indices {
+                if index > points.startIndex { W3C.CSS.Serialization.append(", ", into: &buffer) }
+                W3C.CSS.Serialization.append(points[index].value, into: &buffer)
+                if let percentage = points[index].percentage {
+                    W3C.CSS.Serialization.append(" ", into: &buffer)
+                    W3C.CSS.Percentage.serialize(percentage, into: &buffer)
                 }
-                return "\(point.value.formatted(Formatter.Number())) \(percentage.description)"
-            }.joined(separator: ", ")
-            return "linear(\(pointsString))"
+            }
+            W3C.CSS.Serialization.append(")", into: &buffer)
 
         case .ease:
-            return "ease"
+            W3C.CSS.Serialization.append("ease", into: &buffer)
 
         case .easeIn:
-            return "ease-in"
+            W3C.CSS.Serialization.append("ease-in", into: &buffer)
 
         case .easeOut:
-            return "ease-out"
+            W3C.CSS.Serialization.append("ease-out", into: &buffer)
 
         case .easeInOut:
-            return "ease-in-out"
+            W3C.CSS.Serialization.append("ease-in-out", into: &buffer)
 
         case .cubicBezier(let x1, let y1, let x2, let y2):
-            return
-                "cubic-bezier(\(x1.formatted(Formatter.Number())), \(y1.formatted(Formatter.Number())), \(x2.formatted(Formatter.Number())), \(y2.formatted(Formatter.Number())))"
+            W3C.CSS.Serialization.append("cubic-bezier(", into: &buffer)
+            W3C.CSS.Serialization.append(x1, into: &buffer)
+            W3C.CSS.Serialization.append(", ", into: &buffer)
+            W3C.CSS.Serialization.append(y1, into: &buffer)
+            W3C.CSS.Serialization.append(", ", into: &buffer)
+            W3C.CSS.Serialization.append(x2, into: &buffer)
+            W3C.CSS.Serialization.append(", ", into: &buffer)
+            W3C.CSS.Serialization.append(y2, into: &buffer)
+            W3C.CSS.Serialization.append(")", into: &buffer)
 
         case .stepStart:
-            return "step-start"
+            W3C.CSS.Serialization.append("step-start", into: &buffer)
 
         case .stepEnd:
-            return "step-end"
+            W3C.CSS.Serialization.append("step-end", into: &buffer)
 
         case .steps(let steps, let position):
-            guard let position else {
-                return "steps(\(steps))"
+            W3C.CSS.Serialization.append("steps(", into: &buffer)
+            W3C.CSS.Serialization.append(steps, into: &buffer)
+            if let position {
+                W3C.CSS.Serialization.append(", ", into: &buffer)
+                W3C.CSS.Serialization.append(position.description, into: &buffer)
             }
-            return "steps(\(steps), \(position))"
+            W3C.CSS.Serialization.append(")", into: &buffer)
 
         case .substitution(let substitution):
-            return substitution.description
+            W3C.CSS.Substitution.serialize(substitution, into: &buffer)
         }
     }
+}
+
+extension W3C.CSS.EasingFunction: CustomStringConvertible {
+    public var description: String { String(self) }
 }

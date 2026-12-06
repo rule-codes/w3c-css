@@ -15,16 +15,18 @@ extension W3C.CSS {
 extension W3C.CSS.TransitionBehavior {
     public static let property: String = "transition-behavior"
 
-    public var description: String {
-        switch self {
-        case .allowDiscrete:
-            return "allow-discrete"
+    public var description: String { String(self) }
+}
 
-        case .normal:
-            return "normal"
-
-        case .global(let global):
-            return global.description
+extension W3C.CSS.TransitionBehavior: Binary.Serializable {
+    public static func serialize<Buffer: RangeReplaceableCollection>(
+        _ behavior: borrowing Self,
+        into buffer: inout Buffer
+    ) where Buffer.Element == Byte {
+        switch behavior {
+        case .allowDiscrete: W3C.CSS.Serialization.append("allow-discrete", into: &buffer)
+        case .normal: W3C.CSS.Serialization.append("normal", into: &buffer)
+        case .global(let global): W3C.CSS.Global.serialize(global, into: &buffer)
         }
     }
 }

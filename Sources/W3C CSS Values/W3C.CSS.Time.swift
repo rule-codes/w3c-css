@@ -1,4 +1,3 @@
-import Formatter
 public import W3C_CSS_Shared
 import W3C_CSS_Variables
 
@@ -41,15 +40,29 @@ extension W3C.CSS.Time {
     public static let halfSecond = W3C.CSS.Time.s(0.5)
 }
 
-extension W3C.CSS.Time: CustomStringConvertible {
+extension W3C.CSS.Time: Binary.Serializable {
+    /// A calculation is written by `W3C.CSS.Calculation.description`, which builds a new string.
+    public static func serialize<Buffer: RangeReplaceableCollection>(
+        _ time: borrowing Self,
+        into buffer: inout Buffer
+    ) where Buffer.Element == Byte {
+        switch time {
+        case .s(let value):
+            W3C.CSS.Serialization.append(value, into: &buffer)
+            W3C.CSS.Serialization.append("s", into: &buffer)
 
-    public var description: String {
-        switch self {
-        case .s(let value): value.formatted(Formatter.Number()) + "s"
-        case .ms(let value): value.formatted(Formatter.Number()) + "ms"
-        case .calculation(let calculation): calculation.description
+        case .ms(let value):
+            W3C.CSS.Serialization.append(value, into: &buffer)
+            W3C.CSS.Serialization.append("ms", into: &buffer)
+
+        case .calculation(let calculation):
+            W3C.CSS.Serialization.append(calculation.description, into: &buffer)
         }
     }
+}
+
+extension W3C.CSS.Time: CustomStringConvertible {
+    public var description: String { String(self) }
 }
 
 extension W3C.CSS.Time {

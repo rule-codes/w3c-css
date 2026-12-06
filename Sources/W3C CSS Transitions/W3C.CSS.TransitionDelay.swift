@@ -34,18 +34,7 @@ extension W3C.CSS {
 extension W3C.CSS.TransitionDelay {
     public static let property: String = "transition-delay"
 
-    public var description: String {
-        switch self {
-        case .time(let time):
-            return time.description
-
-        case .list(let times):
-            return times.map { $0.description }.joined(separator: ", ")
-
-        case .global(let global):
-            return global.description
-        }
-    }
+    public var description: String { String(self) }
 
     public static func seconds(_ value: Double) -> W3C.CSS.TransitionDelay {
         .time(.s(value))
@@ -56,6 +45,19 @@ extension W3C.CSS.TransitionDelay {
     }
 
     public static let zero = W3C.CSS.TransitionDelay(.zero)
+}
+
+extension W3C.CSS.TransitionDelay: Binary.Serializable {
+    public static func serialize<Buffer: RangeReplaceableCollection>(
+        _ value: borrowing Self,
+        into buffer: inout Buffer
+    ) where Buffer.Element == Byte {
+        switch value {
+        case .time(let time): W3C.CSS.Time.serialize(time, into: &buffer)
+        case .list(let times): W3C.CSS.Serialization.append(times, separator: ", ", into: &buffer)
+        case .global(let global): W3C.CSS.Global.serialize(global, into: &buffer)
+        }
+    }
 }
 
 extension W3C.CSS.TransitionDelay: ExpressibleByIntegerLiteral, ExpressibleByFloatLiteral {

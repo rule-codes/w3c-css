@@ -35,36 +35,46 @@ extension W3C.CSS.Transition {
     public static let property: String = "transition"
 }
 
+extension W3C.CSS.Transition.Configuration: Binary.Serializable {
+    public static func serialize<Buffer: RangeReplaceableCollection>(
+        _ configuration: borrowing Self,
+        into buffer: inout Buffer
+    ) where Buffer.Element == Byte {
+        W3C.CSS.TransitionProperty.serialize(configuration.property, into: &buffer)
+        W3C.CSS.Serialization.append(" ", into: &buffer)
+        W3C.CSS.Time.serialize(configuration.duration, into: &buffer)
+        W3C.CSS.Serialization.append(" ", into: &buffer)
+        W3C.CSS.TransitionTimingFunction.serialize(configuration.timingFunction, into: &buffer)
+        if let delay = configuration.delay {
+            W3C.CSS.Serialization.append(" ", into: &buffer)
+            W3C.CSS.Time.serialize(delay, into: &buffer)
+        }
+        if let behavior = configuration.behavior {
+            W3C.CSS.Serialization.append(" ", into: &buffer)
+            W3C.CSS.TransitionBehavior.serialize(behavior, into: &buffer)
+        }
+    }
+}
+
 extension W3C.CSS.Transition.Configuration {
-    public var description: String {
-        var result = [property.description, duration.description, timingFunction.description]
+    public var description: String { String(self) }
+}
 
-        if let delay {
-            result.append(delay.description)
+extension W3C.CSS.Transition: Binary.Serializable {
+    public static func serialize<Buffer: RangeReplaceableCollection>(
+        _ transition: borrowing Self,
+        into buffer: inout Buffer
+    ) where Buffer.Element == Byte {
+        switch transition {
+        case .config(let configuration): Configuration.serialize(configuration, into: &buffer)
+        case .list(let configurations): W3C.CSS.Serialization.append(configurations, separator: ",", into: &buffer)
+        case .global(let global): W3C.CSS.Global.serialize(global, into: &buffer)
         }
-
-        if let behavior {
-            result.append(behavior.description)
-        }
-
-        return result.joined(separator: " ")
     }
 }
 
 extension W3C.CSS.Transition: CustomStringConvertible {
-
-    public var description: String {
-        switch self {
-        case .config(let config):
-            return config.description
-
-        case .list(let configurations):
-            return configurations.map(\.description).joined(separator: ",")
-
-        case .global(let global):
-            return global.description
-        }
-    }
+    public var description: String { String(self) }
 }
 
 extension W3C.CSS.Transition {
