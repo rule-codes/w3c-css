@@ -53,7 +53,7 @@ extension W3C.CSS.GridTemplate {
             return "\(rowsStr) / \(columnsStr)"
 
         case .namedAreas(let rows, let columns):
-            let rowsStr = W3C.CSS.Serialization.joined(rows, separator: " ")
+            let rowsStr = W3C.CSS.Serialization.joined(rows, separator: " ") { $0.description }
 
             if let columns, !columns.isEmpty {
                 let columnsStr = W3C.CSS.Serialization.joined(columns, separator: " ")

@@ -55,7 +55,7 @@ extension W3C.CSS.GridTemplateColumns {
             return W3C.CSS.Serialization.joined(sizes, separator: " ")
 
         case .named(let namedTracks):
-            return W3C.CSS.Serialization.joined(namedTracks, separator: " ")
+            return W3C.CSS.Serialization.joined(namedTracks, separator: " ") { $0.description }
 
         case .repeat(let count, let sizes):
             let sizeStr = W3C.CSS.Serialization.joined(sizes, separator: " ")
