@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 
 extension W3C.CSS.Rule {
     /// An at-rule: its name, its prelude, and its block when it has one.

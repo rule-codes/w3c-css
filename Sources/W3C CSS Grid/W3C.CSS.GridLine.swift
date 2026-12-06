@@ -1,5 +1,5 @@
 public import Cardinal
-public import W3C_CSS_Shared
+public import W3C_CSS
 
 extension W3C.CSS {
     public struct GridLine: Sendable, Hashable, CustomStringConvertible {
@@ -39,12 +39,6 @@ extension W3C.CSS.GridLine {
 }
 
 extension W3C.CSS.GridLine {
-
-    @available(*, deprecated, message: "rewrite: GridLine.init(span: Cardinal(UInt(clamping: $0)))")
-    @_disfavoredOverload
-    public init(span: some BinaryInteger) {
-        self.type = .span(Int(span))
-    }
 
     public static func end(_ number: some BinaryInteger) -> W3C.CSS.GridLine {
 

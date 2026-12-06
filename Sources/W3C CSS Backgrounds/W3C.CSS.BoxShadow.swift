@@ -1,5 +1,5 @@
 import W3C_CSS_Color
-public import W3C_CSS_Shared
+public import W3C_CSS
 import W3C_CSS_Values
 import W3C_CSS_Variables
 
@@ -81,10 +81,10 @@ extension W3C.CSS.BoxShadow: CustomStringConvertible {
             return shadow.description
 
         case .multiple(let shadows):
-            return shadows.map { $0.description }.joined(separator: ", ")
+            return W3C.CSS.Serialization.joined(shadows, separator: ", ")
 
         case .list(let shadows):
-            return shadows.map(\.description).joined(separator: ", ")
+            return W3C.CSS.Serialization.joined(shadows, separator: ", ")
 
         case .global(let global):
             return global.description

@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 
 extension W3C.CSS {
     /// The prelude of an at-rule, kept as a value and serialized when the rule is written.

@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS {
@@ -38,13 +38,13 @@ extension W3C.CSS.BackdropFilter: CustomStringConvertible {
             return filter.description
 
         case .filters(let filters):
-            return filters.map { $0.description }.joined(separator: " ")
+            return W3C.CSS.Serialization.joined(filters, separator: " ")
 
         case .url(let url):
             return url.description
 
         case .combined(let url, let filters):
-            let filterString = filters.map { $0.description }.joined(separator: " ")
+            let filterString = W3C.CSS.Serialization.joined(filters, separator: " ")
             return "\(url.description) \(filterString)"
 
         case .global(let global):

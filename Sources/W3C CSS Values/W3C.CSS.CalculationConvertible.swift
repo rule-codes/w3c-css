@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 
 extension W3C.CSS {
     /// A value a math function can stand in place of (CSS Values and Units Level 4, section 10).

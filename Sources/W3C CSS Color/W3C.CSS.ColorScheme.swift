@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 import W3C_CSS_Values
 
 extension W3C.CSS {
@@ -38,7 +38,7 @@ extension W3C.CSS.ColorScheme: CustomStringConvertible {
             return "normal"
 
         case .schemes(let schemes, let override):
-            let schemeList = schemes.map { $0.description }.joined(separator: " ")
+            let schemeList = W3C.CSS.Serialization.joined(schemes, separator: " ")
             return override == .forbidden ? "only \(schemeList)" : schemeList
 
         case .global(let global):

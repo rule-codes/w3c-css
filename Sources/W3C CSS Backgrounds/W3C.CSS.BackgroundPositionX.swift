@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS {
@@ -38,7 +38,7 @@ extension W3C.CSS.BackgroundPositionX: CustomStringConvertible {
             return "\(keyword.rawValue) \(value)"
 
         case .multiple(let positions):
-            return positions.map { $0.description }.joined(separator: ", ")
+            return W3C.CSS.Serialization.joined(positions, separator: ", ")
 
         case .global(let global):
             return global.description

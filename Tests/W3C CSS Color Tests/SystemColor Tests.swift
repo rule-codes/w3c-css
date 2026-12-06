@@ -1,6 +1,6 @@
 import Testing
 import W3C
-import W3C_CSS_Shared
+import W3C_CSS
 import W3C_CSS_Values
 
 @testable import W3C_CSS_Color
@@ -235,7 +235,7 @@ extension `Performance Tests` {
         func `system color creation from raw value 100K times`() {
             let colors = ["Canvas", "CanvasText", "Field", "FieldText"]
 
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 let rawValue = colors[i % colors.count]
                 _ = W3C.CSS.SystemColor(rawValue: rawValue)
             }
@@ -248,7 +248,7 @@ extension `Performance Tests` {
                 .accentColor, .accentColorText, .mark, .markText,
             ]
 
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 let color = colors[i % colors.count]
                 _ = color.description
             }
@@ -271,7 +271,7 @@ extension `Performance Tests` {
                 .accentColor, .accentColorText, .mark, .markText,
             ]
 
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 let color = colors[i % colors.count]
                 _ = color.rawValue
             }
@@ -279,7 +279,7 @@ extension `Performance Tests` {
 
         @Test(.timeLimit(.minutes(1)))
         func `custom system color creation 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 _ = W3C.CSS.SystemColor(rawValue: "CustomColor\(i % 10)")
             }
         }

@@ -1,5 +1,5 @@
 public import W3C_CSS_Selectors
-public import W3C_CSS_Shared
+public import W3C_CSS
 
 extension W3C.CSS {
     /// A rule of a stylesheet (CSS Syntax Level 3, section 5, and section 9 for the style rule).

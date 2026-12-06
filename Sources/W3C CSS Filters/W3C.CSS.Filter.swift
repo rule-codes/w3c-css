@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS {
@@ -28,7 +28,7 @@ extension W3C.CSS.Filter {
             return filter.description
 
         case .filters(let filters):
-            return filters.map { $0.description }.joined(separator: " ")
+            return W3C.CSS.Serialization.joined(filters, separator: " ")
 
         case .url(let url):
             return url.description

@@ -1,5 +1,5 @@
 import Testing
-import W3C_CSS_Shared
+import W3C_CSS
 
 @testable import W3C_CSS_Animations
 
@@ -168,7 +168,7 @@ extension `Performance Tests` {
     struct `AnimationPlayState - Performance` {
         @Test(.timeLimit(.minutes(1)))
         func `creation 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 _ = i % 2 == 0 ? W3C.CSS.AnimationPlayState.running : W3C.CSS.AnimationPlayState.paused
             }
         }

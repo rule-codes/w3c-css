@@ -1,6 +1,6 @@
 import Testing
 import W3C
-import W3C_CSS_Shared
+import W3C_CSS
 
 @testable import W3C_CSS_Values
 
@@ -145,7 +145,7 @@ extension `Performance Tests` {
     struct `Frequency - Performance` {
         @Test(.timeLimit(.minutes(1)))
         func `frequency creation 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 _ = W3C.CSS.Frequency.hz(W3C.CSS.Number(i))
             }
         }
@@ -153,14 +153,14 @@ extension `Performance Tests` {
         @Test(.timeLimit(.minutes(1)))
         func `frequency comparison 100K times`() {
             let freq1 = W3C.CSS.Frequency.hz(440)
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 _ = W3C.CSS.Frequency.hz(W3C.CSS.Number(i)) == freq1
             }
         }
 
         @Test(.timeLimit(.minutes(1)))
         func `frequency unit variations 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 let d = W3C.CSS.Number(i)
                 _ = W3C.CSS.Frequency.hz(d)
                 _ = W3C.CSS.Frequency.khz(d / 1000)

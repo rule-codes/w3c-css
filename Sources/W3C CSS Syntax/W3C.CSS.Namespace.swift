@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 
 extension W3C.CSS {
     /// The `@namespace` rule (CSS Namespaces Level 3, section 2): an optional prefix and a namespace name.

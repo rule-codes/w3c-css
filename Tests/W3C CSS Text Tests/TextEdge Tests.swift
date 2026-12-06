@@ -1,6 +1,6 @@
 import Testing
 import W3C
-import W3C_CSS_Shared
+import W3C_CSS
 
 @testable import W3C_CSS_Text
 
@@ -307,7 +307,7 @@ extension `Performance Tests` {
     struct `TextEdge - Performance` {
         @Test(.timeLimit(.minutes(1)))
         func `text edge creation 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 if i % 2 == 0 {
                     _ = W3C.CSS.TextEdge.text
                 } else {
@@ -326,7 +326,7 @@ extension `Performance Tests` {
 
         @Test(.timeLimit(.minutes(1)))
         func `text edge pair creation 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 let over = W3C.CSS.TextEdge.OverValue.allCases[i % 5]
                 let under = W3C.CSS.TextEdge.UnderValue.allCases[i % 4]
                 _ = W3C.CSS.TextEdge.pair(over, under)

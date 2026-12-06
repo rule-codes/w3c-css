@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 import W3C_CSS_Variables
 
 extension W3C.CSS {
@@ -42,7 +42,7 @@ extension W3C.CSS.FontFamily {
     public var description: String {
         switch self {
         case .families(let families):
-            return families.map { $0.description }.joined(separator: ", ")
+            return W3C.CSS.Serialization.joined(families, separator: ", ")
 
         case .family(let family):
             return family.description
@@ -70,7 +70,7 @@ extension W3C.CSS.FontFamily.Family {
             return family.description
 
         case .multiple(let families):
-            return families.map { $0.description }.joined(separator: ", ")
+            return W3C.CSS.Serialization.joined(families, separator: ", ")
 
         case .substitution(let substitution):
             return substitution.description

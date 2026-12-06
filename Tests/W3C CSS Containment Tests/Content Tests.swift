@@ -1,6 +1,6 @@
 import Testing
 import W3C_CSS_Containment
-import W3C_CSS_Shared
+import W3C_CSS
 
 @Suite struct `Content Tests` {
     @Test func `strings are escaped and the alternative text is quoted once`() {

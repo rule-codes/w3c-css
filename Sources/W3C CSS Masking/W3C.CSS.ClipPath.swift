@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS {
@@ -63,7 +63,7 @@ extension W3C.CSS.InsetShape: CustomStringConvertible {
 
 extension W3C.CSS.PolygonShape: CustomStringConvertible {
     public var description: String {
-        let pointsString = points.map { "\($0.x) \($0.y)" }.joined(separator: ", ")
+        let pointsString = W3C.CSS.Serialization.joined(points, separator: ", ") { "\($0.x) \($0.y)" }
         return "polygon(\(pointsString))"
     }
 }

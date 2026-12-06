@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS {
@@ -61,7 +61,7 @@ extension W3C.CSS.TextDecorationValue {
             components.append(style.description)
         }
 
-        let linesString = lines.map { $0.description }.joined(separator: " ")
+        let linesString = W3C.CSS.Serialization.joined(lines, separator: " ")
         components.append(linesString)
 
         if let color {

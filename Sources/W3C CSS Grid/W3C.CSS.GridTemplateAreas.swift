@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 
 extension W3C.CSS {
     public enum GridTemplateAreas: Property {
@@ -20,7 +20,7 @@ extension W3C.CSS.GridTemplateAreas {
             return "none"
 
         case .areas(let areas):
-            return areas.map { W3C.CSSOM.String($0).description }.joined(separator: " ")
+            return W3C.CSS.Serialization.joined(areas, separator: " ") { W3C.CSSOM.String($0).description }
 
         case .global(let value):
             return value.description

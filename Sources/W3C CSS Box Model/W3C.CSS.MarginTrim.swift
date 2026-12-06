@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 import W3C_CSS_Values
 
 extension W3C.CSS {
@@ -51,7 +51,7 @@ extension W3C.CSS.MarginTrim {
             return "inline-end"
 
         case .edges(let edges):
-            return edges.map { edge in edge.rawValue }.joined(separator: " ")
+            return W3C.CSS.Serialization.joined(edges, separator: " ") { edge in edge.rawValue }
 
         case .global(let global):
             return global.description

@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 
 extension W3C.CSS {
     /// A stylesheet: rules in the order they are written, which is the order the cascade reads them in.
@@ -19,6 +19,6 @@ extension W3C.CSS.Stylesheet: ExpressibleByArrayLiteral {
 
 extension W3C.CSS.Stylesheet: CustomStringConvertible {
     public var description: String {
-        rules.map(\.description).joined(separator: "\n")
+        W3C.CSS.Serialization.joined(rules, separator: "\n")
     }
 }

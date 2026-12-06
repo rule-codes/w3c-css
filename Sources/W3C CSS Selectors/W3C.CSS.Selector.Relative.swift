@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 
 extension W3C.CSS.Selector {
     /// A relative selector: a complex selector that may begin with a combinator (Selectors Level 4, section 3.5).

@@ -1,6 +1,6 @@
 import Testing
 import W3C
-import W3C_CSS_Shared
+import W3C_CSS
 import W3C_CSS_Values
 
 @testable import W3C_CSS_Easing
@@ -360,14 +360,14 @@ extension `Performance Tests` {
     struct `EasingFunction - Performance` {
         @Test(.timeLimit(.minutes(1)))
         func `predefined easing creation 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 let _ = (i % 2 == 0) ? W3C.CSS.EasingFunction.ease : W3C.CSS.EasingFunction.linear
             }
         }
 
         @Test(.timeLimit(.minutes(1)))
         func `cubic bezier creation 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 let val = Double(i % 100) / 100.0
                 _ = W3C.CSS.EasingFunction.cubicBezier(val, 0, 1 - val, 1)
             }
@@ -375,7 +375,7 @@ extension `Performance Tests` {
 
         @Test(.timeLimit(.minutes(1)))
         func `steps creation 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 _ = W3C.CSS.EasingFunction.steps((i % 10) + 1, nil)
             }
         }
@@ -383,7 +383,7 @@ extension `Performance Tests` {
         @Test(.timeLimit(.minutes(1)))
         func `easing comparison 100K times`() {
             let easing1 = W3C.CSS.EasingFunction.cubicBezier(0.42, 0, 0.58, 1)
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 let val = Double(i % 100) / 100.0
                 _ = easing1 == W3C.CSS.EasingFunction.cubicBezier(val, 0, 1 - val, 1)
             }

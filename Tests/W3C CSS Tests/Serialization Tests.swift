@@ -1,5 +1,5 @@
 import Testing
-import W3C_CSS_Shared
+import W3C_CSS
 
 @Suite struct `Serialization Tests` {
     static func written(_ value: Double) -> String {
@@ -10,7 +10,7 @@ import W3C_CSS_Shared
 
     static let numbers: [Double] = [
         0, -0.0, 1, -1, 0.5, 0.3, 0.1 + 0.2, 150, 1_000, 12.25, -0.75, 1e-7, 2.5e-5, 1e16, 1.5e20, 123_456_789.125,
-        .pi, 5e-324, .greatestFiniteMagnitude, .infinity, -.infinity, .nan,
+        .pi, .leastNonzeroMagnitude, .greatestFiniteMagnitude, .infinity, -.infinity, .nan,
     ]
 
     @Test(arguments: Self.numbers)

@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 
 extension W3C.CSS.CounterSet {
     public struct Counter: Sendable, Hashable {
@@ -11,13 +11,5 @@ extension W3C.CSS.CounterSet {
             self.name = name
             self.value = value.map { value in Int(value) }
         }
-    }
-}
-
-extension W3C.CSS.CounterSet.Counter {
-    @available(*, deprecated, message: "rewrite: init(name: $0)")
-    @_disfavoredOverload
-    public init(name: W3C.CSSOM.CustomIdent, value: Int?) {
-        self.init(name: name, value: value)
     }
 }

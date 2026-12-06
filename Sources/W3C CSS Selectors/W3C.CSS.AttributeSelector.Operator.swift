@@ -1,5 +1,5 @@
 public import W3C
-public import W3C_CSS_Shared
+public import W3C_CSS
 
 extension W3C.CSS.AttributeSelector {
     public enum Operator: String, Sendable, Hashable {

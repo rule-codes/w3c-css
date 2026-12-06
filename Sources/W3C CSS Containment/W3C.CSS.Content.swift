@@ -1,5 +1,5 @@
 public import W3C_CSS_Lists
-public import W3C_CSS_Shared
+public import W3C_CSS
 import W3C_CSS_Values
 
 extension W3C.CSS {
@@ -80,7 +80,7 @@ extension W3C.CSS.Content {
             return "no-close-quote"
 
         case .list(let items):
-            return items.map { $0.description }.joined(separator: " ")
+            return W3C.CSS.Serialization.joined(items, separator: " ")
 
         case .imageWithAlt(let image, let alt):
             return "\(image) / \(alt)"

@@ -1,5 +1,5 @@
 import Formatter
-public import W3C_CSS_Shared
+public import W3C_CSS
 
 extension W3C.CSS {
     /// A `<resolution>`: a number of dots per unit, or the math function that computes it

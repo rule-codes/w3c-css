@@ -1,6 +1,6 @@
 import Testing
 import W3C
-import W3C_CSS_Shared
+import W3C_CSS
 import W3C_CSS_Values
 
 @testable import W3C_CSS_Media_Queries

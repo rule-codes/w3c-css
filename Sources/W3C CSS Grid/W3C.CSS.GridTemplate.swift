@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 
 extension W3C.CSS {
     public enum GridTemplate: Property {
@@ -24,7 +24,7 @@ extension W3C.CSS.GridTemplate.AreaRow {
         var result = ""
 
         if let lineNamesBefore, !lineNamesBefore.isEmpty {
-            result += "[\(lineNamesBefore.map { W3C.CSSOM.Ident($0).description }.joined(separator: " "))] "
+            result += "[\(W3C.CSS.Serialization.joined(lineNamesBefore, separator: " ") { W3C.CSSOM.Ident($0).description })] "
         }
 
         result += W3C.CSSOM.String(area).description
@@ -34,7 +34,7 @@ extension W3C.CSS.GridTemplate.AreaRow {
         }
 
         if let lineNamesAfter, !lineNamesAfter.isEmpty {
-            result += " [\(lineNamesAfter.map { W3C.CSSOM.Ident($0).description }.joined(separator: " "))]"
+            result += " [\(W3C.CSS.Serialization.joined(lineNamesAfter, separator: " ") { W3C.CSSOM.Ident($0).description })]"
         }
 
         return result
@@ -48,15 +48,15 @@ extension W3C.CSS.GridTemplate {
             return "none"
 
         case .rowsColumns(let rows, let columns):
-            let rowsStr = rows.map { $0.description }.joined(separator: " ")
-            let columnsStr = columns.map { $0.description }.joined(separator: " ")
+            let rowsStr = W3C.CSS.Serialization.joined(rows, separator: " ")
+            let columnsStr = W3C.CSS.Serialization.joined(columns, separator: " ")
             return "\(rowsStr) / \(columnsStr)"
 
         case .namedAreas(let rows, let columns):
-            let rowsStr = rows.map { $0.description }.joined(separator: " ")
+            let rowsStr = W3C.CSS.Serialization.joined(rows, separator: " ")
 
             if let columns, !columns.isEmpty {
-                let columnsStr = columns.map { $0.description }.joined(separator: " ")
+                let columnsStr = W3C.CSS.Serialization.joined(columns, separator: " ")
                 return "\(rowsStr) / \(columnsStr)"
             }
 

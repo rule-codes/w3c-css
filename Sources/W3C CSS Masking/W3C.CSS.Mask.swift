@@ -1,6 +1,6 @@
 public import W3C_CSS_Images
 import W3C_CSS_Positioning
-public import W3C_CSS_Shared
+public import W3C_CSS
 import W3C_CSS_Values
 
 extension W3C.CSS {
@@ -39,7 +39,7 @@ extension W3C.CSS.Mask: CustomStringConvertible {
             return config.description
 
         case .layers(let configs):
-            return configs.map { $0.description }.joined(separator: ", ")
+            return W3C.CSS.Serialization.joined(configs, separator: ", ")
 
         case .global(let global):
             return global.description

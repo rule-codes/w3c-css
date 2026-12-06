@@ -1,5 +1,5 @@
 import Testing
-import W3C_CSS_Shared
+import W3C_CSS
 
 @testable import W3C_CSS_Animations
 
@@ -151,7 +151,7 @@ extension `Performance Tests` {
     struct `AnimationName - Performance` {
         @Test(.timeLimit(.minutes(1)))
         func `creation 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 _ = W3C.CSS.AnimationName.keyframes(.init("animation-\(i)"))
             }
         }
@@ -166,7 +166,7 @@ extension `Performance Tests` {
 
         @Test(.timeLimit(.minutes(1)))
         func `string literal initialization 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 let _: W3C.CSS.AnimationName = W3C.CSS.AnimationName(stringLiteral: "animation-\(i)")
             }
         }

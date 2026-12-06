@@ -1,6 +1,6 @@
 import Testing
 import W3C
-import W3C_CSS_Shared
+import W3C_CSS
 import W3C_CSS_Values
 
 @testable import W3C_CSS_Color
@@ -211,7 +211,7 @@ extension `Performance Tests` {
     struct `AlphaValue - Performance` {
         @Test(.timeLimit(.minutes(1)))
         func `alpha value creation with number 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 let value = Double(i % 100) / 100.0
                 _ = W3C.CSS.AlphaValue.number(W3C.CSS.Number(value))
             }
@@ -219,7 +219,7 @@ extension `Performance Tests` {
 
         @Test(.timeLimit(.minutes(1)))
         func `alpha value creation with percentage 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 let value = Double(i % 100)
                 _ = W3C.CSS.AlphaValue.percentage(W3C.CSS.Percentage(value))
             }
@@ -236,7 +236,7 @@ extension `Performance Tests` {
 
         @Test(.timeLimit(.minutes(1)))
         func `alpha value description access 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 let value = Double(i % 100) / 100.0
                 let alpha = W3C.CSS.AlphaValue.number(W3C.CSS.Number(value))
                 _ = alpha.description
@@ -245,7 +245,7 @@ extension `Performance Tests` {
 
         @Test(.timeLimit(.minutes(1)))
         func `alpha value literal conversion 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 let value = Double(i % 100) / 100.0
                 let alpha: W3C.CSS.AlphaValue = W3C.CSS.AlphaValue.number(W3C.CSS.Number(value))
                 _ = alpha

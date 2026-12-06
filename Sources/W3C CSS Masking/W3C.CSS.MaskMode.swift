@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 import W3C_CSS_Values
 
 extension W3C.CSS {
@@ -35,7 +35,7 @@ extension W3C.CSS.MaskMode: CustomStringConvertible {
             return "match-source"
 
         case .multiple(let modes):
-            return modes.map { maskingMode in maskingMode.rawValue }.joined(separator: ", ")
+            return W3C.CSS.Serialization.joined(modes, separator: ", ") { maskingMode in maskingMode.rawValue }
 
         case .global(let global):
             return global.description

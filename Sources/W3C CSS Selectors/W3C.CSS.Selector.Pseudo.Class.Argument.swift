@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 
 extension W3C.CSS.Selector.Pseudo.Class {
     /// What a functional pseudo-class takes between its parentheses.
@@ -14,7 +14,7 @@ extension W3C.CSS.Selector.Pseudo.Class.Argument: CustomStringConvertible {
     public var description: String {
         switch self {
         case .selectors(let list): list.description
-        case .relative(let selectors): selectors.map(\.description).joined(separator: ", ")
+        case .relative(let selectors): W3C.CSS.Serialization.joined(selectors, separator: ", ")
         case .nth(let nth): nth.description
         case .identifier(let name): name
         }

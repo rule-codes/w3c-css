@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 import W3C_CSS_Values
 
 extension W3C.CSS {
@@ -89,7 +89,7 @@ extension W3C.CSS.TextUnderlinePosition: CustomStringConvertible {
             return "right"
 
         case .combined(let values):
-            return values.map { $0.description }.joined(separator: " ")
+            return W3C.CSS.Serialization.joined(values, separator: " ")
 
         case .global(let global):
             return global.description

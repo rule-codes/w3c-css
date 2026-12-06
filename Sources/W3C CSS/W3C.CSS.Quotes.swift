@@ -24,9 +24,9 @@ extension W3C.CSS.Quotes {
             return "auto"
 
         case .strings(let pairs):
-            return pairs.flatMap { pair in [W3C.CSSOM.String(pair.first).description, W3C.CSSOM.String(pair.second).description] }.joined(
-                separator: " "
-            )
+            return W3C.CSS.Serialization.joined(pairs, separator: " ") { pair in
+                "\(W3C.CSSOM.String(pair.first)) \(W3C.CSSOM.String(pair.second))"
+            }
 
         case .global(let global):
             return global.description

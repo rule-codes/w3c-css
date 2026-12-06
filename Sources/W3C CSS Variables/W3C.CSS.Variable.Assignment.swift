@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 
 extension W3C.CSS.Variable {
     /// A custom property set to a value: a property whose name is the variable's.

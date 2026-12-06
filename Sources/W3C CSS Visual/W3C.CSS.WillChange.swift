@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 
 extension W3C.CSS {
     public enum WillChange: Property {
@@ -30,7 +30,7 @@ extension W3C.CSS.WillChange {
             return "contents"
 
         case .properties(let props):
-            return props.map(\.description).joined(separator: ", ")
+            return W3C.CSS.Serialization.joined(props, separator: ", ")
 
         case .global(let global):
             return global.description

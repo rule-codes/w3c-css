@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 
 extension W3C.CSS {
     public enum BasicShape: Sendable, Hashable {
@@ -89,7 +89,7 @@ extension W3C.CSS.BasicShape: CustomStringConvertible {
             if let fillRule {
                 result += "\(fillRule.rawValue), "
             }
-            let pointsStr = points.map { "\($0.x) \($0.y)" }.joined(separator: ", ")
+            let pointsStr = W3C.CSS.Serialization.joined(points, separator: ", ") { "\($0.x) \($0.y)" }
             result += pointsStr + ")"
             return result
 

@@ -1,5 +1,5 @@
 public import Ordinal
-public import W3C_CSS_Shared
+public import W3C_CSS
 public import W3C_CSS_Syntax
 public import W3C_CSS_Values
 
@@ -37,14 +37,6 @@ extension W3C.CSS.FontPaletteValues {
         return palette
     }
 
-    @available(*, deprecated, message: "rewrite: basePalette(Ordinal(UInt(clamping: $0)))")
-    @_disfavoredOverload
-    public func basePalette(_ index: some BinaryInteger) -> W3C.CSS.FontPaletteValues {
-        var palette = self
-        palette = palette.setting("base-palette", String(index))
-        return palette
-    }
-
     public func basePalette(_ name: String) -> W3C.CSS.FontPaletteValues {
         var palette = self
         palette = palette.setting("base-palette", W3C.CSSOM.Ident(name).description)
@@ -53,10 +45,7 @@ extension W3C.CSS.FontPaletteValues {
 
     public func overrideColors(_ colors: [(Int, W3C.CSS.Color)]) -> W3C.CSS.FontPaletteValues {
         var palette = self
-        let colorString =
-            colors
-            .map { "\($0.0) \($0.1)" }
-            .joined(separator: ", ")
+        let colorString = W3C.CSS.Serialization.joined(colors, separator: ", ") { "\($0.0) \($0.1)" }
 
         if !colorString.isEmpty {
             palette = palette.setting("override-colors", colorString)

@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 
 extension W3C.CSS {
     public enum PaintOrder: Property {
@@ -28,7 +28,7 @@ extension W3C.CSS.PaintOrder: CustomStringConvertible {
                 return "normal"
             }
 
-            return layers.map { paintLayer in paintLayer.rawValue }.joined(separator: " ")
+            return W3C.CSS.Serialization.joined(layers, separator: " ") { paintLayer in paintLayer.rawValue }
 
         case .global(let global):
             return global.description

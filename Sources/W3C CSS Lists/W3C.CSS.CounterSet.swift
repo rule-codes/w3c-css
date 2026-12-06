@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 
 extension W3C.CSS {
     public enum CounterSet: Property {
@@ -30,12 +30,12 @@ extension W3C.CSS.CounterSet {
             return "\(name) \(value)"
 
         case .counters(let counters):
-            return counters.map { counter in
+            return W3C.CSS.Serialization.joined(counters, separator: " ") { counter in
                 guard let value = counter.value else {
                     return counter.name.description
                 }
                 return "\(counter.name) \(value)"
-            }.joined(separator: " ")
+            }
 
         case .global(let value):
             return value.description

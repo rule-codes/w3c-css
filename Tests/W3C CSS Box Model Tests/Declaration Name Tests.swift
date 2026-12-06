@@ -1,6 +1,6 @@
 import Testing
 import W3C_CSS_Box_Model
-import W3C_CSS_Shared
+import W3C_CSS
 
 extension W3C.CSS.Declaration {
     @Suite struct Naming {

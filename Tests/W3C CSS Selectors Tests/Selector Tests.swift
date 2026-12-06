@@ -1,6 +1,6 @@
 import Testing
 import W3C
-import W3C_CSS_Shared
+import W3C_CSS
 
 @testable import W3C_CSS_Selectors
 
@@ -353,28 +353,28 @@ extension `Performance Tests` {
     struct `Selector - Performance` {
         @Test(.timeLimit(.minutes(1)))
         func `type selector creation 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 _ = W3C.CSS.TypeSelector("div\(i)")
             }
         }
 
         @Test(.timeLimit(.minutes(1)))
         func `class selector creation 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 _ = W3C.CSS.ClassSelector("class-\(i)")
             }
         }
 
         @Test(.timeLimit(.minutes(1)))
         func `id selector creation 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 _ = W3C.CSS.IDSelector("id-\(i)")
             }
         }
 
         @Test(.timeLimit(.minutes(1)))
         func `attribute selector creation 50K times`() {
-            (0..<50_000).forEach { i in
+            for i in 0..<50_000 {
                 _ = W3C.CSS.AttributeSelector(
                     attribute: "data-id",
                     value: "\(i)",

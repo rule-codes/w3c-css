@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 import W3C_CSS_Values
 
 extension W3C.CSS {
@@ -44,7 +44,7 @@ extension W3C.CSS.BackgroundClip: CustomStringConvertible {
             return "border-area"
 
         case .multiple(let clips):
-            return clips.map { $0.description }.joined(separator: ", ")
+            return W3C.CSS.Serialization.joined(clips, separator: ", ")
 
         case .global(let global):
             return global.description

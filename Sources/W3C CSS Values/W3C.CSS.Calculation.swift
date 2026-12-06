@@ -1,5 +1,5 @@
 import Formatter
-public import W3C_CSS_Shared
+public import W3C_CSS
 public import W3C_CSS_Variables
 
 extension W3C.CSS {
@@ -101,8 +101,8 @@ extension W3C.CSS.Calculation {
         case .difference(let left, let right): "\(left.argument) - \(right.term)"
         case .product(let left, let right): "\(left.term) * \(right.term)"
         case .quotient(let left, let right): "\(left.term) / \(right.term)"
-        case .minimum(let values): "min(\(values.map(\.argument).joined(separator: ", ")))"
-        case .maximum(let values): "max(\(values.map(\.argument).joined(separator: ", ")))"
+        case .minimum(let values): "min(\(W3C.CSS.Serialization.joined(values, separator: ", ", \.argument)))"
+        case .maximum(let values): "max(\(W3C.CSS.Serialization.joined(values, separator: ", ", \.argument)))"
 
         case .clamp(let minimum, let preferred, let maximum):
             "clamp(\(minimum.argument), \(preferred.argument), \(maximum.argument))"

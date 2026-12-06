@@ -1,5 +1,5 @@
 public import W3C
-public import W3C_CSS_Shared
+public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS {
@@ -77,7 +77,10 @@ extension W3C.CSS.Gradient: CustomStringConvertible {
         _ interpolation: W3C.CSS.ColorInterpolationMethod?,
         _ colorStops: [ColorStop]
     ) -> String {
-        let prelude = (shape + [interpolation?.description]).compactMap { $0 }.joined(separator: " ")
+        let prelude = W3C.CSS.Serialization.joined(
+            (shape + [interpolation?.description]).lazy.compactMap { $0 },
+            separator: " "
+        ) { $0 }
         return name + "(" + (prelude.isEmpty ? "" : prelude + ", ") + formatColorStops(colorStops) + ")"
     }
 
@@ -105,12 +108,12 @@ extension W3C.CSS.Gradient: CustomStringConvertible {
     }
 
     private func formatColorStops(_ stops: [ColorStop]) -> String {
-        return stops.map { stop in
+        W3C.CSS.Serialization.joined(stops, separator: ", ") { stop in
             guard let position = stop.position else {
                 return stop.color.description
             }
             return "\(stop.color) \(position)"
-        }.joined(separator: ", ")
+        }
     }
 }
 

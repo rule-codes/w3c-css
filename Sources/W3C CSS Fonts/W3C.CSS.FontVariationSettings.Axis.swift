@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 
 extension W3C.CSS.FontVariationSettings {
     /// One variation axis: its four-letter tag and its value.

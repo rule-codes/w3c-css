@@ -1,6 +1,6 @@
 import Testing
 import W3C
-import W3C_CSS_Shared
+import W3C_CSS
 import W3C_CSS_Values
 
 @testable import W3C_CSS_Color
@@ -196,7 +196,7 @@ extension `Performance Tests` {
     struct `Hue - Performance` {
         @Test(.timeLimit(.minutes(1)))
         func `hue creation with number 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 let value = Double(i % 360)
                 _ = W3C.CSS.Hue.number(W3C.CSS.Number(value))
             }
@@ -204,7 +204,7 @@ extension `Performance Tests` {
 
         @Test(.timeLimit(.minutes(1)))
         func `hue creation with degrees 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 let value = Double(i % 360)
                 _ = W3C.CSS.Hue.angle(.deg(value))
             }
@@ -229,7 +229,7 @@ extension `Performance Tests` {
 
         @Test(.timeLimit(.minutes(1)))
         func `hue description access 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 let value = Double(i % 360)
                 let hue = W3C.CSS.Hue.angle(.deg(value))
                 _ = hue.description

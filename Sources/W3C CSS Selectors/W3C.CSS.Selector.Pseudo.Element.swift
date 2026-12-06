@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 
 extension W3C.CSS.Selector.Pseudo {
     /// A pseudo-element: a name, and for a functional pseudo-element its argument.

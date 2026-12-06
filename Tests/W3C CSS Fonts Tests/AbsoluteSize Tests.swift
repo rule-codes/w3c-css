@@ -1,6 +1,6 @@
 import Testing
 import W3C
-import W3C_CSS_Shared
+import W3C_CSS
 
 @testable import W3C_CSS_Fonts
 
@@ -225,7 +225,7 @@ extension `Performance Tests` {
             let sizes: [W3C.CSS.AbsoluteSize] = [
                 .xxSmall, .small, .medium, .large, .xxLarge,
             ]
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 _ = sizes[i % sizes.count].rawValue
             }
         }
@@ -244,7 +244,7 @@ extension `Performance Tests` {
             let sizes: [W3C.CSS.AbsoluteSize] = [
                 .xxSmall, .small, .medium, .large, .xxLarge,
             ]
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 _ = sizes[i % sizes.count] == medium
             }
         }

@@ -1,6 +1,6 @@
 import Testing
 import W3C
-import W3C_CSS_Shared
+import W3C_CSS
 import W3C_CSS_Values
 
 @testable import W3C_CSS_Color
@@ -158,7 +158,7 @@ extension `Performance Tests` {
     struct `NamedColor - Performance` {
         @Test(.timeLimit(.minutes(1)))
         func `named color description access 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 let color = W3C.CSS.NamedColor.allCases[i % W3C.CSS.NamedColor.allCases.count]
                 _ = color.description
             }
@@ -184,7 +184,7 @@ extension `Performance Tests` {
 
         @Test(.timeLimit(.minutes(1)))
         func `raw value access 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 let color = W3C.CSS.NamedColor.allCases[i % W3C.CSS.NamedColor.allCases.count]
                 _ = color.rawValue
             }

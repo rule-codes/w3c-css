@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS {
@@ -43,16 +43,16 @@ extension W3C.CSS.StrokeDasharray {
             return "none"
 
         case .numbers(let values):
-            return values.map { String($0) }.joined(separator: ", ")
+            return W3C.CSS.Serialization.joined(values, separator: ", ") { String($0) }
 
         case .lengths(let values):
-            return values.map { $0.description }.joined(separator: ", ")
+            return W3C.CSS.Serialization.joined(values, separator: ", ")
 
         case .percentages(let values):
-            return values.map { $0.description }.joined(separator: ", ")
+            return W3C.CSS.Serialization.joined(values, separator: ", ")
 
         case .lengthPercentages(let values):
-            return values.map { $0.description }.joined(separator: ", ")
+            return W3C.CSS.Serialization.joined(values, separator: ", ")
 
         case .global(let global):
             return global.description

@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 import W3C_CSS_Values
 
 extension W3C.CSS {
@@ -50,7 +50,7 @@ extension W3C.CSS.MaskOrigin: CustomStringConvertible {
             return "view-box"
 
         case .multiple(let origins):
-            return origins.map { origin in origin.rawValue }.joined(separator: ", ")
+            return W3C.CSS.Serialization.joined(origins, separator: ", ") { origin in origin.rawValue }
 
         case .global(let global):
             return global.description

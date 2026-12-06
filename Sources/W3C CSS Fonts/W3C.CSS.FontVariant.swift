@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 
 extension W3C.CSS {
     public enum FontVariant: Property {
@@ -30,7 +30,7 @@ extension W3C.CSS.FontVariant {
             return "small-caps"
 
         case .combination(let options):
-            return options.map { $0.description }.joined(separator: " ")
+            return W3C.CSS.Serialization.joined(options, separator: " ")
 
         case .global(let value):
             return value.description

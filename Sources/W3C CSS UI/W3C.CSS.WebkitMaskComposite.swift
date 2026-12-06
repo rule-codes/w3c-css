@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 import W3C_CSS_Values
 
 extension W3C.CSS {
@@ -34,7 +34,7 @@ extension W3C.CSS.WebkitMaskComposite {
             return compositeOperation.rawValue
 
         case .multiple(let operations):
-            return operations.map { compositeOperation in compositeOperation.rawValue }.joined(separator: ", ")
+            return W3C.CSS.Serialization.joined(operations, separator: ", ") { compositeOperation in compositeOperation.rawValue }
 
         case .global(let global):
             return global.description

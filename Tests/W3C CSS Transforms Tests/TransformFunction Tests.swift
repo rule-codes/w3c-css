@@ -1,6 +1,6 @@
 import Testing
 import W3C
-import W3C_CSS_Shared
+import W3C_CSS
 import W3C_CSS_Values
 
 @testable import W3C_CSS_Transforms
@@ -563,21 +563,21 @@ extension `Performance Tests` {
     struct `TransformFunction - Performance` {
         @Test(.timeLimit(.minutes(1)))
         func `translate creation 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 _ = W3C.CSS.TransformFunction.translate(i, i)
             }
         }
 
         @Test(.timeLimit(.minutes(1)))
         func `rotate creation 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 _ = W3C.CSS.TransformFunction.rotate(.deg(Double(i % 360)))
             }
         }
 
         @Test(.timeLimit(.minutes(1)))
         func `scale creation 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 _ = W3C.CSS.TransformFunction.scale(Double(i % 10) / 10.0)
             }
         }
@@ -585,14 +585,14 @@ extension `Performance Tests` {
         @Test(.timeLimit(.minutes(1)))
         func `transform comparison 100K times`() {
             let transform1 = W3C.CSS.TransformFunction.rotate(.deg(45))
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 _ = transform1 == W3C.CSS.TransformFunction.rotate(.deg(Double(i % 360)))
             }
         }
 
         @Test(.timeLimit(.minutes(1)))
         func `3D transform creation 10K times`() {
-            (0..<10_000).forEach { (i: Int) in
+            for i in 0..<10_000 {
                 let x: W3C.CSS.Length = .px(Double(i))
                 let y: W3C.CSS.Length = .px(Double(i * 2))
                 let z: W3C.CSS.Length = .px(Double(i * 3))

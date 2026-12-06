@@ -1,5 +1,5 @@
 import Testing
-import W3C_CSS_Shared
+import W3C_CSS
 import W3C_CSS_Values
 
 @testable import W3C_CSS_Animations
@@ -220,7 +220,7 @@ extension `Performance Tests` {
     struct `AnimationRange - Performance` {
         @Test(.timeLimit(.minutes(1)))
         func `creation 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 _ = W3C.CSS.AnimationRange.percentage(W3C.CSS.Percentage(Double(i % 100)))
             }
         }
@@ -235,7 +235,7 @@ extension `Performance Tests` {
 
         @Test(.timeLimit(.minutes(1)))
         func `complex range creation 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 _ = W3C.CSS.AnimationRange.startEnd(
                     .namedRange(.entry, W3C.CSS.Percentage(Double(i % 50))),
                     .namedRange(.exit, W3C.CSS.Percentage(50 + Double(i % 50)))

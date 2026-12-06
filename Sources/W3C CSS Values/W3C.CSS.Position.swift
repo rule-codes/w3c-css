@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 
 extension W3C.CSS {
     public enum Position: Sendable, Hashable {
@@ -58,7 +58,7 @@ extension W3C.CSS.Position: CustomStringConvertible {
             return value.description
 
         case .keywords(let keyword1, let keyword2):
-            return [keyword1, keyword2].map { keyword in keyword.rawValue }.joined(separator: " ")
+            return W3C.CSS.Serialization.joined([keyword1, keyword2], separator: " ") { keyword in keyword.rawValue }
 
         case .keywordValue(let keyword, let value):
             return "\(keyword.rawValue) \(value)"

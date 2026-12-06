@@ -1,5 +1,5 @@
 public import W3C_CSS_Images
-public import W3C_CSS_Shared
+public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS {
@@ -43,7 +43,7 @@ extension W3C.CSS.MaskImage: CustomStringConvertible {
             return image.description
 
         case .multiple(let images):
-            return images.map { $0.description }.joined(separator: ", ")
+            return W3C.CSS.Serialization.joined(images, separator: ", ")
 
         case .global(let global):
             return global.description

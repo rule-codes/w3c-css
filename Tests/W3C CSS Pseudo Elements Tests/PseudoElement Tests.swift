@@ -1,6 +1,6 @@
 import Testing
 import W3C
-import W3C_CSS_Shared
+import W3C_CSS
 
 @testable import W3C_CSS_Pseudo_Elements
 
@@ -430,14 +430,14 @@ extension `Performance Tests` {
 
         @Test(.timeLimit(.minutes(1)))
         func `parametric pseudo element creation 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 _ = W3C.CSS.Part("part-\(i)")
             }
         }
 
         @Test(.timeLimit(.minutes(1)))
         func `highlight creation 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 _ = W3C.CSS.Highlight("highlight-\(i)")
             }
         }

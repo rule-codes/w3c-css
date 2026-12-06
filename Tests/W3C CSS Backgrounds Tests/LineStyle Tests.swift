@@ -1,6 +1,6 @@
 import Testing
 import W3C
-import W3C_CSS_Shared
+import W3C_CSS
 import W3C_CSS_Values
 
 @testable import W3C_CSS_Backgrounds
@@ -255,7 +255,7 @@ extension `Performance Tests` {
     struct `LineStyle - Performance` {
         @Test(.timeLimit(.minutes(1)))
         func `line style raw value access 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 let style = W3C.CSS.LineStyle.allCases[i % W3C.CSS.LineStyle.allCases.count]
                 _ = style.rawValue
             }
@@ -263,7 +263,7 @@ extension `Performance Tests` {
 
         @Test(.timeLimit(.minutes(1)))
         func `line style property checks 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 let style = W3C.CSS.LineStyle.allCases[i % W3C.CSS.LineStyle.allCases.count]
                 _ = style.is3D
                 _ = style.isVisible
@@ -274,7 +274,7 @@ extension `Performance Tests` {
         @Test(.timeLimit(.minutes(1)))
         func `line style comparison 100K times`() {
             let solid = W3C.CSS.LineStyle.solid
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 let style = W3C.CSS.LineStyle.allCases[i % W3C.CSS.LineStyle.allCases.count]
                 _ = style == solid
             }

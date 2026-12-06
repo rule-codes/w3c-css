@@ -1,6 +1,6 @@
 import Testing
 import W3C
-import W3C_CSS_Shared
+import W3C_CSS
 import W3C_CSS_Values
 
 @testable import W3C_CSS_Color
@@ -240,7 +240,7 @@ extension `Performance Tests` {
     struct `HexColor - Performance` {
         @Test(.timeLimit(.minutes(1)))
         func `hex color creation from string 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 let digits = String(i % 0xFFFFFF, radix: 16)
                 let hex = "#" + String(repeating: "0", count: 6 - digits.count) + digits
                 _ = W3C.CSS.HexColor(hex)
@@ -249,7 +249,7 @@ extension `Performance Tests` {
 
         @Test(.timeLimit(.minutes(1)))
         func `hex color creation from RGB 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 let value = i % 256
                 _ = W3C.CSS.HexColor.rgb(value, value, value)
             }
@@ -257,7 +257,7 @@ extension `Performance Tests` {
 
         @Test(.timeLimit(.minutes(1)))
         func `hex color creation from RGBA 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 let value = i % 256
                 _ = W3C.CSS.HexColor.rgba(value, 0, 0, 0.5)
             }

@@ -1,6 +1,6 @@
 import Testing
 import W3C
-import W3C_CSS_Shared
+import W3C_CSS
 import W3C_CSS_Values
 
 @testable import W3C_CSS_Color
@@ -286,7 +286,7 @@ extension `Performance Tests` {
 
         @Test(.timeLimit(.minutes(1)))
         func `rgb color creation 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 let value = i % 256
                 _ = W3C.CSS.Color.rgb(value, value, value)
             }
@@ -294,7 +294,7 @@ extension `Performance Tests` {
 
         @Test(.timeLimit(.minutes(1)))
         func `rgba color creation 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 let value = i % 256
                 _ = W3C.CSS.Color.rgba(value, 0, 0, 0.5)
             }
@@ -302,7 +302,7 @@ extension `Performance Tests` {
 
         @Test(.timeLimit(.minutes(1)))
         func `hsl color creation 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 let hue = Double(i % 360)
                 _ = W3C.CSS.Color.hsl(.deg(hue), 50, 50)
             }

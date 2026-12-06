@@ -1,5 +1,5 @@
 import Testing
-import W3C_CSS_Shared
+import W3C_CSS
 
 @Suite struct `Quotes Tests` {
     @Test func `each quote is one escaped string`() {

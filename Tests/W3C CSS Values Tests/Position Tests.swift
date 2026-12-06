@@ -1,6 +1,6 @@
 import Testing
 import W3C
-import W3C_CSS_Shared
+import W3C_CSS
 
 @testable import W3C_CSS_Values
 
@@ -209,7 +209,7 @@ extension `Performance Tests` {
 
         @Test(.timeLimit(.minutes(1)))
         func `position values creation 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 _ = W3C.CSS.Position.values(.px(i), .px(i + 1))
             }
         }
@@ -217,7 +217,7 @@ extension `Performance Tests` {
         @Test(.timeLimit(.minutes(1)))
         func `position comparison 100K times`() {
             let pos1 = W3C.CSS.Position.center
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 _ = W3C.CSS.Position.values(.px(i), .px(i)) == pos1
             }
         }

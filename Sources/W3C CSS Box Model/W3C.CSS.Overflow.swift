@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 
 extension W3C.CSS {
     public enum Overflow: Property {
@@ -38,7 +38,7 @@ extension W3C.CSS.Overflow {
             return value.rawValue
 
         case .horizontalVertical(let x, let y):
-            return [x, y].map { value in value.rawValue }.joined(separator: " ")
+            return W3C.CSS.Serialization.joined([x, y], separator: " ") { value in value.rawValue }
 
         case .global(let global):
             return global.description

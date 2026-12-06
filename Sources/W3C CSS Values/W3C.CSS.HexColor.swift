@@ -1,7 +1,7 @@
 import IEEE_754
 import IETF_RFC_4648
 public import W3C
-public import W3C_CSS_Shared
+public import W3C_CSS
 
 extension W3C.CSS {
     public struct HexColor: Sendable, Hashable {

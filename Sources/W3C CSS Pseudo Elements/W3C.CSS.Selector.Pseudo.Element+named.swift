@@ -1,5 +1,5 @@
 public import W3C_CSS_Selectors
-public import W3C_CSS_Shared
+public import W3C_CSS
 
 extension W3C.CSS.Selector.Pseudo.Element {
     public static let before = Self("before")

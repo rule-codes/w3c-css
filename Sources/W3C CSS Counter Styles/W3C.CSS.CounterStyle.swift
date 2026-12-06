@@ -1,5 +1,5 @@
 public import Cardinal
-public import W3C_CSS_Shared
+public import W3C_CSS
 public import W3C_CSS_Syntax
 
 extension W3C.CSS {
@@ -28,16 +28,13 @@ extension W3C.CSS.CounterStyle {
 
     public func symbols(_ symbols: [String]) -> W3C.CSS.CounterStyle {
         var style = self
-        style = style.setting("symbols", symbols.map { W3C.CSSOM.String($0).description }.joined(separator: " "))
+        style = style.setting("symbols", W3C.CSS.Serialization.joined(symbols, separator: " ") { W3C.CSSOM.String($0).description })
         return style
     }
 
     public func additiveSymbols(_ symbols: [(Int, String)]) -> W3C.CSS.CounterStyle {
         var style = self
-        let symbolString =
-            symbols
-            .map { "\($0.0) \(W3C.CSSOM.String($0.1))" }
-            .joined(separator: " ")
+        let symbolString = W3C.CSS.Serialization.joined(symbols, separator: " ") { "\($0.0) \(W3C.CSSOM.String($0.1))" }
         style = style.setting("additive-symbols", symbolString)
         return style
     }
@@ -67,14 +64,6 @@ extension W3C.CSS.CounterStyle {
     }
 
     public func pad(length: Cardinal, symbol: String) -> W3C.CSS.CounterStyle {
-        var style = self
-        style = style.setting("pad", "\(length) \(W3C.CSSOM.String(symbol))")
-        return style
-    }
-
-    @available(*, deprecated, message: "rewrite: pad(length: Cardinal(UInt(clamping: $0)), symbol: $1)")
-    @_disfavoredOverload
-    public func pad(length: some BinaryInteger, symbol: String) -> W3C.CSS.CounterStyle {
         var style = self
         style = style.setting("pad", "\(length) \(W3C.CSSOM.String(symbol))")
         return style

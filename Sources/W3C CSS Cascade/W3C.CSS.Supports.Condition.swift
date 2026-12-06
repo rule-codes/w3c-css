@@ -1,5 +1,5 @@
 public import W3C_CSS_Selectors
-public import W3C_CSS_Shared
+public import W3C_CSS
 import W3C_CSS_Syntax
 
 extension W3C.CSS.Supports {
@@ -24,8 +24,8 @@ extension W3C.CSS.Supports.Condition: CustomStringConvertible {
         case .fontTech(let fontTechnology): "font-tech(\(fontTechnology.rawValue))"
         case .fontFormat(let fontFormat): "font-format(\(fontFormat.rawValue))"
         case .not(let condition): "not " + condition.inParens
-        case .and(let conditions): conditions.map(\.inParens).joined(separator: " and ")
-        case .or(let conditions): conditions.map(\.inParens).joined(separator: " or ")
+        case .and(let conditions): W3C.CSS.Serialization.joined(conditions, separator: " and ", \.inParens)
+        case .or(let conditions): W3C.CSS.Serialization.joined(conditions, separator: " or ", \.inParens)
         }
     }
 

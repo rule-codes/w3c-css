@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS {
@@ -44,7 +44,7 @@ extension W3C.CSS.MaskSize: CustomStringConvertible {
             return "\(width) \(height)"
 
         case .multiple(let sizes):
-            return sizes.map { $0.description }.joined(separator: ", ")
+            return W3C.CSS.Serialization.joined(sizes, separator: ", ")
 
         case .global(let global):
             return global.description

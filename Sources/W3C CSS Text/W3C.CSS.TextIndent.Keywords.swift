@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 
 extension W3C.CSS.TextIndent {
     /// The keywords that may follow the indentation: `hanging` inverts which lines are indented, and

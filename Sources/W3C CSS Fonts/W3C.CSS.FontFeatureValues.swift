@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 public import W3C_CSS_Syntax
 
 extension W3C.CSS {
@@ -23,7 +23,7 @@ extension W3C.CSS.FontFeatureValues {
 
     /// The families, each as a string, separated by commas.
     public var prelude: String {
-        families.map { W3C.CSSOM.String($0).description }.joined(separator: ", ")
+        W3C.CSS.Serialization.joined(families, separator: ", ") { W3C.CSSOM.String($0).description }
     }
 
     public var rule: W3C.CSS.Rule {
@@ -51,7 +51,7 @@ extension W3C.CSS.FontFeatureValues {
     }
 
     public func styleset(_ features: KeyValuePairs<String, [Int]>) -> W3C.CSS.FontFeatureValues {
-        naming("styleset", features.map { ($0.key, $0.value.map(String.init).joined(separator: " ")) })
+        naming("styleset", features.map { ($0.key, W3C.CSS.Serialization.joined($0.value, separator: " ")) })
     }
 
     public func stylistic(_ features: KeyValuePairs<String, Int>) -> W3C.CSS.FontFeatureValues {

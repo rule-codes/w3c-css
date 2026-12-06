@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 
 extension W3C.CSS {
     public enum OverflowWrap: Property, Sendable, Hashable, CustomStringConvertible {

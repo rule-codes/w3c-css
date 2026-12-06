@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS {
@@ -49,7 +49,7 @@ extension W3C.CSS.GridAutoColumns {
             return "fit-content(\(value))"
 
         case .multiple(let tracks):
-            return tracks.map { $0.description }.joined(separator: " ")
+            return W3C.CSS.Serialization.joined(tracks, separator: " ")
 
         case .lengthPercentage(let value):
             return value.description

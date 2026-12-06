@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 
 extension W3C.CSS.FontSynthesis {
     public enum SynthesisOption: String, Sendable, CustomStringConvertible {

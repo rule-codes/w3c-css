@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 
 extension W3C.CSS {
     /// A type selector: the name of an element (Selectors Level 4, section 5.1).

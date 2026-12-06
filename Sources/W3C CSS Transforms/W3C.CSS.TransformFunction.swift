@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS {
@@ -148,7 +148,7 @@ extension W3C.CSS.TransformFunction: CustomStringConvertible {
             return "matrix(\(a), \(b), \(c), \(d), \(tx), \(ty))"
 
         case .matrix3d(let values):
-            let valuesString = values.map({ $0.description }).joined(separator: ", ")
+            let valuesString = W3C.CSS.Serialization.joined(values, separator: ", ")
             return "matrix3d(\(valuesString))"
 
         case .perspective(let distance):

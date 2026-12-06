@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 
 extension W3C.CSS {
     /// The `@import` rule (CSS Cascading Level 5, section 2): a style sheet's url, the layer it goes into,

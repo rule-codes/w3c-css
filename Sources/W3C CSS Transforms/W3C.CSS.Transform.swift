@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS {
@@ -123,7 +123,7 @@ extension W3C.CSS.Transform: CustomStringConvertible {
             return function.description
 
         case .compound(let functions):
-            return functions.map { $0.description }.joined(separator: " ")
+            return W3C.CSS.Serialization.joined(functions, separator: " ")
 
         case .global(let global):
             return global.description

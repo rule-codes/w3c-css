@@ -1,6 +1,6 @@
 import Testing
 import W3C_CSS_Grid
-import W3C_CSS_Shared
+import W3C_CSS
 
 extension W3C.CSS.GridAutoFlow {
     @Suite struct Serialization {

@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 import W3C_CSS_Values
 
 extension W3C.CSS {
@@ -42,7 +42,7 @@ extension W3C.CSS.TextSpacing: CustomStringConvertible {
             return "auto"
 
         case .custom(let options):
-            return options.map { textSpacingOption in textSpacingOption.rawValue }.joined(separator: " ")
+            return W3C.CSS.Serialization.joined(options, separator: " ") { textSpacingOption in textSpacingOption.rawValue }
 
         case .global(let global):
             return global.description

@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 public import W3C_CSS_Syntax
 public import W3C_CSS_Values
 
@@ -12,7 +12,7 @@ extension W3C.CSS {
             self.queries = queries
         }
 
-        public init(_ type: MediaType) {
+        public init(_ type: Category) {
             self.init([.type(type)])
         }
     }
@@ -22,7 +22,7 @@ extension W3C.CSS.Media {
     public static let identifier: String = "media"
 
     /// The query list as CSSOM serializes it: queries separated by a comma and a space.
-    public var prelude: String { queries.map(\.description).joined(separator: ", ") }
+    public var prelude: String { W3C.CSS.Serialization.joined(queries, separator: ", ") }
 
     public var description: String { prelude }
 
@@ -41,7 +41,12 @@ extension W3C.CSS.Media {
 
     /// Where it does not hold: by De Morgan, where none of its queries holds.
     public func not() -> W3C.CSS.Media {
-        queries.map { W3C.CSS.Media([$0.negated]) }.reduce(nil) { $0?.and($1) ?? $1 } ?? self
+        var result: W3C.CSS.Media?
+        for query in queries {
+            let negated = W3C.CSS.Media([query.negated])
+            result = result?.and(negated) ?? negated
+        }
+        return result ?? self
     }
 
     public func only() -> W3C.CSS.Media {

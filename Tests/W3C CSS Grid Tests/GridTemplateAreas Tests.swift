@@ -1,6 +1,6 @@
 import Testing
 import W3C_CSS_Grid
-import W3C_CSS_Shared
+import W3C_CSS
 
 @Suite struct `GridTemplateAreas Tests` {
     @Test func `each row is an escaped string`() {

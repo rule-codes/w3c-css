@@ -1,6 +1,6 @@
 public import W3C_CSS_Color
 public import W3C_CSS_Images
-public import W3C_CSS_Shared
+public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS {
@@ -67,7 +67,7 @@ extension W3C.CSS.Background: CustomStringConvertible {
             if layers.isEmpty {
                 return "none"
             }
-            return layers.map { $0.description }.joined(separator: ", ")
+            return W3C.CSS.Serialization.joined(layers, separator: ", ")
 
         case .color(let color):
             return color.description

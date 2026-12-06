@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 import W3C_CSS_Values
 
 extension W3C.CSS {
@@ -37,7 +37,7 @@ extension W3C.CSS.HangingPunctuation: CustomStringConvertible {
             return "none"
 
         case .options(let options):
-            return options.map { hangingPunctuationOption in hangingPunctuationOption.rawValue }.joined(separator: " ")
+            return W3C.CSS.Serialization.joined(options, separator: " ") { hangingPunctuationOption in hangingPunctuationOption.rawValue }
 
         case .global(let global):
             return global.description

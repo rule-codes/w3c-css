@@ -1,6 +1,6 @@
 import Testing
 import W3C
-import W3C_CSS_Shared
+import W3C_CSS
 
 @testable import W3C_CSS_Values
 
@@ -229,7 +229,7 @@ extension `Performance Tests` {
     struct `Angle - Performance` {
         @Test(.timeLimit(.minutes(1)))
         func `angle creation 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 _ = W3C.CSS.Angle.deg(Double(i))
             }
         }
@@ -237,14 +237,14 @@ extension `Performance Tests` {
         @Test(.timeLimit(.minutes(1)))
         func `angle comparison 100K times`() {
             let angle1 = W3C.CSS.Angle.deg(45)
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 _ = W3C.CSS.Angle.deg(Double(i)) == angle1
             }
         }
 
         @Test(.timeLimit(.minutes(1)))
         func `angle unit variations 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 let d = Double(i)
                 _ = W3C.CSS.Angle.deg(d)
                 _ = W3C.CSS.Angle.rad(d)

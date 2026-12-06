@@ -1,6 +1,6 @@
 import Testing
 import W3C
-import W3C_CSS_Shared
+import W3C_CSS
 
 @testable import W3C_CSS_Values
 
@@ -190,14 +190,14 @@ extension `Performance Tests` {
     struct `AnglePercentage - Performance` {
         @Test(.timeLimit(.minutes(1)))
         func `angle percentage creation 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 _ = W3C.CSS.AnglePercentage.angle(.deg(Double(i)))
             }
         }
 
         @Test(.timeLimit(.minutes(1)))
         func `percentage creation 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 _ = W3C.CSS.AnglePercentage.percentage(W3C.CSS.Percentage(i))
             }
         }
@@ -205,14 +205,14 @@ extension `Performance Tests` {
         @Test(.timeLimit(.minutes(1)))
         func `angle percentage comparison 100K times`() {
             let ap1 = W3C.CSS.AnglePercentage.angle(.deg(45))
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 _ = W3C.CSS.AnglePercentage.angle(.deg(Double(i))) == ap1
             }
         }
 
         @Test(.timeLimit(.minutes(1)))
         func `literal creation 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 let _: W3C.CSS.AnglePercentage = W3C.CSS.AnglePercentage(integerLiteral: i)
             }
         }

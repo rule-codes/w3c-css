@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 
 extension W3C.CSS {
     /// An environment variable a user agent defines (CSS Environment Variables Level 1).

@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 
 extension W3C.CSS {
     public enum FontVariantNumeric: Property {
@@ -36,7 +36,7 @@ extension W3C.CSS.FontVariantNumeric: CustomStringConvertible {
             return "normal"
 
         case .options(let options):
-            return options.map { numericOption in numericOption.rawValue }.joined(separator: " ")
+            return W3C.CSS.Serialization.joined(options, separator: " ") { numericOption in numericOption.rawValue }
 
         case .global(let global):
             return global.description

@@ -1,5 +1,5 @@
 import Testing
-import W3C_CSS_Shared
+import W3C_CSS
 
 @testable import W3C_CSS_Values
 
@@ -343,14 +343,14 @@ extension `Performance Tests` {
     struct `Length - Performance` {
         @Test(.timeLimit(.minutes(1)))
         func `length creation 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 _ = W3C.CSS.Length.px(Double(i))
             }
         }
 
         @Test(.timeLimit(.minutes(1)))
         func `length arithmetic 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 _ = W3C.CSS.Length.px(Double(i)) + W3C.CSS.Length.px(Double(i + 1))
             }
         }
@@ -358,14 +358,14 @@ extension `Performance Tests` {
         @Test(.timeLimit(.minutes(1)))
         func `length comparison 100K times`() {
             let length1 = W3C.CSS.Length.px(50)
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 _ = W3C.CSS.Length.px(Double(i)) == length1
             }
         }
 
         @Test(.timeLimit(.minutes(1)))
         func `length factory method 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 _ = Double(i).px
             }
         }

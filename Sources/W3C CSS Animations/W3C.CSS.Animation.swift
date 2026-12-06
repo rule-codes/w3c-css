@@ -1,5 +1,5 @@
 import W3C_CSS_Easing
-public import W3C_CSS_Shared
+public import W3C_CSS
 import W3C_CSS_Values
 
 extension W3C.CSS {
@@ -43,7 +43,7 @@ extension W3C.CSS.Animation: CustomStringConvertible {
             return properties.description
 
         case .multiple(let animations):
-            return animations.map { $0.description }.joined(separator: ", ")
+            return W3C.CSS.Serialization.joined(animations, separator: ", ")
 
         case .none:
             return "none"

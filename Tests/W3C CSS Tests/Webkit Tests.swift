@@ -1,6 +1,6 @@
 import Testing
 
-@testable import W3C_CSS_Shared
+@testable import W3C_CSS
 
 @Suite
 struct `Webkit Tests` {

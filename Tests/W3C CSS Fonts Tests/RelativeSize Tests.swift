@@ -1,6 +1,6 @@
 import Testing
 import W3C
-import W3C_CSS_Shared
+import W3C_CSS
 
 @testable import W3C_CSS_Fonts
 
@@ -202,7 +202,7 @@ extension `Performance Tests` {
         @Test(.timeLimit(.minutes(1)))
         func `relative size raw value access 100K times`() {
             let sizes = W3C.CSS.RelativeSize.allCases
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 _ = sizes[i % sizes.count].rawValue
             }
         }
@@ -219,7 +219,7 @@ extension `Performance Tests` {
         func `relative size comparison 100K times`() {
             let smaller = W3C.CSS.RelativeSize.smaller
             let sizes = W3C.CSS.RelativeSize.allCases
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 _ = sizes[i % sizes.count] == smaller
             }
         }

@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 
 extension W3C.CSS {
     public enum GridTemplateRows: Property {
@@ -52,21 +52,21 @@ extension W3C.CSS.GridTemplateRows {
             return "none"
 
         case .tracks(let sizes):
-            return sizes.map { $0.description }.joined(separator: " ")
+            return W3C.CSS.Serialization.joined(sizes, separator: " ")
 
         case .named(let namedTracks):
-            return namedTracks.map { $0.description }.joined(separator: " ")
+            return W3C.CSS.Serialization.joined(namedTracks, separator: " ")
 
         case .repeat(let count, let sizes):
-            let sizeStr = sizes.map { $0.description }.joined(separator: " ")
+            let sizeStr = W3C.CSS.Serialization.joined(sizes, separator: " ")
             return "repeat(\(count), \(sizeStr))"
 
         case .autoFill(let sizes):
-            let sizeStr = sizes.map { $0.description }.joined(separator: " ")
+            let sizeStr = W3C.CSS.Serialization.joined(sizes, separator: " ")
             return "repeat(auto-fill, \(sizeStr))"
 
         case .autoFit(let sizes):
-            let sizeStr = sizes.map { $0.description }.joined(separator: " ")
+            let sizeStr = W3C.CSS.Serialization.joined(sizes, separator: " ")
             return "repeat(auto-fit, \(sizeStr))"
 
         case .subgrid:

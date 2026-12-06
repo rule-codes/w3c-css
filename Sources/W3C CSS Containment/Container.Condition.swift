@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 import W3C_CSS_Syntax
 import W3C_CSS_Values
 
@@ -48,8 +48,8 @@ extension W3C.CSS.Container.Condition: CustomStringConvertible {
         case .scrollState(let state): "scroll-state(\(state.description))"
         case .style(let declaration): "style(\(declaration.name.text): \(declaration.value))"
         case .not(let condition): "not " + condition.inParens
-        case .and(let conditions): conditions.map(\.inParens).joined(separator: " and ")
-        case .or(let conditions): conditions.map(\.inParens).joined(separator: " or ")
+        case .and(let conditions): W3C.CSS.Serialization.joined(conditions, separator: " and ", \.inParens)
+        case .or(let conditions): W3C.CSS.Serialization.joined(conditions, separator: " or ", \.inParens)
         }
     }
 

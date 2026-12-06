@@ -2,23 +2,13 @@ import Formatter
 public import Geometry
 import Numeric
 
-extension Geometry.Path where Scalar == Double, Space == W3C.CSS.Space {
-    public struct Context {
-        let path: Geometry<Double, W3C.CSS.Space>.Path
-
-        init(_ path: Geometry<Double, W3C.CSS.Space>.Path) {
-            self.path = path
-        }
-    }
-}
-
-extension Geometry.Path.Context {
+extension W3C.CSS.Figure where Value == Geometry<Double, W3C.CSS.Space>.Path {
     // swift-linter:disable:next raw concept
-    // REASON: CSS text for the clip-path property (a basic shape such as `circle(...)`), not a file path.
+    // REASON: CSS text for the clip-path property (a basic shape such as `circle(...)`), not a file value.
     public var clipPath: String {
         var d = ""
 
-        for (subpathIndex, subpath) in path.subpaths.enumerated() {
+        for (subpathIndex, subpath) in value.subpaths.enumerated() {
             if subpathIndex == 0 {
                 d += "M"
             } else {

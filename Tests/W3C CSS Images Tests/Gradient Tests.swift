@@ -1,6 +1,6 @@
 import Testing
 import W3C
-import W3C_CSS_Shared
+import W3C_CSS
 import W3C_CSS_Values
 
 @testable import W3C_CSS_Images
@@ -577,7 +577,7 @@ extension `Performance Tests` {
                 to: .right,
                 colors: [.named(.red), .named(.blue)]
             )
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 let side: W3C.CSS.Gradient.Direction.Side = (i % 2 == 0) ? .right : .left
                 _ =
                     gradient1

@@ -1,6 +1,6 @@
 import Testing
 import W3C
-import W3C_CSS_Shared
+import W3C_CSS
 
 @testable import W3C_CSS_Values
 
@@ -201,14 +201,14 @@ extension `Performance Tests` {
     struct `FrequencyPercentage - Performance` {
         @Test(.timeLimit(.minutes(1)))
         func `frequency percentage creation 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 _ = W3C.CSS.FrequencyPercentage.hz(W3C.CSS.Number(i))
             }
         }
 
         @Test(.timeLimit(.minutes(1)))
         func `percentage creation 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 _ = W3C.CSS.FrequencyPercentage.percentage(W3C.CSS.Percentage(i))
             }
         }
@@ -216,14 +216,14 @@ extension `Performance Tests` {
         @Test(.timeLimit(.minutes(1)))
         func `frequency percentage comparison 100K times`() {
             let fp1 = W3C.CSS.FrequencyPercentage.hz(440)
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 _ = W3C.CSS.FrequencyPercentage.hz(W3C.CSS.Number(i)) == fp1
             }
         }
 
         @Test(.timeLimit(.minutes(1)))
         func `factory method 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 _ = W3C.CSS.FrequencyPercentage.khz(W3C.CSS.Number(i))
             }
         }

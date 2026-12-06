@@ -1,5 +1,5 @@
 public import Cardinal
-public import W3C_CSS_Shared
+public import W3C_CSS
 import W3C_CSS_Values
 
 extension W3C.CSS {
@@ -19,12 +19,6 @@ extension W3C.CSS.ColumnCount {
     public static func columns(_ count: Cardinal) -> W3C.CSS.ColumnCount {
 
         return .count(Swift.max(1, Int(clamping: count)))
-    }
-
-    @available(*, deprecated, message: "rewrite: columns(Cardinal(UInt(clamping: $0)))")
-    @_disfavoredOverload
-    public static func columns(_ count: some BinaryInteger) -> W3C.CSS.ColumnCount {
-        columns(Cardinal(UInt(clamping: count)))
     }
 
     public var description: String {

@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 import W3C_CSS_Values
 
 extension W3C.CSS {
@@ -25,8 +25,8 @@ extension W3C.CSS.Grid {
             return "none"
 
         case .template(let rows, let columns):
-            let rowsStr = rows.map { $0.description }.joined(separator: " ")
-            let columnsStr = columns.map { $0.description }.joined(separator: " ")
+            let rowsStr = W3C.CSS.Serialization.joined(rows, separator: " ")
+            let columnsStr = W3C.CSS.Serialization.joined(columns, separator: " ")
             return "\(rowsStr) / \(columnsStr)"
 
         case .autoFlow(let direction, let density, let trackSize):
@@ -39,7 +39,7 @@ extension W3C.CSS.Grid {
             }
 
         case .explicit(let tracks, let autoFlow):
-            let tracksStr = tracks.map { $0.description }.joined(separator: " ")
+            let tracksStr = W3C.CSS.Serialization.joined(tracks, separator: " ")
             return switch autoFlow.direction {
             case .row: "\(autoFlow) / \(tracksStr)"
             case .column: "\(tracksStr) / \(autoFlow)"
@@ -98,7 +98,7 @@ extension W3C.CSS.GridTrackSize {
             value.description
 
         case .repeat(let count, let tracks):
-            "repeat(\(count), \(tracks.map(\.description).joined(separator: " ")))"
+            "repeat(\(count), \(W3C.CSS.Serialization.joined(tracks, separator: " ")))"
         }
     }
 }

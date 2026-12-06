@@ -1,6 +1,6 @@
 import Testing
 import W3C_CSS_Cascade
-import W3C_CSS_Shared
+import W3C_CSS
 
 @Suite struct `All Tests` {
     @Test func `the all shorthand takes the css-wide keywords`() {

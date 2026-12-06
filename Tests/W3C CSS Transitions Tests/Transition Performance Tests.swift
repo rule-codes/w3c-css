@@ -2,7 +2,7 @@
     import Benchmark
     import Testing
     import W3C_CSS_Easing
-    import W3C_CSS_Shared
+    import W3C_CSS
     import W3C_CSS_Transitions
     import W3C_CSS_Values
 

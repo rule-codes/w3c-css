@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 
 extension W3C.CSS.BorderImageSlice {
     /// Whether the middle part of the image is kept: the `fill` keyword keeps it, and without it the middle is discarded.

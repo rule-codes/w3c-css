@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 import W3C_CSS_Values
 
 extension W3C.CSS {
@@ -31,7 +31,7 @@ extension W3C.CSS.PositionVisibility {
             return "no-overflow"
 
         case .combined(let conditions):
-            return conditions.map { condition in condition.rawValue }.joined(separator: " ")
+            return W3C.CSS.Serialization.joined(conditions, separator: " ") { condition in condition.rawValue }
 
         case .global(let global):
             return global.description

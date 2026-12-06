@@ -1,5 +1,5 @@
 import Testing
-import W3C_CSS_Shared
+import W3C_CSS
 import W3C_CSS_Values
 
 @testable import W3C_CSS_Animations
@@ -138,7 +138,7 @@ extension `Performance Tests` {
     struct `AnimationDelay - Performance` {
         @Test(.timeLimit(.minutes(1)))
         func `creation 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 _ = W3C.CSS.AnimationDelay.ms(Double(i))
             }
         }
@@ -153,7 +153,7 @@ extension `Performance Tests` {
 
         @Test(.timeLimit(.minutes(1)))
         func `Time object creation 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 _ = W3C.CSS.AnimationDelay.time(W3C.CSS.Time.s(Double(i)))
             }
         }

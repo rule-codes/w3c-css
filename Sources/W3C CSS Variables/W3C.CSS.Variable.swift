@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 
 extension W3C.CSS {
     /// A custom property, typed by the value it holds (CSS Custom Properties for Cascading Variables Level 1).

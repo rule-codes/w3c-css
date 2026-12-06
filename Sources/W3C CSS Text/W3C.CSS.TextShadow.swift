@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS {
@@ -87,7 +87,7 @@ extension W3C.CSS.TextShadow: CustomStringConvertible {
             return shadow.description
 
         case .shadows(let shadows):
-            return shadows.map { $0.description }.joined(separator: ", ")
+            return W3C.CSS.Serialization.joined(shadows, separator: ", ")
 
         case .global(let global):
             return global.description

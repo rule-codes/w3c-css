@@ -576,11 +576,11 @@ extension `Compositing Tests` {
         @Test
         func `It starts exactly at the value, ends at the other up to rounding, and stays between them`() {
             let pixels = Tests.pixels.map(Premultiplied.init)
-            pixels.forEach { from in
-                pixels.forEach { to in
+            for from in pixels {
+                for to in pixels {
                     #expect(from.interpolated(to: to, at: 0) == from)
                     #expect(Tests.close(from.interpolated(to: to, at: 1), to))
-                    Tests.levels.forEach { parameter in
+                    for parameter in Tests.levels {
                         let result = from.interpolated(to: to, at: parameter)
                         #expect(Self.between(result.color.red, from.color.red, to.color.red))
                         #expect(Self.between(result.color.green, from.color.green, to.color.green))
@@ -593,8 +593,8 @@ extension `Compositing Tests` {
 
         @Test
         func `Two equal values give that value at every parameter`() {
-            Tests.pixels.map(Premultiplied.init).forEach { pixel in
-                [-1, 0, 0.1, 1 / 3, 0.9, 1, 7].forEach { parameter in
+            for pixel in Tests.pixels.map(Premultiplied.init) {
+                for parameter in [-1, 0, 0.1, 1 / 3, 0.9, 1, 7] {
                     #expect(pixel.interpolated(to: pixel, at: parameter) == pixel)
                 }
             }

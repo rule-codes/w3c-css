@@ -1,5 +1,5 @@
 public import W3C
-public import W3C_CSS_Shared
+public import W3C_CSS
 
 extension W3C.CSS.Dir {
     public enum Direction: String, Sendable, Hashable {

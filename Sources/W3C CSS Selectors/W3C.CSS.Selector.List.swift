@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 
 extension W3C.CSS.Selector {
     /// A selector list: complex selectors separated by commas.
@@ -19,6 +19,6 @@ extension W3C.CSS.Selector.List: ExpressibleByArrayLiteral {
 
 extension W3C.CSS.Selector.List: CustomStringConvertible {
     public var description: String {
-        selectors.map(\.description).joined(separator: ", ")
+        W3C.CSS.Serialization.joined(selectors, separator: ", ")
     }
 }

@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 import W3C_CSS_Values
 
 extension W3C.CSS {
@@ -32,7 +32,7 @@ extension W3C.CSS.PositionTryFallbacks {
             return tryTactic.rawValue
 
         case .tactics(let tactics):
-            return tactics.map { tryTactic in tryTactic.rawValue }.joined(separator: ", ")
+            return W3C.CSS.Serialization.joined(tactics, separator: ", ") { tryTactic in tryTactic.rawValue }
 
         case .positionArea(let area):
             return area.description
@@ -41,7 +41,7 @@ extension W3C.CSS.PositionTryFallbacks {
             return option.description
 
         case .combined(let options):
-            return options.map { $0.description }.joined(separator: ", ")
+            return W3C.CSS.Serialization.joined(options, separator: ", ")
 
         case .global(let global):
             return global.description

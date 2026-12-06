@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 
 extension W3C.CSS {
     public enum CounterReset: Property {
@@ -40,14 +40,14 @@ extension W3C.CSS.CounterReset {
             return "reversed(\(name)) \(value)"
 
         case .counters(let counters):
-            return counters.map { counter in
+            return W3C.CSS.Serialization.joined(counters, separator: " ") { counter in
                 let nameStr =
                     counter.reversed ? "reversed(\(counter.name))" : counter.name.description
                 guard let value = counter.value else {
                     return nameStr
                 }
                 return "\(nameStr) \(value)"
-            }.joined(separator: " ")
+            }
 
         case .global(let value):
             return value.description

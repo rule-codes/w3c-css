@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 import W3C_CSS_Values
 
 extension W3C.CSS {
@@ -31,19 +31,19 @@ extension W3C.CSS.PositionArea {
             return "none"
 
         case .physical(let v, let h):
-            return [v, h].map { physical in physical.rawValue }.joined(separator: " ")
+            return W3C.CSS.Serialization.joined([v, h], separator: " ") { physical in physical.rawValue }
 
         case .logical(let v, let h):
-            return [v, h].map { logical in logical.rawValue }.joined(separator: " ")
+            return W3C.CSS.Serialization.joined([v, h], separator: " ") { logical in logical.rawValue }
 
         case .selfLogical(let v, let h):
-            return [v, h].map { selfLogical in selfLogical.rawValue }.joined(separator: " ")
+            return W3C.CSS.Serialization.joined([v, h], separator: " ") { selfLogical in selfLogical.rawValue }
 
         case .startEnd(let v, let h):
-            return [v, h].map { startEnd in startEnd.rawValue }.joined(separator: " ")
+            return W3C.CSS.Serialization.joined([v, h], separator: " ") { startEnd in startEnd.rawValue }
 
         case .selfStartEnd(let v, let h):
-            return [v, h].map { selfStartEnd in selfStartEnd.rawValue }.joined(separator: " ")
+            return W3C.CSS.Serialization.joined([v, h], separator: " ") { selfStartEnd in selfStartEnd.rawValue }
 
         case .single(let keyword):
             return keyword.rawValue

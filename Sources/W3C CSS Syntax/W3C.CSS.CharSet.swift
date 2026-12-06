@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 
 extension W3C.CSS {
     /// The `@charset` rule (CSS Syntax Level 3, section 8.2): the encoding, as a string.

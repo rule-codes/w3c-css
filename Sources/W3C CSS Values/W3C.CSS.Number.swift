@@ -1,6 +1,6 @@
 import Formatter
 import IEEE_754
-public import W3C_CSS_Shared
+public import W3C_CSS
 
 extension W3C.CSS {
     /// A `<number>`: a literal, or the math function that computes it (CSS Values Level 4, section 5.2).

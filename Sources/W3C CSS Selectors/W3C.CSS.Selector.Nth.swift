@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 
 extension W3C.CSS.Selector {
     /// The An+B notation (CSS Syntax Level 3, section 6).

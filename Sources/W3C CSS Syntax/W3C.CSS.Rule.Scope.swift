@@ -1,5 +1,5 @@
 public import W3C_CSS_Selectors
-public import W3C_CSS_Shared
+public import W3C_CSS
 
 extension W3C.CSS.Rule {
     /// The `@scope` rule's prelude (CSS Cascading Level 6, section 2.2): its roots and its limits.

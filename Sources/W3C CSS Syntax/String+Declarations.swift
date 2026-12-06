@@ -1,4 +1,4 @@
-internal import W3C_CSS_Shared
+internal import W3C_CSS
 
 extension String {
     /// A declaration block as CSSOM serializes it, after the opening brace: each declaration
@@ -13,10 +13,9 @@ extension String {
     /// The rules of a block, each on a line of its own and every line indented by two spaces.
     init(rules: [W3C.CSS.Rule]) {
         self = rules.reduce(into: "") { text, rule in
-            text +=
-                "\n"
-                + rule.description.split(separator: "\n", omittingEmptySubsequences: false)
-                .map { "  " + $0 }.joined(separator: "\n")
+            for line in rule.description.split(separator: "\n", omittingEmptySubsequences: false) {
+                text += "\n  " + line
+            }
         }
     }
 }

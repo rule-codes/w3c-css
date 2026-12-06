@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 import W3C_CSS_Values
 
 extension W3C.CSS.Rule.Property {
@@ -55,7 +55,7 @@ extension W3C.CSS.Rule.Property.SyntaxType {
     }
 
     public static func any(_ types: W3C.CSS.Rule.Property.SyntaxType...) -> String {
-        let typeList = types.map { syntaxType in syntaxType.rawValue }.joined(separator: " | ")
+        let typeList = W3C.CSS.Serialization.joined(types, separator: " | ") { syntaxType in syntaxType.rawValue }
         return "[ \(typeList) ]+"
     }
 }

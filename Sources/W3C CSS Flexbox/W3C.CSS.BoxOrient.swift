@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 
 extension W3C.CSS {
     /// The axis a legacy flexible box lays its children along. Browsers know it under a vendor prefix only,

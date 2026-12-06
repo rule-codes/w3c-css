@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 
 extension W3C.CSS {
     public enum FontVariantEastAsian: Property {
@@ -43,7 +43,7 @@ extension W3C.CSS.FontVariantEastAsian: CustomStringConvertible {
             return value.rawValue
 
         case .combined(let values):
-            return values.map { eastAsianVariantValue in eastAsianVariantValue.rawValue }.joined(separator: " ")
+            return W3C.CSS.Serialization.joined(values, separator: " ") { eastAsianVariantValue in eastAsianVariantValue.rawValue }
 
         case .global(let global):
             return global.description

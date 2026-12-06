@@ -1,6 +1,6 @@
 import Testing
 import W3C
-import W3C_CSS_Shared
+import W3C_CSS
 
 @testable import W3C_CSS_Values
 
@@ -344,7 +344,7 @@ extension `Performance Tests` {
     struct `BasicShape - Performance` {
         @Test(.timeLimit(.minutes(1)))
         func `circle creation 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 _ = W3C.CSS.BasicShape.circle(
                     radius: .length(.px(Double(i % 100))),
                     at: .center

@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 
 extension W3C.CSS.Anchor {
     /// The `anchor-size()` function: one dimension of an anchor element (CSS Anchor Positioning Level 1, section 4.1).
@@ -22,7 +22,8 @@ extension W3C.CSS.Anchor {
 
 extension W3C.CSS.Anchor.Size: CustomStringConvertible {
     public var description: String {
-        var parts = [name?.description, dimension?.rawValue].compactMap { $0 }.joined(separator: " ")
+        var parts = name?.description ?? ""
+        if let dimension { parts += parts.isEmpty ? dimension.rawValue : " \(dimension.rawValue)" }
         if let fallback { parts += parts.isEmpty ? fallback.description : ", \(fallback)" }
         return "anchor-size(\(parts))"
     }

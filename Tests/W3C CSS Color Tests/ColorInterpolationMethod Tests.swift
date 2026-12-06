@@ -1,6 +1,6 @@
 import Testing
 import W3C
-import W3C_CSS_Shared
+import W3C_CSS
 import W3C_CSS_Values
 
 @testable import W3C_CSS_Color
@@ -218,7 +218,7 @@ extension `Performance Tests` {
                 .xyz, .xyzD50, .xyzD65,
             ]
 
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 let space = spaces[i % spaces.count]
                 _ = W3C.CSS.ColorInterpolationMethod.rectangular(space)
             }
@@ -228,7 +228,7 @@ extension `Performance Tests` {
         func `polar color space creation 100K times`() {
             let spaces: [W3C.CSS.ColorInterpolationMethod.PolarColorSpace] = [.hsl, .hwb, .lch, .oklch]
 
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 let space = spaces[i % spaces.count]
                 _ = W3C.CSS.ColorInterpolationMethod.polar(space)
             }
@@ -241,7 +241,7 @@ extension `Performance Tests` {
                 .shorter, .longer, .increasing, .decreasing,
             ]
 
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 let space = spaces[i % spaces.count]
                 let hueMethod = hueMethods[i % hueMethods.count]
                 _ = W3C.CSS.ColorInterpolationMethod.polar(space, hueMethod)
@@ -250,7 +250,7 @@ extension `Performance Tests` {
 
         @Test(.timeLimit(.minutes(1)))
         func `custom color profile creation 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 let profile = "profile-\(i % 10)"
                 _ = W3C.CSS.ColorInterpolationMethod.custom(profile)
             }

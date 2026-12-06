@@ -1,6 +1,6 @@
 import Testing
 import W3C
-import W3C_CSS_Shared
+import W3C_CSS
 
 @testable import W3C_CSS_Values
 
@@ -251,14 +251,14 @@ extension `Performance Tests` {
     struct `TimePercentage - Performance` {
         @Test(.timeLimit(.minutes(1)))
         func `time percentage creation 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 _ = W3C.CSS.TimePercentage.s(Double(i))
             }
         }
 
         @Test(.timeLimit(.minutes(1)))
         func `percentage creation 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 _ = W3C.CSS.TimePercentage.percentage(.init(i))
             }
         }
@@ -266,14 +266,14 @@ extension `Performance Tests` {
         @Test(.timeLimit(.minutes(1)))
         func `time percentage comparison 100K times`() {
             let tp1 = W3C.CSS.TimePercentage.s(1)
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 _ = W3C.CSS.TimePercentage.s(Double(i)) == tp1
             }
         }
 
         @Test(.timeLimit(.minutes(1)))
         func `arithmetic operations 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 _ = W3C.CSS.TimePercentage.s(Double(i)) * 2
             }
         }

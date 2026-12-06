@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 public import W3C_CSS_Syntax
 public import W3C_CSS_Values
 
@@ -24,7 +24,7 @@ extension W3C.CSS.FontFace {
 
     public func src(_ sources: [Source]) -> W3C.CSS.FontFace {
         var fontFace = self
-        fontFace = fontFace.setting("src", sources.map { $0.description }.joined(separator: ", "))
+        fontFace = fontFace.setting("src", W3C.CSS.Serialization.joined(sources, separator: ", "))
         return fontFace
     }
 
@@ -60,14 +60,14 @@ extension W3C.CSS.FontFace {
 
     public func fontFeatureSettings(_ settings: [(String, Int)]) -> W3C.CSS.FontFace {
         var fontFace = self
-        let settingsString = settings.map { "\(W3C.CSSOM.String($0.0)) \($0.1)" }.joined(separator: ", ")
+        let settingsString = W3C.CSS.Serialization.joined(settings, separator: ", ") { "\(W3C.CSSOM.String($0.0)) \($0.1)" }
         fontFace = fontFace.setting("font-feature-settings", settingsString)
         return fontFace
     }
 
     public func fontVariationSettings(_ settings: [(String, Int)]) -> W3C.CSS.FontFace {
         var fontFace = self
-        let settingsString = settings.map { "\(W3C.CSSOM.String($0.0)) \($0.1)" }.joined(separator: ", ")
+        let settingsString = W3C.CSS.Serialization.joined(settings, separator: ", ") { "\(W3C.CSSOM.String($0.0)) \($0.1)" }
         fontFace = fontFace.setting("font-variation-settings", settingsString)
         return fontFace
     }

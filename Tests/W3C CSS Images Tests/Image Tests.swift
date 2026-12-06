@@ -1,6 +1,6 @@
 import Testing
 import W3C_CSS_Color
-import W3C_CSS_Shared
+import W3C_CSS
 import W3C_CSS_Values
 
 @testable import W3C_CSS_Images
@@ -369,7 +369,7 @@ extension `Performance Tests` {
     struct `Image - Performance` {
         @Test(.timeLimit(.minutes(1)))
         func `URL image creation 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 _ = W3C.CSS.Image.url(W3C.CSSOM.Url("image\(i).jpg"))
             }
         }
@@ -387,7 +387,7 @@ extension `Performance Tests` {
         @Test(.timeLimit(.minutes(1)))
         func `image comparison 100K times`() {
             let image1 = W3C.CSS.Image.url(W3C.CSSOM.Url("test.jpg"))
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 _ = image1 == W3C.CSS.Image.url(W3C.CSSOM.Url("test\(i % 10).jpg"))
             }
         }

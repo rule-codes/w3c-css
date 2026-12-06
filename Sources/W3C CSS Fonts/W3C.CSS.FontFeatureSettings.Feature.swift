@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 
 extension W3C.CSS.FontFeatureSettings {
     /// One feature: its four-letter tag and, when given, its value.

@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 
 extension W3C.CSS.Rule.Property {
     /// Whether a registered custom property inherits by default: the `inherits` descriptor of `@property`.

@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS.BorderRadius {
@@ -100,6 +100,6 @@ extension W3C.CSS.BorderRadius.Values {
             }
         }
 
-        return values.map { $0.description }.joined(separator: " ")
+        return W3C.CSS.Serialization.joined(values, separator: " ")
     }
 }

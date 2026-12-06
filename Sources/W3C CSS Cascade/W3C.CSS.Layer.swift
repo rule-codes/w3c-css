@@ -1,4 +1,4 @@
-public import W3C_CSS_Shared
+public import W3C_CSS
 public import W3C_CSS_Syntax
 
 extension W3C.CSS {
@@ -27,7 +27,9 @@ extension W3C.CSS.Layer {
     public static let identifier: String = "layer"
 
     public var prelude: String {
-        names.map { $0.map { W3C.CSSOM.Ident($0).description }.joined(separator: ".") }.joined(separator: ", ")
+        W3C.CSS.Serialization.joined(names, separator: ", ") { path in
+            W3C.CSS.Serialization.joined(path, separator: ".") { W3C.CSSOM.Ident($0).description }
+        }
     }
 
     /// The statement that declares the layers in order: `@layer a, b;`.

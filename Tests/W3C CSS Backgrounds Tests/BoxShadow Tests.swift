@@ -1,6 +1,6 @@
 import Testing
 import W3C_CSS_Backgrounds
-import W3C_CSS_Shared
+import W3C_CSS
 import W3C_CSS_Variables
 
 @Suite struct `BoxShadow Tests` {
