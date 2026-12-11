@@ -56,7 +56,7 @@ extension W3C.CSS.Figure where Value == Geometry<Double, W3C.CSS.Space>.Path {
                     }
 
                 case .arc(let arc):
-                    let radius = arc.radius.formatted(Formatter.Number())
+                    let radius = arc.radius.value.formatted(Formatter.Number())
                     d += Self.arc(
                         radii: "\(radius) \(radius)",
                         rotation: 0,
@@ -67,7 +67,7 @@ extension W3C.CSS.Figure where Value == Geometry<Double, W3C.CSS.Space>.Path {
 
                 case .ellipticalArc(let arc):
                     d += Self.arc(
-                        radii: "\(arc.semiaxes.major.formatted(Formatter.Number())) \(arc.semiaxes.minor.formatted(Formatter.Number()))",
+                        radii: "\(arc.semiaxes.major.value.formatted(Formatter.Number())) \(arc.semiaxes.minor.value.formatted(Formatter.Number()))",
                         rotation: arc.rotation.underlying * 180 / Double.pi,
                         sweep: arc.sweep.underlying,
                         mid: arc.point(at: 0.5),
@@ -84,8 +84,6 @@ extension W3C.CSS.Figure where Value == Geometry<Double, W3C.CSS.Space>.Path {
         return "path(\(W3C.CSSOM.String(d)))"
     }
 
-    /// SVG arc commands for an arc of the given sweep. A full turn starts and ends at one point,
-    /// which one `A` command cannot draw, so it is written as two halves through its midpoint.
     private static func arc(
         radii: String,
         rotation: Double,
@@ -93,7 +91,6 @@ extension W3C.CSS.Figure where Value == Geometry<Double, W3C.CSS.Space>.Path {
         mid: Geometry<Double, W3C.CSS.Space>.Point<2>,
         end: Geometry<Double, W3C.CSS.Space>.Point<2>
     ) -> String {
-        // WHY: Angles grow toward the positive y axis, which points down in CSS: SVG's sweep flag 1.
         let sweepFlag = sweep > 0 ? 1 : 0
         let head = " A \(radii) \(rotation.formatted(Formatter.Number()))"
         func point(_ point: Geometry<Double, W3C.CSS.Space>.Point<2>) -> String {
