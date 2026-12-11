@@ -2,7 +2,7 @@ public import W3C_CSS
 import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum ShapeImageThreshold: Property {
+    @frozen public enum ShapeImageThreshold: Property {
 
         case value(Double)
 

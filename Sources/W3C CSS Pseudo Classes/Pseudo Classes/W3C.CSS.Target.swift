@@ -2,7 +2,7 @@ public import W3C
 public import W3C_CSS
 
 extension W3C.CSS {
-    public struct Target: PseudoClass {
+    @frozen public struct Target: PseudoClass {
         public init() {}
     }
 }

@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS.Anchor {
-    public enum Side: Sendable, Hashable {
+    @frozen public enum Side: Sendable, Hashable {
         case inside
         case outside
         case top

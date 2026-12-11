@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS {
-    public enum FontVariant: Property {
+    @frozen public enum FontVariant: Property {
 
         case normal
 

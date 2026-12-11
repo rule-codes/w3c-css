@@ -2,7 +2,7 @@ public import W3C_CSS
 import W3C_CSS_Values
 
 extension W3C.CSS.PositionArea {
-    public enum Logical: String, Sendable, Hashable {
+    @frozen public enum Logical: String, Sendable, Hashable {
 
         case blockStart = "block-start"
         case center

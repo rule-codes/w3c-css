@@ -2,7 +2,7 @@ public import W3C_CSS
 import W3C_CSS_Values
 
 extension W3C.CSS.Rotate {
-    public enum Axis: String, Sendable, Hashable {
+    @frozen public enum Axis: String, Sendable, Hashable {
 
         case x
 

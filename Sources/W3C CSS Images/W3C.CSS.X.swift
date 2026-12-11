@@ -2,7 +2,7 @@ public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum X: Property, LengthPercentageConvertible {
+    @frozen public enum X: Property, LengthPercentageConvertible {
         case lengthPercentage(LengthPercentage)
 
         case global(Global)

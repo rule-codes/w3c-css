@@ -3,7 +3,7 @@ public import W3C_CSS_Color
 public import W3C_CSS_Values
 
 extension W3C.CSS {
-    public indirect enum Stroke: Property, ColorConvertible {
+    @frozen public indirect enum Stroke: Property, ColorConvertible {
 
         case none
 

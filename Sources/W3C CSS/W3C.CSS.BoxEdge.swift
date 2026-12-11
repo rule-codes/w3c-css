@@ -1,5 +1,5 @@
 extension W3C.CSS {
-    public enum BoxEdge: String, Sendable, Hashable {
+    @frozen public enum BoxEdge: String, Sendable, Hashable {
 
         case contentBox = "content-box"
 

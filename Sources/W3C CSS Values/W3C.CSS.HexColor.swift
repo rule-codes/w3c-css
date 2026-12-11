@@ -3,7 +3,7 @@ public import W3C
 public import W3C_CSS
 
 extension W3C.CSS {
-    public struct HexColor: Sendable, Hashable {
+    @frozen public struct HexColor: Sendable, Hashable {
 
         public let value: String
 
@@ -37,7 +37,6 @@ extension W3C.CSS.HexColor {
         return W3C.CSS.HexColor(text)
     }
 
-    /// Appends the two upper-case hexadecimal digits of `byte`.
     private static func append(_ byte: UInt8, to text: inout String) {
         if let high = ASCII.Hexadecimal.code(byte >> 4) { text.unicodeScalars.append(Unicode.Scalar(high.underlying)) }
         if let low = ASCII.Hexadecimal.code(byte & 0x0F) { text.unicodeScalars.append(Unicode.Scalar(low.underlying)) }

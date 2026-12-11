@@ -1,8 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS.Selector {
-    /// A selector list: complex selectors separated by commas.
-    public struct List: Sendable, Hashable {
+    @frozen public struct List: Sendable, Hashable {
         public var selectors: [W3C.CSS.Selector]
 
         public init(_ selectors: [W3C.CSS.Selector]) {

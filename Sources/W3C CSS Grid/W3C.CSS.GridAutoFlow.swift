@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS {
-    public enum GridAutoFlow: Property {
+    @frozen public enum GridAutoFlow: Property {
 
         case row
 

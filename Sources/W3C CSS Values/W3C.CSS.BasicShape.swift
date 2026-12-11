@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS {
-    public enum BasicShape: Sendable, Hashable {
+    @frozen public enum BasicShape: Sendable, Hashable {
 
         case inset(
             top: LengthPercentage,

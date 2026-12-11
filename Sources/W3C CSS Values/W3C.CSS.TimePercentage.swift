@@ -2,7 +2,7 @@ public import W3C
 public import W3C_CSS
 
 extension W3C.CSS {
-    public enum TimePercentage: Sendable, Hashable, W3C.CSS.PercentageConvertible {
+    @frozen public enum TimePercentage: Sendable, Hashable, W3C.CSS.PercentageConvertible {
 
         case time(W3C.CSS.Time)
 

@@ -4,7 +4,7 @@ import W3C_CSS_Values
 import W3C_CSS_Variables
 
 extension W3C.CSS {
-    public enum BoxShadow: Property {
+    @frozen public enum BoxShadow: Property {
 
         case none
 
@@ -12,7 +12,6 @@ extension W3C.CSS {
 
         case multiple([Shadow])
 
-        /// Several shadow values in one list, a variable among them: `var(--pop), 0 0 0 2px red`.
         indirect case list([BoxShadow])
 
         case global(Global)

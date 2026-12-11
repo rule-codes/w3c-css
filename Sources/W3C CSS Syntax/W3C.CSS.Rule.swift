@@ -2,8 +2,7 @@ public import W3C_CSS
 public import W3C_CSS_Selectors
 
 extension W3C.CSS {
-    /// A rule of a stylesheet (CSS Syntax Level 3, section 5, and section 9 for the style rule).
-    public enum Rule: Sendable, Hashable {
+    @frozen public enum Rule: Sendable, Hashable {
         case style(Style)
         case qualified(Qualified)
         case at(At)

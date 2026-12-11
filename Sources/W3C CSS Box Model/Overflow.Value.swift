@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS.Overflow {
-    public enum Value: String, Sendable, Hashable {
+    @frozen public enum Value: String, Sendable, Hashable {
 
         case visible
 

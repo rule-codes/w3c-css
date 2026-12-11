@@ -3,15 +3,13 @@ import W3C_CSS_Syntax
 import W3C_CSS_Values
 
 extension W3C.CSS.Media {
-    /// One media query: a media type, perhaps negated or marked `only`, with a condition; or a condition alone.
-    public enum Query: Sendable, Hashable {
+    @frozen public enum Query: Sendable, Hashable {
         case type(Category, Modifier? = nil, Condition? = nil)
         case condition(Condition)
     }
 }
 
 extension W3C.CSS.Media.Query: CustomStringConvertible {
-    /// The query as CSSOM serializes it (CSSOM, section 4.2): `all and` is left out before a condition.
     public var description: String {
         switch self {
         case .condition(let condition):
@@ -26,8 +24,6 @@ extension W3C.CSS.Media.Query: CustomStringConvertible {
         }
     }
 
-    /// Both queries at once. A negated media type joined with more cannot be one query; such a join keeps
-    /// the left query's type and negation.
     func and(_ other: Self) -> Self {
         func joined(_ lhs: W3C.CSS.Media.Condition?, _ rhs: W3C.CSS.Media.Condition?) -> W3C.CSS.Media.Condition? {
             switch (lhs, rhs) {
@@ -44,7 +40,6 @@ extension W3C.CSS.Media.Query: CustomStringConvertible {
             return .type(type, modifier, joined(lhs, rhs))
 
         case (.type(let type, .not, let lhs), .type(let otherType, .not, let rhs)) where type == otherType:
-            // WHY: not (t and a) and not (t and b) is not (t and (a or b)).
             guard let lhs, let rhs else { return .type(type, .not) }
             return .type(type, .not, .or([lhs, rhs]))
 

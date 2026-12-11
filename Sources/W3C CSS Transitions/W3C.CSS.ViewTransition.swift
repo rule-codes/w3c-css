@@ -3,8 +3,7 @@ public import W3C_CSS_Syntax
 import W3C_CSS_Values
 
 extension W3C.CSS {
-    /// The `@view-transition` rule (CSS View Transitions Level 2, section 3.1) and its descriptors.
-    public struct ViewTransition: DescriptorRule {
+    @frozen public struct ViewTransition: DescriptorRule {
         public var descriptors: [Declaration] = []
 
         public init() {}

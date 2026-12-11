@@ -2,7 +2,7 @@ public import Cardinal
 public import W3C_CSS
 
 extension W3C.CSS {
-    public enum GridArea: Property {
+    @frozen public enum GridArea: Property {
 
         case auto
 
@@ -19,7 +19,6 @@ extension W3C.CSS {
 extension W3C.CSS.GridArea {
     public static let property: String = "grid-area"
 
-    /// A span over `count` tracks.
     public static func span(_ count: Cardinal) -> Self {
         .span(count.description)
     }

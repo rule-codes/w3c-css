@@ -2,7 +2,7 @@ public import W3C_CSS
 import W3C_CSS_Values
 
 extension W3C.CSS {
-    public struct PolygonShape: Sendable, Hashable {
+    @frozen public struct PolygonShape: Sendable, Hashable {
 
         public var points: [Point]
 

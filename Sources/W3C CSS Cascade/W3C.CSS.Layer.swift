@@ -2,17 +2,13 @@ public import W3C_CSS
 public import W3C_CSS_Syntax
 
 extension W3C.CSS {
-    /// The `@layer` rule's prelude (CSS Cascading Level 5, section 6.4): the layer names, each a dotted path.
-    /// One name with rules is a block, given with `W3C.CSS.Rule.At(_:_:)`; names alone declare the order.
-    public struct Layer: AtRule {
-        /// Each name as its path of segments: `["framework", "base"]` is `framework.base`.
+    @frozen public struct Layer: AtRule {
         public var names: [[String]]
 
         public init(_ name: String) {
             self.names = [name.split(separator: ".").map(String.init)]
         }
 
-        /// An anonymous layer.
         public init() {
             self.names = []
         }
@@ -32,7 +28,6 @@ extension W3C.CSS.Layer {
         }
     }
 
-    /// The statement that declares the layers in order: `@layer a, b;`.
     public var rule: W3C.CSS.Rule { .at(.init(Self.identifier, prelude)) }
 
     public static func declaring(_ names: String...) -> W3C.CSS.Layer {
@@ -60,7 +55,6 @@ extension W3C.CSS.Layer {
         lhs / W3C.CSS.Layer(rhs)
     }
 
-    /// The right-hand layer nested in the left-hand one.
     @_disfavoredOverload
     public static func / (lhs: W3C.CSS.Layer, rhs: W3C.CSS.Layer) -> W3C.CSS.Layer {
         W3C.CSS.Layer(names: [(lhs.names.first ?? []) + (rhs.names.first ?? [])])

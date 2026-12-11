@@ -2,7 +2,7 @@ public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum Height: Property, LengthPercentageConvertible {
+    @frozen public enum Height: Property, LengthPercentageConvertible {
 
         case lengthPercentage(LengthPercentage)
 
@@ -54,5 +54,4 @@ extension W3C.CSS.Height {
     }
 }
 
-/// A sizing or margin property accepts `anchor-size()` (CSS Anchor Positioning Level 1, section 4.1).
 extension W3C.CSS.Height: W3C.CSS.AnchorSizeConvertible {}

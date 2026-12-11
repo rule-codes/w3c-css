@@ -1,8 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS {
-    /// An `<integer>`: a literal, or the math function that computes it (CSS Values Level 4, section 5.1).
-    public enum Integer: Sendable, Hashable {
+    @frozen public enum Integer: Sendable, Hashable {
 
         case literal(Int)
 
@@ -23,7 +22,6 @@ extension W3C.CSS.Integer: W3C.CSS.CalculationConvertible, W3C.CSS.SubstitutionC
         .calculation(.substitution(substitution))
     }
 
-    /// This integer as a node of a calculation.
     var node: W3C.CSS.Calculation {
         switch self {
         case .literal(let value): .number(W3C.CSS.Number(value))

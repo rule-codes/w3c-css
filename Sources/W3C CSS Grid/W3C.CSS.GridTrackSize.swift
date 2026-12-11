@@ -2,7 +2,7 @@ public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS {
-    public indirect enum GridTrackSize: Sendable, Hashable, CustomStringConvertible, LengthPercentageConvertible {
+    @frozen public indirect enum GridTrackSize: Sendable, Hashable, CustomStringConvertible, LengthPercentageConvertible {
 
         case auto
 
@@ -16,10 +16,8 @@ extension W3C.CSS {
 
         case fitContent(LengthPercentage)
 
-        /// A length, a percentage, a calculation such as `min(640px, 86%)`, or a variable.
         case lengthPercentage(LengthPercentage)
 
-        /// A run of tracks inside a longer list: `repeat(4, 1fr)`.
         case `repeat`(Int, [GridTrackSize])
     }
 }

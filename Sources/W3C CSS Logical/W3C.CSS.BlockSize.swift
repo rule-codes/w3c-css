@@ -2,7 +2,7 @@ public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum BlockSize: Property {
+    @frozen public enum BlockSize: Property {
 
         case auto
 
@@ -65,5 +65,4 @@ extension W3C.CSS.BlockSize {
 
 extension W3C.CSS.BlockSize: W3C.CSS.LengthPercentageConvertible {}
 
-/// A sizing or margin property accepts `anchor-size()` (CSS Anchor Positioning Level 1, section 4.1).
 extension W3C.CSS.BlockSize: W3C.CSS.AnchorSizeConvertible {}

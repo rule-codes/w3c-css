@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS.Namespace {
-    public struct CommonNamespaces {
+    @frozen public struct CommonNamespaces {
     }
 }
 

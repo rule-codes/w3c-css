@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS {
-    public enum WritingMode: Property {
+    @frozen public enum WritingMode: Property {
 
         case horizontalTb
 

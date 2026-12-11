@@ -3,8 +3,7 @@ import W3C_CSS_Syntax
 import W3C_CSS_Values
 
 extension W3C.CSS.Media {
-    /// A media condition: features joined by `and`, `or` and `not`, nested as they are meant.
-    public indirect enum Condition: Sendable, Hashable {
+    @frozen public indirect enum Condition: Sendable, Hashable {
         case feature(String, String? = nil)
         case not(Condition)
         case and([Condition])
@@ -23,7 +22,6 @@ extension W3C.CSS.Media.Condition: CustomStringConvertible {
         }
     }
 
-    /// The condition where a `<media-in-parens>` goes: a feature as it is, anything else in parentheses.
     var inParens: String {
         switch self {
         case .feature: description
@@ -33,7 +31,6 @@ extension W3C.CSS.Media.Condition: CustomStringConvertible {
         }
     }
 
-    /// The condition after a media type's `and`, where `or` and `not` must be in parentheses.
     var withoutOr: String {
         switch self {
         case .and: description

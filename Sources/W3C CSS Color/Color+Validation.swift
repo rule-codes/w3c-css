@@ -4,7 +4,7 @@ public import W3C_CSS_Values
 
 extension W3C.CSS.Color.Property {
 
-    public struct Safe {}
+    @frozen public struct Safe {}
 }
 
 extension W3C.CSS.Color.Property.Safe {

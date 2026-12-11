@@ -3,7 +3,7 @@ import W3C_CSS_Images
 public import W3C_CSS_Values
 
 extension W3C.CSS.MaskBorder {
-    public struct Outset: Sendable, Hashable, W3C.CSS.LengthConvertible {
+    @frozen public struct Outset: Sendable, Hashable, W3C.CSS.LengthConvertible {
 
         public let top: Value
 

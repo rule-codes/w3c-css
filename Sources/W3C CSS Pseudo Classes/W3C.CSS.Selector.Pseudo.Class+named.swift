@@ -2,10 +2,8 @@ public import W3C_CSS
 public import W3C_CSS_Selectors
 
 extension W3C.CSS.Selector.Pseudo.Class {
-    /// Defined by HTML: an element whose popover is showing.
     public static let popoverOpen = Self("popover-open")
 
-    /// Defined by HTML: a dialog or details element that is open.
     public static let open = Self("open")
 }
 

@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS {
-    public enum WillChange: Property {
+    @frozen public enum WillChange: Property {
 
         case auto
 

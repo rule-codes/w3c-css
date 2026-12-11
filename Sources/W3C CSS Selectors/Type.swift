@@ -1,11 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS {
-    /// A type selector: the name of an element (Selectors Level 4, section 5.1).
-    ///
-    /// The name is an identifier of the document language, so this package holds it as one and names no
-    /// document language's element types.
-    public struct TypeSelector: Sendable, Hashable {
+    @frozen public struct TypeSelector: Sendable, Hashable {
 
         public let element: W3C.CSSOM.Ident
 
@@ -13,7 +9,6 @@ extension W3C.CSS {
             self.element = element
         }
 
-        /// The element of this name, in the letter case given: the document language decides whether case matters.
         public init(_ element: String) {
             self.element = W3C.CSSOM.Ident(element)
         }

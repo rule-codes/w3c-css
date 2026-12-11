@@ -1,5 +1,5 @@
 extension W3C.CSS {
-    public enum OverflowPosition: String, Sendable, Hashable, CaseIterable {
+    @frozen public enum OverflowPosition: String, Sendable, Hashable, CaseIterable {
 
         case safe
 

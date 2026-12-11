@@ -1,11 +1,10 @@
 public import W3C_CSS
 
 extension W3C.CSS {
-    public enum FontVariationSettings: Property {
+    @frozen public enum FontVariationSettings: Property {
 
         case normal
 
-        /// Axes in the order written.
         case axes([Axis])
 
         case global(Global)

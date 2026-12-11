@@ -2,7 +2,7 @@ public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum BorderBlockEnd: Property {
+    @frozen public enum BorderBlockEnd: Property {
 
         case properties(width: BorderWidth? = nil, style: LineStyle? = nil, color: Color? = nil)
 

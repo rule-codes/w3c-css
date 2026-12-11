@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS {
-    public struct GridAreaCoordinates: Sendable, Hashable, CustomStringConvertible {
+    @frozen public struct GridAreaCoordinates: Sendable, Hashable, CustomStringConvertible {
 
         public let rowStart: GridLine
 

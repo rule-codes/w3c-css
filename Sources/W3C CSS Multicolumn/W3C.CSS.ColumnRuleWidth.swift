@@ -2,7 +2,7 @@ public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum ColumnRuleWidth: Property, LengthConvertible {
+    @frozen public enum ColumnRuleWidth: Property, LengthConvertible {
 
         case thin
         case medium

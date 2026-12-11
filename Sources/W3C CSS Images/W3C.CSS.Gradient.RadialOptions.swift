@@ -3,7 +3,7 @@ public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS.Gradient {
-    public struct RadialOptions: Sendable, Hashable {
+    @frozen public struct RadialOptions: Sendable, Hashable {
 
         public let shape: Shape?
 

@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS {
-    public enum FontVariantLigatures: Property {
+    @frozen public enum FontVariantLigatures: Property {
 
         case normal
 

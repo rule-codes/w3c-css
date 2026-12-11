@@ -2,7 +2,7 @@ public import W3C
 public import W3C_CSS
 
 extension W3C.CSS {
-    public struct LastChild: PseudoClass {
+    @frozen public struct LastChild: PseudoClass {
         public init() {}
     }
 }

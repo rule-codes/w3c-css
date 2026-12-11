@@ -1,8 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS {
-    /// The `@namespace` rule (CSS Namespaces Level 3, section 2): an optional prefix and a namespace name.
-    public struct Namespace: AtRule, CustomStringConvertible {
+    @frozen public struct Namespace: AtRule, CustomStringConvertible {
         public var prefix: String?
 
         // swift-linter:disable:next raw concept
@@ -21,7 +20,6 @@ extension W3C.CSS {
 extension W3C.CSS.Namespace {
     public static let identifier: String = "namespace"
 
-    /// The prefix as an identifier, then the namespace name as a url (CSSOM, section 6.4.6).
     public var prelude: String {
         (prefix.map { W3C.CSSOM.Ident($0).description + " " } ?? "") + W3C.CSSOM.Url(uri).description
     }

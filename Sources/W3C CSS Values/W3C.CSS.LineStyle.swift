@@ -2,7 +2,7 @@ public import W3C
 public import W3C_CSS
 
 extension W3C.CSS {
-    public enum LineStyle: String, Sendable, Hashable, CaseIterable {
+    @frozen public enum LineStyle: String, Sendable, Hashable, CaseIterable {
 
         case none
 

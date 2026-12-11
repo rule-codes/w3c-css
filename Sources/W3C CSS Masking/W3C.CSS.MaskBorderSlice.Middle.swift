@@ -1,8 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS.MaskBorderSlice {
-    /// Whether the middle part of the image is kept: the `fill` keyword keeps it, and without it the middle is discarded.
-    public enum Middle: Sendable, Hashable {
+    @frozen public enum Middle: Sendable, Hashable {
 
         case discarded
 

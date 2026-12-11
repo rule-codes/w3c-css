@@ -4,7 +4,7 @@ import W3C_CSS_Positioning
 import W3C_CSS_Values
 
 extension W3C.CSS.Mask {
-    public enum MaskingMode: Sendable, Hashable {
+    @frozen public enum MaskingMode: Sendable, Hashable {
 
         case alpha
 

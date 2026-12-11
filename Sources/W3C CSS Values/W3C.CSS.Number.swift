@@ -2,8 +2,7 @@ import Formatter
 public import W3C_CSS
 
 extension W3C.CSS {
-    /// A `<number>`: a literal, or the math function that computes it (CSS Values Level 4, section 5.2).
-    public enum Number: Sendable, Hashable {
+    @frozen public enum Number: Sendable, Hashable {
 
         case literal(Double)
 
@@ -28,7 +27,6 @@ extension W3C.CSS.Number: W3C.CSS.CalculationConvertible, W3C.CSS.SubstitutionCo
         .calculation(.substitution(substitution))
     }
 
-    /// This number as a node of a calculation.
     var node: W3C.CSS.Calculation {
         switch self {
         case .literal: .number(self)
@@ -36,7 +34,6 @@ extension W3C.CSS.Number: W3C.CSS.CalculationConvertible, W3C.CSS.SubstitutionCo
         }
     }
 
-    /// Two numbers combined: literals by arithmetic, and a calculation by one more node of its tree.
     static func combined(
         _ lhs: W3C.CSS.Number,
         _ rhs: W3C.CSS.Number,

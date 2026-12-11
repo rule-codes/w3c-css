@@ -2,7 +2,7 @@ public import W3C
 public import W3C_CSS
 
 extension W3C.CSS {
-    public struct UniversalSelector: Sendable, Hashable {
+    @frozen public struct UniversalSelector: Sendable, Hashable {
 
         public init() {}
 

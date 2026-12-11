@@ -2,7 +2,7 @@ public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS.Padding {
-    public struct NamedSides: Sendable, Hashable {
+    @frozen public struct NamedSides: Sendable, Hashable {
 
         public var top: W3C.CSS.LengthPercentage?
 

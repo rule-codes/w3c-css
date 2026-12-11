@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS {
-    public enum Size: Property {
+    @frozen public enum Size: Property {
 
         case single(Length)
 

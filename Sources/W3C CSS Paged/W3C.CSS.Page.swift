@@ -3,9 +3,7 @@ public import W3C_CSS_Syntax
 public import W3C_CSS_Values
 
 extension W3C.CSS {
-    /// The `@page` rule (CSS Paged Media Level 3, section 4): a page selector and its descriptors, in the order set.
-    public struct Page: DescriptorRule {
-        /// The page selector, serialized: a page name, a pseudo-page, or empty for every page.
+    @frozen public struct Page: DescriptorRule {
         public var selector: String
         public var descriptors: [Declaration] = []
 

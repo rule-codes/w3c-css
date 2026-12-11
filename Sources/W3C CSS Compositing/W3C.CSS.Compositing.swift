@@ -1,5 +1,5 @@
 public import W3C_CSS
 
 extension W3C.CSS {
-    public enum Compositing {}
+    @frozen public enum Compositing {}
 }

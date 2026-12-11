@@ -2,7 +2,7 @@ public import W3C
 public import W3C_CSS
 
 extension W3C.CSS {
-    public struct After: PseudoElement {
+    @frozen public struct After: PseudoElement {
         public init() {}
     }
 }

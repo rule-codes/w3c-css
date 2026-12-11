@@ -3,7 +3,7 @@ import W3C_CSS_Images
 import W3C_CSS_Values
 
 extension W3C.CSS.WebkitMaskBoxImage {
-    public struct RepeatStyle: Sendable, Hashable {
+    @frozen public struct RepeatStyle: Sendable, Hashable {
 
         public let horizontal: Style
 

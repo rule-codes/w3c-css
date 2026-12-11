@@ -3,7 +3,7 @@ public import W3C_CSS_Text
 import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum Font: Property {
+    @frozen public enum Font: Property {
 
         case style(W3C.CSS.FontStyle?, Variant?, W3C.CSS.FontWeight?, FontFamily?, W3C.CSS.FontSize, LineHeight?)
 

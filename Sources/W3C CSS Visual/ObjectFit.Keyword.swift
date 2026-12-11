@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS.ObjectFit {
-    public enum Keyword: Sendable, Hashable, CustomStringConvertible {
+    @frozen public enum Keyword: Sendable, Hashable, CustomStringConvertible {
 
         case contain
 

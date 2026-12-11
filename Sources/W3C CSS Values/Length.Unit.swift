@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS.Length {
-    public enum Unit: String, Sendable {
+    @frozen public enum Unit: String, Sendable {
 
         case px
 

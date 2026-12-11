@@ -3,7 +3,7 @@ import W3C_CSS_Images
 import W3C_CSS_Values
 
 extension W3C.CSS.MaskBorder.Repeat {
-    public enum Value: Sendable, Hashable {
+    @frozen public enum Value: Sendable, Hashable {
 
         case stretch
 

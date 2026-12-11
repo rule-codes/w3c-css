@@ -4,7 +4,7 @@ import W3C_CSS_Positioning
 import W3C_CSS_Values
 
 extension W3C.CSS.Mask.RepeatStyle {
-    public enum Value: String, Sendable {
+    @frozen public enum Value: String, Sendable {
         case `repeat`
         case space
         case round

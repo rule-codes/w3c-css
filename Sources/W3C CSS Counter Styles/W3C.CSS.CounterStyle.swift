@@ -3,9 +3,7 @@ public import W3C_CSS
 public import W3C_CSS_Syntax
 
 extension W3C.CSS {
-    /// The `@counter-style` rule (CSS Counter Styles Level 3, section 3): a counter style's name and its
-    /// descriptors, in the order set.
-    public struct CounterStyle: DescriptorRule {
+    @frozen public struct CounterStyle: DescriptorRule {
         public var name: String
         public var descriptors: [Declaration] = []
 

@@ -3,7 +3,7 @@ public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS.Gradient {
-    public struct ColorStop: Sendable, Hashable {
+    @frozen public struct ColorStop: Sendable, Hashable {
 
         public let color: W3C.CSS.Color
 

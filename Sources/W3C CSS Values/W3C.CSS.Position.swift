@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS {
-    public enum Position: Sendable, Hashable {
+    @frozen public enum Position: Sendable, Hashable {
 
         case keyword(Keyword)
 

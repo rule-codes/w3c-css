@@ -2,7 +2,7 @@ public import W3C_CSS
 import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum BackgroundBlendMode: Property {
+    @frozen public enum BackgroundBlendMode: Property {
 
         case single(W3C.Compositing.BlendMode)
 

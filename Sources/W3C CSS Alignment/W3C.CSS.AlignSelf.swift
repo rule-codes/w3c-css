@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS {
-    public enum AlignSelf: Property, SelfPositionConvertible, BaselinePositionConvertible {
+    @frozen public enum AlignSelf: Property, SelfPositionConvertible, BaselinePositionConvertible {
 
         case auto
 

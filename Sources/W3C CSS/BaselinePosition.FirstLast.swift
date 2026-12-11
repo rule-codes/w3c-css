@@ -1,5 +1,5 @@
 extension W3C.CSS.BaselinePosition {
-    public enum FirstLast: String, Sendable, Hashable, CustomStringConvertible {
+    @frozen public enum FirstLast: String, Sendable, Hashable, CustomStringConvertible {
 
         case first
 

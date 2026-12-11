@@ -2,7 +2,7 @@ public import W3C
 public import W3C_CSS
 
 extension W3C.CSS {
-    public struct Has: PseudoClass {
+    @frozen public struct Has: PseudoClass {
         public let description: String
 
         public init(_ selector: String) {

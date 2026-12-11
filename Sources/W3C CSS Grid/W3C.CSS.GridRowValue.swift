@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS {
-    public enum GridRowValue: Sendable, Hashable, CustomStringConvertible {
+    @frozen public enum GridRowValue: Sendable, Hashable, CustomStringConvertible {
 
         case auto
 

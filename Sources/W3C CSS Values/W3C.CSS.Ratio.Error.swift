@@ -3,7 +3,7 @@ public import W3C
 public import W3C_CSS
 
 extension W3C.CSS.Ratio {
-    public enum Error: Swift::Error, Sendable {
+    @frozen public enum Error: Swift::Error, Sendable {
         case invalidValue(String)
     }
 }

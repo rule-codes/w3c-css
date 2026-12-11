@@ -2,7 +2,7 @@ public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum TextIndent: Property {
+    @frozen public enum TextIndent: Property {
 
         case indent(value: LengthPercentage, keywords: Keywords)
 

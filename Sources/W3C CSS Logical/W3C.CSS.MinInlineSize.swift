@@ -2,7 +2,7 @@ public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum MinInlineSize: Property {
+    @frozen public enum MinInlineSize: Property {
 
         case size(Size)
 
@@ -59,5 +59,4 @@ extension W3C.CSS.MinInlineSize: ExpressibleByIntegerLiteral, ExpressibleByFloat
     }
 }
 
-/// A sizing or margin property accepts `anchor-size()` (CSS Anchor Positioning Level 1, section 4.1).
 extension W3C.CSS.MinInlineSize: W3C.CSS.AnchorSizeConvertible {}

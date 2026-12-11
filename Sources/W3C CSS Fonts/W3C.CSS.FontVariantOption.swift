@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS {
-    public enum FontVariantOption: Sendable, Hashable, CustomStringConvertible {
+    @frozen public enum FontVariantOption: Sendable, Hashable, CustomStringConvertible {
 
         case commonLigatures
         case noCommonLigatures

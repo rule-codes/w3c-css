@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS.FontSizeAdjust {
-    public enum Metric: String, Sendable, CustomStringConvertible {
+    @frozen public enum Metric: String, Sendable, CustomStringConvertible {
 
         case exHeight = "ex-height"
 

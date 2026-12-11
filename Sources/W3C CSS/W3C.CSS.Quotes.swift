@@ -1,5 +1,5 @@
 extension W3C.CSS {
-    public enum Quotes: Property {
+    @frozen public enum Quotes: Property {
 
         case none
 

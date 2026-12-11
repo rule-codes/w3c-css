@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS.ColorInterpolationMethod {
-    public enum HueInterpolationMethod: String, Sendable, Hashable, CustomStringConvertible {
+    @frozen public enum HueInterpolationMethod: String, Sendable, Hashable, CustomStringConvertible {
 
         case shorter = "shorter hue"
 

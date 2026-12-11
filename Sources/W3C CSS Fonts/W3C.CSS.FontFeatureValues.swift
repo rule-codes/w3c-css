@@ -2,9 +2,7 @@ public import W3C_CSS
 public import W3C_CSS_Syntax
 
 extension W3C.CSS {
-    /// The `@font-feature-values` rule (CSS Fonts Level 4, section 6.9.1): font families, and blocks naming
-    /// feature values, in the order set.
-    public struct FontFeatureValues: AtRule, CustomStringConvertible {
+    @frozen public struct FontFeatureValues: AtRule, CustomStringConvertible {
         public var families: [String]
         public var blocks: [Block] = []
 
@@ -21,7 +19,6 @@ extension W3C.CSS {
 extension W3C.CSS.FontFeatureValues {
     public static let identifier: String = "font-feature-values"
 
-    /// The families, each as a string, separated by commas.
     public var prelude: String {
         W3C.CSS.Serialization.joined(families, separator: ", ") { W3C.CSSOM.String($0).description }
     }
@@ -32,7 +29,6 @@ extension W3C.CSS.FontFeatureValues {
 
     public var description: String { rule.description }
 
-    /// The rule with feature values named in a block; a name already given there keeps its place.
     private func naming(_ block: String, _ values: [(String, String)]) -> W3C.CSS.FontFeatureValues {
         var copy = self
         let declarations = values.map { W3C.CSS.Declaration(name: .init(W3C.CSSOM.Ident($0.0)), value: $0.1) }

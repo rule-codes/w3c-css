@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS {
-    public enum Display: Property {
+    @frozen public enum Display: Property {
 
         case block
 
@@ -57,7 +57,6 @@ extension W3C.CSS {
 
         case rubyTextContainer
 
-        /// The legacy flexible box under WebKit's prefix, which line clamping still needs.
         case webkitBox
 
         case global(Global)

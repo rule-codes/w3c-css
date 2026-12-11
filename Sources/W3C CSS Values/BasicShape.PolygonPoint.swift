@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS.BasicShape {
-    public struct PolygonPoint: Sendable, Hashable {
+    @frozen public struct PolygonPoint: Sendable, Hashable {
 
         public let x: W3C.CSS.LengthPercentage
 

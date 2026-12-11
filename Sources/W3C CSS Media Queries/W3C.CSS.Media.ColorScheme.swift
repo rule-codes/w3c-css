@@ -3,7 +3,7 @@ import W3C_CSS_Syntax
 import W3C_CSS_Values
 
 extension W3C.CSS.Media {
-    public enum ColorScheme: String, Hashable, Sendable {
+    @frozen public enum ColorScheme: String, Hashable, Sendable {
         case light
         case dark
     }

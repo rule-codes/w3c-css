@@ -2,7 +2,7 @@ public import W3C_CSS
 import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum AnimationName: Property {
+    @frozen public enum AnimationName: Property {
 
         case none
 
@@ -68,7 +68,6 @@ extension W3C.CSS.AnimationName: ExpressibleByStringLiteral {
 }
 
 extension W3C.CSS.AnimationName {
-    /// The keyframes rule of this name: the identifier the `@keyframes` rule is declared with.
     public static func keyframes(named name: W3C.CSSOM.CustomIdent) -> W3C.CSS.AnimationName {
         .keyframes(.customIdent(.init(name.value)))
     }

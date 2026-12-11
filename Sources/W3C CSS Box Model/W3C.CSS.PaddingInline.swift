@@ -2,7 +2,7 @@ public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum PaddingInline: Property {
+    @frozen public enum PaddingInline: Property {
 
         case uniform(LengthPercentage)
 

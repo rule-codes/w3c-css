@@ -3,7 +3,7 @@ import W3C_CSS_Syntax
 import W3C_CSS_Values
 
 extension W3C.CSS.Media {
-    public enum DisplayMode: String, Hashable, Sendable {
+    @frozen public enum DisplayMode: String, Hashable, Sendable {
         case fullscreen
         case standalone
         case minimalUi = "minimal-ui"

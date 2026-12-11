@@ -2,7 +2,7 @@ public import W3C_CSS
 import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum ScrollTimeline: Property {
+    @frozen public enum ScrollTimeline: Property {
 
         case none
 

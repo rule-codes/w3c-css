@@ -2,7 +2,7 @@ public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum GridAutoColumns: Property, LengthPercentageConvertible {
+    @frozen public enum GridAutoColumns: Property, LengthPercentageConvertible {
 
         case auto
 
@@ -18,7 +18,6 @@ extension W3C.CSS {
 
         case multiple([GridAutoColumns])
 
-        /// A length, a percentage, a calculation such as `min(640px, 86%)`, or a variable.
         case lengthPercentage(LengthPercentage)
 
         case global(Global)

@@ -3,7 +3,7 @@ public import W3C_CSS_Lists
 import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum Content: Property {
+    @frozen public enum Content: Property {
 
         case normal
 

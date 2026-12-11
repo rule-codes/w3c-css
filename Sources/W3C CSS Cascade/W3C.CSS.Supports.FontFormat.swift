@@ -3,7 +3,7 @@ import W3C_CSS_Selectors
 import W3C_CSS_Syntax
 
 extension W3C.CSS.Supports {
-    public enum FontFormat: String, Hashable, Sendable {
+    @frozen public enum FontFormat: String, Hashable, Sendable {
         case collection = "collection"
         case embeddedOpenType = "embedded-opentype"
         case opentype = "opentype"

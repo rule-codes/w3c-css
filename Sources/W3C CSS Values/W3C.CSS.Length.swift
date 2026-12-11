@@ -2,6 +2,7 @@ public import W3C_CSS
 public import W3C_CSS_Variables
 
 extension W3C.CSS {
+    @frozen
     public enum Length: Sendable, ExpressibleByIntegerLiteral, ExpressibleByFloatLiteral,
         GlobalConvertible
     {
@@ -186,17 +187,14 @@ extension W3C.CSS.Length: W3C.CSS.LengthConvertible {
 }
 
 extension W3C.CSS.Length: W3C.CSS.CalculationConvertible, W3C.CSS.SubstitutionConvertible {
-    /// A custom property in place of a length is a leaf of a calculation, so it can be a term of one.
     public static func substitution(_ substitution: W3C.CSS.Substitution) -> W3C.CSS.Length {
         .calculation(.substitution(substitution))
     }
 
-    /// The length a custom property holds: `var(--name)`.
     public static func variable(_ variable: W3C.CSS.Variable<W3C.CSS.Length>) -> W3C.CSS.Length {
         .substitution(variable.reference)
     }
 
-    /// The length a custom property holds, or `fallback` where it is not set.
     public static func variable(_ variable: W3C.CSS.Variable<W3C.CSS.Length>, fallback: W3C.CSS.Length) -> W3C.CSS.Length {
         .substitution(variable.reference(fallback: fallback))
     }

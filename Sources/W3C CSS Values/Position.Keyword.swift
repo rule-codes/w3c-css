@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS.Position {
-    public enum Keyword: String, Sendable, Hashable {
+    @frozen public enum Keyword: String, Sendable, Hashable {
 
         case center
 

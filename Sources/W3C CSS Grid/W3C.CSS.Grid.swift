@@ -2,7 +2,7 @@ public import W3C_CSS
 import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum Grid: Property {
+    @frozen public enum Grid: Property {
 
         case none
 
@@ -30,7 +30,6 @@ extension W3C.CSS.Grid {
             return "\(rowsStr) / \(columnsStr)"
 
         case .autoFlow(let direction, let density, let trackSize):
-            // WHY: `auto-flow` stands on the side of the slash it flows along: rows left, columns right.
             let flow = density == .dense ? "auto-flow dense" : "auto-flow"
             let template = trackSize?.description ?? "auto"
             return switch direction {

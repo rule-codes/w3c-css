@@ -1,8 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS.Selector {
-    /// A simple selector (Selectors Level 4, section 3.1).
-    public enum Simple: Sendable, Hashable {
+    @frozen public enum Simple: Sendable, Hashable {
         case universal
         case nesting
         case type(W3C.CSS.TypeSelector)

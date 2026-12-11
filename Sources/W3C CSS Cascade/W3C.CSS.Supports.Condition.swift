@@ -3,7 +3,7 @@ public import W3C_CSS_Selectors
 import W3C_CSS_Syntax
 
 extension W3C.CSS.Supports {
-    public indirect enum Condition: Sendable, Hashable {
+    @frozen public indirect enum Condition: Sendable, Hashable {
         case declaration(W3C.CSS.Declaration)
         case selector(W3C.CSS.Selector)
         case fontTech(FontTechnology)
@@ -29,7 +29,6 @@ extension W3C.CSS.Supports.Condition: CustomStringConvertible {
         }
     }
 
-    /// The condition where a `<supports-in-parens>` goes: a feature as it is, anything else in parentheses.
     var inParens: String {
         switch self {
         case .declaration, .selector, .fontTech, .fontFormat: description

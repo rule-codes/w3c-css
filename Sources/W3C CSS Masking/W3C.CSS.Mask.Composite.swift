@@ -4,7 +4,7 @@ import W3C_CSS_Positioning
 import W3C_CSS_Values
 
 extension W3C.CSS.Mask {
-    public enum Composite: String, Sendable, Hashable {
+    @frozen public enum Composite: String, Sendable, Hashable {
 
         case add
 

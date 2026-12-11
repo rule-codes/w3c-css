@@ -3,7 +3,7 @@ import W3C_CSS_Color
 public import W3C_CSS_Values
 
 extension W3C.CSS.WebkitTextStroke {
-    public enum StrokeWidth: Sendable, Hashable, CustomStringConvertible {
+    @frozen public enum StrokeWidth: Sendable, Hashable, CustomStringConvertible {
 
         case thin
 

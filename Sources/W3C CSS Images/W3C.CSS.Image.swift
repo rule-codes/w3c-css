@@ -3,7 +3,7 @@ public import W3C_CSS_Values
 import W3C_CSS_Variables
 
 extension W3C.CSS {
-    public indirect enum Image: Sendable, Hashable {
+    @frozen public indirect enum Image: Sendable, Hashable {
 
         case url(W3C.CSSOM.Url)
 
@@ -19,7 +19,6 @@ extension W3C.CSS {
 
         case none
 
-        /// A custom property in place of the image.
         case substitution(W3C.CSS.Substitution)
     }
 }

@@ -1,6 +1,5 @@
 extension W3C.CSS.Serialization {
 
-    /// The text of `values`, with `separator` between each two, written into one string and no array.
     @inlinable
     public static func joined<Values: Swift.Sequence>(
         _ values: Values,
@@ -17,7 +16,6 @@ extension W3C.CSS.Serialization {
         return result
     }
 
-    /// The descriptions of `values`, with `separator` between each two, written into one string and no array.
     @inlinable
     public static func joined<Values: Swift.Sequence>(
         _ values: Values,

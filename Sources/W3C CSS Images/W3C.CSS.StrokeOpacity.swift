@@ -2,7 +2,7 @@ public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum StrokeOpacity: Property {
+    @frozen public enum StrokeOpacity: Property {
 
         case number(Number)
 

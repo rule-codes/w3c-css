@@ -2,7 +2,7 @@ public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum FontSize: Property, LengthPercentageConvertible {
+    @frozen public enum FontSize: Property, LengthPercentageConvertible {
 
         case absoluteSize(W3C.CSS.AbsoluteSize)
 

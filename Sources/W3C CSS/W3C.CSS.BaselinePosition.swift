@@ -1,5 +1,5 @@
 extension W3C.CSS {
-    public struct BaselinePosition: Sendable, Hashable {
+    @frozen public struct BaselinePosition: Sendable, Hashable {
         let firstLast: FirstLast?
 
         public init(firstLast: FirstLast?) {

@@ -3,7 +3,7 @@ public import W3C_CSS
 import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum InitialLetter: Property {
+    @frozen public enum InitialLetter: Property {
 
         case normal
 
@@ -38,7 +38,6 @@ extension W3C.CSS.InitialLetter {
         .sized(size: size, sink: nil)
     }
 
-    /// A letter `size` lines tall that sinks `sink` lines.
     public static func raised(size: Double, sink: Cardinal) -> W3C.CSS.InitialLetter {
         .sized(size: size, sink: Int(clamping: sink))
     }

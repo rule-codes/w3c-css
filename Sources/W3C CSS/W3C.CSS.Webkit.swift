@@ -1,6 +1,5 @@
 extension W3C.CSS {
-    /// A property under WebKit's vendor prefix: the same value, declared as `-webkit-` and the property's name.
-    public struct Webkit<Base: Property>: Property {
+    @frozen public struct Webkit<Base: Property>: Property {
         public var base: Base
 
         public init(_ base: Base) {

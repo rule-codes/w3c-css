@@ -3,9 +3,7 @@ public import W3C_CSS_Syntax
 import W3C_CSS_Values
 
 extension W3C.CSS {
-    /// The prelude of `@container` (CSS Conditional Rules Level 5, section 6): an optional container name and
-    /// a container query, kept as a value and written with the parentheses CSS needs.
-    public struct Container: AtRule, CustomStringConvertible {
+    @frozen public struct Container: AtRule, CustomStringConvertible {
         public var name: String?
         public var condition: Condition
 
@@ -69,12 +67,10 @@ extension W3C.CSS.Container {
         W3C.CSS.Container(name, self.condition.or(condition))
     }
 
-    /// Both queries, under the left-hand container's name.
     public static func && (lhs: W3C.CSS.Container, rhs: W3C.CSS.Container) -> W3C.CSS.Container {
         lhs.and(rhs.condition)
     }
 
-    /// Either query, under the left-hand container's name.
     public static func || (lhs: W3C.CSS.Container, rhs: W3C.CSS.Container) -> W3C.CSS.Container {
         lhs.or(rhs.condition)
     }

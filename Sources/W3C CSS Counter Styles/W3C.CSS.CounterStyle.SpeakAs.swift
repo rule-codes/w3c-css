@@ -2,7 +2,7 @@ public import W3C_CSS
 import W3C_CSS_Syntax
 
 extension W3C.CSS.CounterStyle {
-    public enum SpeakAs: String, Hashable, Sendable {
+    @frozen public enum SpeakAs: String, Hashable, Sendable {
 
         case numbers
 

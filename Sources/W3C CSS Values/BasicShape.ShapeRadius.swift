@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS.BasicShape {
-    public enum ShapeRadius: Sendable, Hashable, W3C.CSS.LengthPercentageConvertible {
+    @frozen public enum ShapeRadius: Sendable, Hashable, W3C.CSS.LengthPercentageConvertible {
         case lengthPercentage(W3C.CSS.LengthPercentage)
 
         case closestSide

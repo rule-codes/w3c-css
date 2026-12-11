@@ -2,7 +2,7 @@ public import W3C_CSS
 import W3C_CSS_Variables
 
 extension W3C.CSS {
-    public enum FontFamily: Property {
+    @frozen public enum FontFamily: Property {
 
         case families([Family])
 
@@ -62,7 +62,6 @@ extension W3C.CSS.FontFamily.Family {
         switch self {
         case .specific(let name):
 
-            // WHY: A name that is not one plain identifier is written as a string, escaped.
             let plain = W3C.CSSOM.Ident(name).description == name && !name.contains("-") && !name.contains(".")
             return plain ? name : W3C.CSSOM.String(name).description
 

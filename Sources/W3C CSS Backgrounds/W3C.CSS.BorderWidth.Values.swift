@@ -2,7 +2,7 @@ public import W3C_CSS
 import W3C_CSS_Values
 
 extension W3C.CSS.BorderWidth {
-    public struct Values: Sendable, Hashable, CustomStringConvertible {
+    @frozen public struct Values: Sendable, Hashable, CustomStringConvertible {
 
         public let top: Width
 
@@ -12,7 +12,7 @@ extension W3C.CSS.BorderWidth {
 
         public let left: Width
 
-        private let pattern: Pattern
+        @usableFromInline let pattern: Pattern
 
         public init(_ width: Width) {
             self.top = width
@@ -50,7 +50,7 @@ extension W3C.CSS.BorderWidth {
 
 extension W3C.CSS.BorderWidth.Values {
 
-    private enum Pattern {
+    @usableFromInline enum Pattern: Sendable, Hashable {
         case all
         case verticalHorizontal
         case topHorizontalBottom

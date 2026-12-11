@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS {
-    public enum BoxSizing: Property {
+    @frozen public enum BoxSizing: Property {
 
         case contentBox
 

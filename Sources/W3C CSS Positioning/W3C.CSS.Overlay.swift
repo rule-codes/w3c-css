@@ -2,7 +2,7 @@ public import W3C_CSS
 import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum Overlay: Property {
+    @frozen public enum Overlay: Property {
 
         case auto
 

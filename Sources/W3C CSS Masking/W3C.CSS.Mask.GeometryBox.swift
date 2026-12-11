@@ -4,7 +4,7 @@ import W3C_CSS_Positioning
 import W3C_CSS_Values
 
 extension W3C.CSS.Mask {
-    public enum GeometryBox: Sendable, Hashable {
+    @frozen public enum GeometryBox: Sendable, Hashable {
 
         case contentBox
 

@@ -2,7 +2,7 @@ public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum TransformFunction: Sendable, Hashable {
+    @frozen public enum TransformFunction: Sendable, Hashable {
 
         case matrix(a: Number, b: Number, c: Number, d: Number, tx: Number, ty: Number)
 

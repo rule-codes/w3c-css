@@ -3,7 +3,7 @@ import W3C_CSS_Images
 public import W3C_CSS_Values
 
 extension W3C.CSS.MaskBorder.Outset {
-    public enum Value: Sendable, Hashable, CustomStringConvertible, W3C.CSS.LengthConvertible {
+    @frozen public enum Value: Sendable, Hashable, CustomStringConvertible, W3C.CSS.LengthConvertible {
 
         case number(W3C.CSS.Number)
 

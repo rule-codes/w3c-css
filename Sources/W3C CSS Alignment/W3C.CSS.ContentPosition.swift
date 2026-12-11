@@ -2,7 +2,7 @@ public import W3C
 public import W3C_CSS
 
 extension W3C.CSS {
-    public enum ContentPosition: String, Sendable, Hashable, CaseIterable {
+    @frozen public enum ContentPosition: String, Sendable, Hashable, CaseIterable {
 
         case center
 

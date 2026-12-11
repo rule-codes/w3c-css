@@ -3,7 +3,7 @@ import W3C_CSS_Syntax
 import W3C_CSS_Values
 
 extension W3C.CSS.ColorProfile {
-    public enum RenderingIntent: String, Hashable, Sendable {
+    @frozen public enum RenderingIntent: String, Hashable, Sendable {
 
         case relativeColorimetric = "relative-colorimetric"
 

@@ -2,7 +2,7 @@ public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum FlexShrink: Property, ExpressibleByIntegerLiteral, ExpressibleByFloatLiteral {
+    @frozen public enum FlexShrink: Property, ExpressibleByIntegerLiteral, ExpressibleByFloatLiteral {
 
         case number(Number)
 

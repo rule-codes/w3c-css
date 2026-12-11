@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS {
-    public enum FlexWrap: Property {
+    @frozen public enum FlexWrap: Property {
 
         case nowrap
 

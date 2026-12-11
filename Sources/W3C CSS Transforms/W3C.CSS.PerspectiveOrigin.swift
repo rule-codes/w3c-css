@@ -2,7 +2,7 @@ public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum PerspectiveOrigin: Property {
+    @frozen public enum PerspectiveOrigin: Property {
 
         case position(Position)
 

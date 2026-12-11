@@ -3,7 +3,7 @@ public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS.Gradient.RadialOptions {
-    public enum Size: Sendable, Hashable {
+    @frozen public enum Size: Sendable, Hashable {
 
         case keyword(Keyword)
 

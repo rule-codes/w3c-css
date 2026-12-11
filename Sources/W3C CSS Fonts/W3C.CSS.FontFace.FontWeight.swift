@@ -3,7 +3,7 @@ import W3C_CSS_Syntax
 import W3C_CSS_Values
 
 extension W3C.CSS.FontFace {
-    public enum FontWeight: CustomStringConvertible, Hashable, Sendable {
+    @frozen public enum FontWeight: CustomStringConvertible, Hashable, Sendable {
 
         case value(Int)
 

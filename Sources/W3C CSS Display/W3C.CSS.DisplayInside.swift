@@ -2,7 +2,7 @@ public import W3C
 public import W3C_CSS
 
 extension W3C.CSS {
-    public enum DisplayInside: String, Sendable, Hashable {
+    @frozen public enum DisplayInside: String, Sendable, Hashable {
 
         case flow
 

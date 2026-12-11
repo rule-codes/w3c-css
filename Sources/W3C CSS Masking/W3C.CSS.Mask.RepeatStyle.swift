@@ -4,7 +4,7 @@ import W3C_CSS_Positioning
 import W3C_CSS_Values
 
 extension W3C.CSS.Mask {
-    public enum RepeatStyle: Sendable, Hashable {
+    @frozen public enum RepeatStyle: Sendable, Hashable {
 
         case repeatX
 

@@ -2,7 +2,7 @@ public import W3C
 public import W3C_CSS
 
 extension W3C.CSS {
-    public struct AnyPseudoElement: Sendable, Hashable, CustomStringConvertible {
+    @frozen public struct AnyPseudoElement: Sendable, Hashable, CustomStringConvertible {
         private let _description: String
         private let _hashValue: Int
 

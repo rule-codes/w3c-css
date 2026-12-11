@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS {
-    public enum Overflow: Property {
+    @frozen public enum Overflow: Property {
 
         case single(Value)
 

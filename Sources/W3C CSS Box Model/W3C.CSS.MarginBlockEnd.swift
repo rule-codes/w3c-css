@@ -2,6 +2,7 @@ public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS {
+    @frozen
     public enum MarginBlockEnd: Property, LengthPercentageConvertible, ExpressibleByIntegerLiteral,
         ExpressibleByFloatLiteral
     {
@@ -41,5 +42,4 @@ extension W3C.CSS.MarginBlockEnd {
 
 extension W3C.CSS.MarginBlockEnd: W3C.CSS.LengthConvertible {}
 
-/// A sizing or margin property accepts `anchor-size()` (CSS Anchor Positioning Level 1, section 4.1).
 extension W3C.CSS.MarginBlockEnd: W3C.CSS.AnchorSizeConvertible {}

@@ -2,9 +2,7 @@ public import W3C_CSS
 public import W3C_CSS_Selectors
 
 extension W3C.CSS.Rule {
-    /// The `@scope` rule's prelude (CSS Cascading Level 6, section 2.2): its roots and its limits.
-    /// The rules it holds are given with `W3C.CSS.Rule.At(_:_:)`.
-    public struct Scope: W3C.CSS.AtRule {
+    @frozen public struct Scope: W3C.CSS.AtRule {
         public var roots: W3C.CSS.Selector.List?
         public var limits: W3C.CSS.Selector.List?
 
@@ -33,7 +31,6 @@ extension W3C.CSS.Rule.Scope {
         Self(W3C.CSS.Selector.List(selectors))
     }
 
-    /// A scope rooted at the parent of the style rule it is nested in.
     public static let inline = W3C.CSS.Rule.Scope()
 
     public func limit(_ selector: W3C.CSS.Selector) -> W3C.CSS.Rule.Scope {

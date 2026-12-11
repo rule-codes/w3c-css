@@ -1,5 +1,5 @@
 extension W3C.CSS.BoxEdge {
-    public enum Paint: String, Sendable, Hashable {
+    @frozen public enum Paint: String, Sendable, Hashable {
         case contentBox = "content-box"
         case paddingBox = "padding-box"
         case borderBox = "border-box"

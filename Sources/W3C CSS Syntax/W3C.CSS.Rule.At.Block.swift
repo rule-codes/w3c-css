@@ -1,8 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS.Rule.At {
-    /// What an at-rule's block holds.
-    public enum Block: Sendable, Hashable {
+    @frozen public enum Block: Sendable, Hashable {
         case rules([W3C.CSS.Rule])
         case declarations([W3C.CSS.Declaration])
     }

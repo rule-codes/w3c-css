@@ -2,8 +2,8 @@ public import Cardinal
 public import W3C_CSS
 
 extension W3C.CSS {
-    public struct GridLine: Sendable, Hashable, CustomStringConvertible {
-        private let type: LineType
+    @frozen public struct GridLine: Sendable, Hashable, CustomStringConvertible {
+        @usableFromInline let type: LineType
 
         public init(_ number: some BinaryInteger) {
             self.type = .number(Int(number))
@@ -29,7 +29,7 @@ extension W3C.CSS {
 
 extension W3C.CSS.GridLine {
 
-    private enum LineType: Sendable, Hashable {
+    @usableFromInline enum LineType: Sendable, Hashable {
         case number(Int)
         case name(String)
         case span(Int)

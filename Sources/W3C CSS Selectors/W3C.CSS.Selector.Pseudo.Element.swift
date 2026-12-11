@@ -1,8 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS.Selector.Pseudo {
-    /// A pseudo-element: a name, and for a functional pseudo-element its argument.
-    public struct Element: Sendable, Hashable {
+    @frozen public struct Element: Sendable, Hashable {
         public var name: String
         public var argument: String?
 

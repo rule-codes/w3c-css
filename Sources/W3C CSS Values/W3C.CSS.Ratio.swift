@@ -3,7 +3,7 @@ public import W3C
 public import W3C_CSS
 
 extension W3C.CSS {
-    public struct Ratio: Sendable, Hashable, Comparable {
+    @frozen public struct Ratio: Sendable, Hashable, Comparable {
 
         public let width: Double
 
@@ -53,7 +53,6 @@ extension W3C.CSS.Ratio {
         return width / height
     }
 
-    /// A ratio of two whole numbers above zero, which cannot be invalid.
     public init(width: UInt, height: UInt) {
         precondition(width > 0 && height > 0, "A ratio has no zero side")
         self.init(unchecked: Double(width), height: Double(height))

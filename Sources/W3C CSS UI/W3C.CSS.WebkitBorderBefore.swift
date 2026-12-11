@@ -4,7 +4,7 @@ import W3C_CSS_Color
 public import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum WebkitBorderBefore: Property {
+    @frozen public enum WebkitBorderBefore: Property {
 
         case properties(
             width: BorderWidth? = nil,

@@ -3,7 +3,7 @@ public import W3C_CSS_Images
 import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum BorderImageSource: Property {
+    @frozen public enum BorderImageSource: Property {
 
         case none
 

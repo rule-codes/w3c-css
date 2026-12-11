@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS.ColorInterpolationMethod {
-    public enum RectangularColorSpace: String, Sendable, Hashable, CustomStringConvertible {
+    @frozen public enum RectangularColorSpace: String, Sendable, Hashable, CustomStringConvertible {
 
         case srgb = "srgb"
 

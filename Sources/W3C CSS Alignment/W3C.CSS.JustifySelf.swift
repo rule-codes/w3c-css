@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS {
-    public enum JustifySelf: Property, SelfPositionConvertible, BaselinePositionConvertible {
+    @frozen public enum JustifySelf: Property, SelfPositionConvertible, BaselinePositionConvertible {
 
         case auto
 

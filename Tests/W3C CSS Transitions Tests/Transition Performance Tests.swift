@@ -15,9 +15,6 @@
     #endif
 
     extension `Transition Tests` {
-        /// The allocation calls of each named call, counted on the thread that runs it, past those of an empty body.
-        /// A call runs once before it is counted, so a value made once per process is not in the count. The counts
-        /// hold for optimized code, so the suite runs in a release build (`swift test -c release`) only.
         @Suite(.serialized)
         struct Performance {
             static func calls(_ body: () -> Void) -> UInt {
@@ -27,7 +24,6 @@
                 return counted > idle ? counted - idle : 0
             }
 
-            /// The allocation calls `body` makes on the calling thread.
             static func count(_ body: () -> Void) -> UInt {
                 #if os(macOS)
                     Apple_Darwin::Darwin.Memory.Allocation.Count.measure(body).calls.rawValue
@@ -47,7 +43,6 @@
                 .custom("transform", duration: .s(0.3), timingFunction: .easeOut, delay: .ms(50))
             )
 
-            /// Writes with `write` into a buffer the caller made room in once, and counts the allocations of the write.
             static func written(_ write: (inout [Byte]) -> Void) -> UInt {
                 var buffer: [Byte] = []
                 buffer.reserveCapacity(256)
@@ -72,8 +67,6 @@
                 #expect(Self.written { W3C.CSS.Declaration.serialize(declaration, into: &$0) } == 0)
             }
 
-            /// A description is the string the caller asks for, written through one buffer of bytes: it makes the
-            /// allocations of that buffer (as `bytes` does) and at most one more, the string.
             @Test
             func `a description makes its buffer and its string`() {
                 func expectBufferAndString<Value: Binary.Serializable & CustomStringConvertible>(_ value: Value) {

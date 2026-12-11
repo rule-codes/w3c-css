@@ -4,7 +4,7 @@ import W3C_CSS_Positioning
 public import W3C_CSS_Values
 
 extension W3C.CSS.Mask {
-    public enum Size: Sendable, Hashable {
+    @frozen public enum Size: Sendable, Hashable {
 
         case dimensions(W3C.CSS.LengthPercentage, W3C.CSS.LengthPercentage)
 

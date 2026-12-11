@@ -3,7 +3,7 @@ public import W3C_CSS_Images
 import W3C_CSS_Values
 
 extension W3C.CSS.WebkitMaskBoxImage {
-    public enum Source: Sendable, Hashable {
+    @frozen public enum Source: Sendable, Hashable {
 
         case url(W3C.CSSOM.Url)
 

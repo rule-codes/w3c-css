@@ -3,7 +3,7 @@ public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum ColorValidation {}
+    @frozen public enum ColorValidation {}
 }
 
 extension W3C.CSS.ColorValidation {

@@ -3,7 +3,7 @@ import W3C_CSS_Syntax
 import W3C_CSS_Values
 
 extension W3C.CSS.Container {
-    public enum ScrollDirection: String, Hashable, Sendable {
+    @frozen public enum ScrollDirection: String, Hashable, Sendable {
         case none
         case top
         case right

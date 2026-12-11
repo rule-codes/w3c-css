@@ -1,8 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS {
-    /// A complex selector: compound selectors joined by combinators (Selectors Level 4, section 3.1).
-    public struct Selector: Sendable, Hashable {
+    @frozen public struct Selector: Sendable, Hashable {
         public var head: Compound
         public var tail: [Step]
 
@@ -40,7 +39,6 @@ extension W3C.CSS.Selector {
 }
 
 extension W3C.CSS.Selector {
-    /// Appends a simple selector to the last compound selector.
     public func and(_ simple: Simple) -> Self {
         var copy = self
         if let last = copy.tail.indices.last {
@@ -99,7 +97,6 @@ extension W3C.CSS.Selector {
 
 extension W3C.CSS.Selector: CustomStringConvertible {
     public var description: String {
-        // WHY: CSSOM: a combinator other than whitespace has one space on each side.
         tail.reduce(into: head.description) {
             $0 += ($1.combinator == .descendant ? " " : " " + $1.combinator.description + " ") + $1.compound.description
         }

@@ -2,7 +2,7 @@ public import W3C_CSS
 import W3C_CSS_Values
 
 extension W3C.CSS.BorderImage.Repeat {
-    public enum Value: Sendable, Hashable {
+    @frozen public enum Value: Sendable, Hashable {
 
         case stretch
 

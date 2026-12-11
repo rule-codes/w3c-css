@@ -2,7 +2,7 @@ public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS.BorderImageSlice {
-    public enum SliceValue: Sendable, Hashable, CustomStringConvertible {
+    @frozen public enum SliceValue: Sendable, Hashable, CustomStringConvertible {
 
         case number(W3C.CSS.Number)
 

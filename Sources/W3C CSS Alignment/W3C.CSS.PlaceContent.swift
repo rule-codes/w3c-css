@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS {
-    public enum PlaceContent: Property, BaselinePositionConvertible {
+    @frozen public enum PlaceContent: Property, BaselinePositionConvertible {
 
         case combined(AlignContent, JustifyContent)
 

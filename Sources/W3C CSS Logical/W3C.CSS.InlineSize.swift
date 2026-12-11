@@ -2,7 +2,7 @@ public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum InlineSize: Property, LengthPercentageConvertible {
+    @frozen public enum InlineSize: Property, LengthPercentageConvertible {
 
         case auto
 
@@ -49,5 +49,4 @@ extension W3C.CSS.InlineSize {
     }
 }
 
-/// A sizing or margin property accepts `anchor-size()` (CSS Anchor Positioning Level 1, section 4.1).
 extension W3C.CSS.InlineSize: W3C.CSS.AnchorSizeConvertible {}

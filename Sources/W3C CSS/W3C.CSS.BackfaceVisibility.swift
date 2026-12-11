@@ -1,5 +1,5 @@
 extension W3C.CSS {
-    public enum BackfaceVisibility: Property {
+    @frozen public enum BackfaceVisibility: Property {
 
         case visible
 

@@ -2,7 +2,7 @@ public import W3C
 public import W3C_CSS
 
 extension W3C.CSS {
-    public struct Checkmark: PseudoElement {
+    @frozen public struct Checkmark: PseudoElement {
         public init() {}
     }
 }

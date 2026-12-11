@@ -1,8 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS {
-    /// A stylesheet: rules in the order they are written, which is the order the cascade reads them in.
-    public struct Stylesheet: Sendable, Hashable {
+    @frozen public struct Stylesheet: Sendable, Hashable {
         public var rules: [Rule]
 
         public init(_ rules: [Rule] = []) {

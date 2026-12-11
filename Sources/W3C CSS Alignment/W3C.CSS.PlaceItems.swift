@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS {
-    public enum PlaceItems: Property {
+    @frozen public enum PlaceItems: Property {
 
         case combined(AlignItems, JustifyItems)
 

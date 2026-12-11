@@ -2,7 +2,7 @@ public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum BorderBlockWidth: Property {
+    @frozen public enum BorderBlockWidth: Property {
 
         case all(BorderWidth.Width)
 

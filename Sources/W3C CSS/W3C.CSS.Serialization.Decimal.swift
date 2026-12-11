@@ -1,5 +1,4 @@
 extension W3C.CSS.Serialization {
-    /// The significant digits of a finite, non-negative double and where its decimal point stands.
     @usableFromInline
     struct Decimal {
         @usableFromInline
@@ -8,11 +7,9 @@ extension W3C.CSS.Serialization {
         @usableFromInline
         var count: Int
 
-        /// The decimal point stands after this many digits; it may lie before the first or past the last.
         @usableFromInline
         var point: Int
 
-        /// Reads the standard library's shortest form of `magnitude`, plain (`0.3`) or scientific (`1e-07`).
         @inlinable
         init(_ magnitude: Double) {
             digits = InlineArray(repeating: 0)
@@ -44,7 +41,6 @@ extension W3C.CSS.Serialization {
 }
 
 extension W3C.CSS.Serialization.Decimal {
-    /// The digit at `index`; a position outside the significant digits is a zero.
     @inlinable
     func digit(_ index: Int) -> UInt8 {
         index >= 0 && index < count ? digits[index] : 0

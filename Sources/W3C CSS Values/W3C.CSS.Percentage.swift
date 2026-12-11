@@ -1,8 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS {
-    /// A `<percentage>`: a literal, or the math function that computes it (CSS Values Level 4, section 5.5).
-    public enum Percentage: Sendable, Hashable {
+    @frozen public enum Percentage: Sendable, Hashable {
 
         case literal(Double)
 
@@ -27,7 +26,6 @@ extension W3C.CSS.Percentage: W3C.CSS.CalculationConvertible, W3C.CSS.Substituti
         .calculation(.substitution(substitution))
     }
 
-    /// This percentage as a node of a calculation.
     var node: W3C.CSS.Calculation {
         switch self {
         case .literal: .percentage(self)
@@ -46,7 +44,6 @@ extension W3C.CSS.Percentage {
 }
 
 extension W3C.CSS.Percentage: Binary.Serializable {
-    /// A calculation is written by `W3C.CSS.Calculation.description`, which builds a new string.
     public static func serialize<Buffer: RangeReplaceableCollection>(
         _ percentage: borrowing Self,
         into buffer: inout Buffer

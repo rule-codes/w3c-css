@@ -3,8 +3,7 @@ import W3C_CSS_Syntax
 import W3C_CSS_Values
 
 extension W3C.CSS.Container {
-    /// A scroll-state feature and the direction it is asked about.
-    public enum ScrollState: Sendable, Hashable {
+    @frozen public enum ScrollState: Sendable, Hashable {
         case scrollable(ScrollDirection)
         case stuck(ScrollDirection)
         case snapped(ScrollDirection)

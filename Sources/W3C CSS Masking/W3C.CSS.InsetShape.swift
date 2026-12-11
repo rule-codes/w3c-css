@@ -2,7 +2,7 @@ public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS {
-    public struct InsetShape: Sendable, Hashable {
+    @frozen public struct InsetShape: Sendable, Hashable {
 
         public var top: LengthPercentage
 

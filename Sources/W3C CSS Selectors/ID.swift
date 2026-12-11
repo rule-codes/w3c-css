@@ -2,7 +2,7 @@ public import W3C
 public import W3C_CSS
 
 extension W3C.CSS {
-    public struct IDSelector: Sendable, Hashable {
+    @frozen public struct IDSelector: Sendable, Hashable {
 
         private let id: String
 

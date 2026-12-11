@@ -3,7 +3,7 @@ import W3C_CSS_Selectors
 import W3C_CSS_Syntax
 
 extension W3C.CSS.Supports {
-    public enum FontTechnology: String, Hashable, Sendable {
+    @frozen public enum FontTechnology: String, Hashable, Sendable {
 
         case colorCOLRv0 = "color-COLRv0"
         case colorCOLRv1 = "color-COLRv1"

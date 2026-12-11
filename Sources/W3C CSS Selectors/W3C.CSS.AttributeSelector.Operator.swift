@@ -2,7 +2,7 @@ public import W3C
 public import W3C_CSS
 
 extension W3C.CSS.AttributeSelector {
-    public enum Operator: String, Sendable, Hashable {
+    @frozen public enum Operator: String, Sendable, Hashable {
 
         case equal = "="
 

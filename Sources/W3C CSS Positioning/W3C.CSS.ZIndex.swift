@@ -2,7 +2,7 @@ public import W3C_CSS
 import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum ZIndex: Property {
+    @frozen public enum ZIndex: Property {
 
         case auto
 

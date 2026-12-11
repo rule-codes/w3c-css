@@ -1,5 +1,5 @@
 extension W3C.CSS {
-    public enum UnicodeBidi: Property {
+    @frozen public enum UnicodeBidi: Property {
 
         case normal
 

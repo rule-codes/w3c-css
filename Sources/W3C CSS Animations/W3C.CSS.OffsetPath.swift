@@ -3,7 +3,7 @@ import W3C_CSS_Masking
 public import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum OffsetPath: Property {
+    @frozen public enum OffsetPath: Property {
 
         case none
 

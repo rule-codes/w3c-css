@@ -3,7 +3,7 @@ import W3C_CSS_Syntax
 import W3C_CSS_Values
 
 extension W3C.CSS.Page {
-    public enum MarginBox: String, Hashable, Sendable {
+    @frozen public enum MarginBox: String, Hashable, Sendable {
 
         case topLeftCorner = "top-left-corner"
         case topLeft = "top-left"

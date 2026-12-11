@@ -2,9 +2,7 @@ public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS.Rule {
-    /// The `@property` rule (CSS Properties and Values API Level 1, section 3): a custom property's
-    /// syntax, whether it inherits, and its initial value, in the order set.
-    public struct Property: W3C.CSS.DescriptorRule {
+    @frozen public struct Property: W3C.CSS.DescriptorRule {
         public var name: W3C.CSSOM.DashedIdent
         public var descriptors: [W3C.CSS.Declaration] = []
 

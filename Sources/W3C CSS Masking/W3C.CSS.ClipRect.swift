@@ -2,7 +2,7 @@ public import W3C_CSS
 import W3C_CSS_Values
 
 extension W3C.CSS {
-    public struct ClipRect: Sendable, Hashable {
+    @frozen public struct ClipRect: Sendable, Hashable {
 
         public var top: ClipValue
 

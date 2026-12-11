@@ -3,9 +3,7 @@ public import W3C_CSS_Selectors
 public import W3C_CSS_Syntax
 
 extension W3C.CSS {
-    /// A supports condition (CSS Conditional Rules Level 3, section 6), the prelude of `@supports`. It is kept
-    /// as a value: `and`, `or` and `not` nest as they are meant and are written with the parentheses CSS needs.
-    public struct Supports: AtRule, CustomStringConvertible {
+    @frozen public struct Supports: AtRule, CustomStringConvertible {
         public var condition: Condition
 
         public init(_ condition: Condition) {
@@ -25,7 +23,6 @@ extension W3C.CSS.Supports {
         W3C.CSS.Supports(.declaration(W3C.CSS.Declaration(name: .init(property), value: value)))
     }
 
-    /// The condition that the browser supports a typed declaration.
     public static func declares<Declared: W3C.CSS.Property>(_ value: Declared) -> W3C.CSS.Supports {
         property(Declared.property, value.description)
     }
@@ -60,7 +57,6 @@ extension W3C.CSS.Supports {
 }
 
 extension W3C.CSS.Import {
-    /// The import with a supports condition it holds under.
     public func supports(_ condition: W3C.CSS.Supports) -> W3C.CSS.Import {
         var copy = self
         copy.supportsCondition = condition.prelude

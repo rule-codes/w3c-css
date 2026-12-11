@@ -3,8 +3,7 @@ import W3C_CSS_Syntax
 import W3C_CSS_Values
 
 extension W3C.CSS.Container {
-    /// A container query: features joined by `and`, `or` and `not`, nested as they are meant.
-    public indirect enum Condition: Sendable, Hashable {
+    @frozen public indirect enum Condition: Sendable, Hashable {
         case size(SizeFeature, SizeComparison)
         case aspectRatio(RatioComparison)
         case orientation(Orientation)
@@ -53,7 +52,6 @@ extension W3C.CSS.Container.Condition: CustomStringConvertible {
         }
     }
 
-    /// The condition where a `<query-in-parens>` goes: a feature as it is, anything else in parentheses.
     var inParens: String {
         switch self {
         case .not: "(" + description + ")"

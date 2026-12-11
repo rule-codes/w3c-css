@@ -3,7 +3,7 @@ import W3C_CSS_Positioning
 public import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum ObjectPosition: Property, LengthPercentageConvertible {
+    @frozen public enum ObjectPosition: Property, LengthPercentageConvertible {
 
         case keyword(W3C.CSS.Position.Keyword)
 

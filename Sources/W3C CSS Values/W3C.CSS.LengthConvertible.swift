@@ -74,12 +74,10 @@ extension W3C.CSS.LengthConvertible {
         .length(.calculation(calculation))
     }
 
-    /// The length a custom property holds: `var(--name)`.
     public static func variable(_ variable: W3C.CSS.Variable<W3C.CSS.Length>) -> Self {
         .length(.variable(variable))
     }
 
-    /// The length a custom property holds, or `fallback` where it is not set.
     public static func variable(_ variable: W3C.CSS.Variable<W3C.CSS.Length>, fallback: W3C.CSS.Length) -> Self {
         .length(.variable(variable, fallback: fallback))
     }

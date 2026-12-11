@@ -2,8 +2,7 @@ public import W3C_CSS
 import W3C_CSS_Variables
 
 extension W3C.CSS {
-    /// A `<time>`: seconds, milliseconds, or the math function that computes it (CSS Values Level 4, section 7.2).
-    public enum Time: Sendable {
+    @frozen public enum Time: Sendable {
 
         case s(Double)
 
@@ -22,7 +21,6 @@ extension W3C.CSS.Time: W3C.CSS.CalculationConvertible, W3C.CSS.SubstitutionConv
         .calculation(.substitution(substitution))
     }
 
-    /// This time as a node of a calculation.
     var node: W3C.CSS.Calculation {
         switch self {
         case .s, .ms: .time(self)
@@ -41,7 +39,6 @@ extension W3C.CSS.Time {
 }
 
 extension W3C.CSS.Time: Binary.Serializable {
-    /// A calculation is written by `W3C.CSS.Calculation.description`, which builds a new string.
     public static func serialize<Buffer: RangeReplaceableCollection>(
         _ time: borrowing Self,
         into buffer: inout Buffer
@@ -67,7 +64,6 @@ extension W3C.CSS.Time: CustomStringConvertible {
 
 extension W3C.CSS.Time {
 
-    /// Two literal times of one unit combined by arithmetic; any other pair by one more node of a calculation.
     private static func combined(
         _ lhs: W3C.CSS.Time,
         _ rhs: W3C.CSS.Time,
@@ -131,7 +127,6 @@ extension W3C.CSS.Time: ExpressibleByFloatLiteral {
 
 extension W3C.CSS.Time: Hashable {
 
-    /// The literal time in seconds; nil where the time is a calculation.
     private var seconds: Double? {
         switch self {
         case .s(let value): value
@@ -140,7 +135,6 @@ extension W3C.CSS.Time: Hashable {
         }
     }
 
-    /// Two literal times are equal where they last as long, whatever their units.
     public static func == (lhs: W3C.CSS.Time, rhs: W3C.CSS.Time) -> Bool {
         switch (lhs, rhs) {
         case (.calculation(let left), .calculation(let right)): left == right

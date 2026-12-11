@@ -2,7 +2,7 @@ public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum BorderInlineStart: Property {
+    @frozen public enum BorderInlineStart: Property {
 
         case properties(width: BorderWidth.Width?, style: LineStyle?, color: Color?)
 

@@ -2,7 +2,7 @@ public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS.Flex {
-    public enum Property: W3C.CSS.Property {
+    @frozen public enum Property: W3C.CSS.Property {
 
         case initial
 

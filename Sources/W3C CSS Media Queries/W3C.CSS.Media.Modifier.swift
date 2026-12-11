@@ -3,7 +3,7 @@ import W3C_CSS_Syntax
 import W3C_CSS_Values
 
 extension W3C.CSS.Media {
-    public enum Modifier: String, Sendable, Hashable {
+    @frozen public enum Modifier: String, Sendable, Hashable {
         case not
         case only
     }

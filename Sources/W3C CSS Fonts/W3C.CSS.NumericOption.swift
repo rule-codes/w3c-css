@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS {
-    public enum NumericOption: String, Sendable, Hashable, CaseIterable {
+    @frozen public enum NumericOption: String, Sendable, Hashable, CaseIterable {
 
         case ordinal
 

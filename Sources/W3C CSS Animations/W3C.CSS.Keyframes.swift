@@ -3,9 +3,7 @@ public import W3C_CSS_Syntax
 import W3C_CSS_Values
 
 extension W3C.CSS {
-    /// The `@keyframes` rule (CSS Animations Level 1, section 3): an animation's name and its keyframes,
-    /// in the order given.
-    public struct Keyframes: AtRule, CustomStringConvertible {
+    @frozen public struct Keyframes: AtRule, CustomStringConvertible {
         public var name: W3C.CSSOM.CustomIdent
         public var keyframes: [Keyframe] = []
 
@@ -24,7 +22,6 @@ extension W3C.CSS.Keyframes {
 
     public var prelude: String { name.description }
 
-    /// The rule, to be written into a style sheet.
     public var rule: W3C.CSS.Rule {
         .keyframes(name, keyframes.map { .keyframe($0.selectors, $0.declarations) })
     }
@@ -38,8 +35,6 @@ extension W3C.CSS.Keyframes {
         keyframe([selector], styles)
     }
 
-    /// The rules with a keyframe added; one at the same selectors takes the declarations, a property
-    /// already declared there keeping its place.
     public func keyframe(_ selectors: [KeyframeSelector], _ styles: KeyValuePairs<String, String>) -> W3C.CSS.Keyframes {
         var copy = self
         let declarations = styles.map { W3C.CSS.Declaration(name: .init($0.key), value: $0.value) }

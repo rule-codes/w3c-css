@@ -1,18 +1,13 @@
 public import W3C_CSS
 
 extension W3C.CSS {
-    /// The `@import` rule (CSS Cascading Level 5, section 2): a style sheet's url, the layer it goes into,
-    /// and the conditions it holds under.
-    public struct Import: AtRule, CustomStringConvertible {
+    @frozen public struct Import: AtRule, CustomStringConvertible {
         public var url: W3C.CSSOM.Url
 
-        /// The layer: `nil` for none, an empty name for an anonymous layer.
         public var layer: String?
 
-        /// The supports condition, serialized; set with `supports(_:)` from W3C CSS Cascade.
         package var supportsCondition: String?
 
-        /// The media query list, serialized; set with `media(_:)` from W3C CSS Media Queries.
         package var mediaQueries: String?
 
         public init(url: W3C.CSSOM.Url) {
@@ -34,7 +29,6 @@ extension W3C.CSS.Import {
         W3C.CSS.Import(url: url)
     }
 
-    /// The url, the layer, the supports condition and the media query list (CSSOM, section 6.4.2).
     public var prelude: String {
         var parts = [url.description]
         if let layer {

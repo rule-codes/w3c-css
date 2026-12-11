@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS.Compositing {
-    public enum Isolation: W3C.CSS.Property {
+    @frozen public enum Isolation: W3C.CSS.Property {
 
         case auto
 

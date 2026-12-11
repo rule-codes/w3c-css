@@ -2,7 +2,7 @@ public import W3C_CSS
 import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum Contain: Property, GlobalConvertible {
+    @frozen public enum Contain: Property, GlobalConvertible {
 
         case none
 

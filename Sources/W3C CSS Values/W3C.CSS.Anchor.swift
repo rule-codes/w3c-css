@@ -1,15 +1,11 @@
 public import W3C_CSS
 
 extension W3C.CSS {
-    /// The `anchor()` function: the position of one edge of an anchor element
-    /// (CSS Anchor Positioning Level 1, section 3.2). It stands for a length, so it is a leaf of a calculation.
-    public struct Anchor: Sendable, Hashable {
-        /// The anchor's name, or nil for the element's default anchor.
+    @frozen public struct Anchor: Sendable, Hashable {
         public var name: W3C.CSSOM.DashedIdent?
 
         public var side: Side
 
-        /// The value to use where the anchor cannot be found.
         public var fallback: LengthPercentage?
 
         public init(_ name: W3C.CSSOM.DashedIdent? = nil, _ side: Side, fallback: LengthPercentage? = nil) {

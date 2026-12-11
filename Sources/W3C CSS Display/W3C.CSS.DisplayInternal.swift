@@ -2,7 +2,7 @@ public import W3C
 public import W3C_CSS
 
 extension W3C.CSS {
-    public enum DisplayInternal: String, Sendable, Hashable {
+    @frozen public enum DisplayInternal: String, Sendable, Hashable {
 
         case tableRowGroup = "table-row-group"
 

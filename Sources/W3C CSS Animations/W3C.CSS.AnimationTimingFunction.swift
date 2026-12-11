@@ -4,7 +4,7 @@ public import W3C_CSS_Easing
 import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum AnimationTimingFunction: Property {
+    @frozen public enum AnimationTimingFunction: Property {
 
         case function(EasingFunction)
 

@@ -3,7 +3,7 @@ public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum Gradient: Sendable, Hashable {
+    @frozen public enum Gradient: Sendable, Hashable {
 
         case linear(
             direction: Direction?,
@@ -47,8 +47,6 @@ extension W3C.CSS {
 
 extension W3C.CSS.Gradient: CustomStringConvertible {
 
-    /// The gradient's function: its shape and its color interpolation method as one space-separated part
-    /// before the first comma, then the color stops (CSS Images Level 4, section 3).
     public var description: String {
         switch self {
         case .linear(let direction, let colorStops, let interpolation):

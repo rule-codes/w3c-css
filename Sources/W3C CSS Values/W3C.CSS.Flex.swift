@@ -2,8 +2,7 @@ import Formatter
 public import W3C_CSS
 
 extension W3C.CSS {
-    /// A `<flex>`: a number of `fr` units, or the math function that computes it (CSS Grid Level 2, section 7.2.4).
-    public enum Flex: Sendable, Hashable {
+    @frozen public enum Flex: Sendable, Hashable {
 
         case fr(Double)
 

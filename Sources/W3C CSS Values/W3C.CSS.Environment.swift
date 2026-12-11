@@ -1,8 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS {
-    /// An environment variable a user agent defines (CSS Environment Variables Level 1).
-    public enum Environment: String, Sendable, Hashable, CaseIterable {
+    @frozen public enum Environment: String, Sendable, Hashable, CaseIterable {
         case safeAreaInsetTop = "safe-area-inset-top"
         case safeAreaInsetRight = "safe-area-inset-right"
         case safeAreaInsetBottom = "safe-area-inset-bottom"

@@ -2,8 +2,7 @@ public import W3C_CSS
 import W3C_CSS_Syntax
 
 extension W3C.CSS.FontFeatureValues {
-    /// One feature value block, such as `@styleset`, and the names it gives to feature values.
-    public struct Block: Sendable, Hashable {
+    @frozen public struct Block: Sendable, Hashable {
         public var name: String
         public var declarations: [W3C.CSS.Declaration]
 

@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS.CounterReset {
-    public struct Counter: Sendable, Hashable {
+    @frozen public struct Counter: Sendable, Hashable {
 
         public let name: W3C.CSSOM.CustomIdent
 

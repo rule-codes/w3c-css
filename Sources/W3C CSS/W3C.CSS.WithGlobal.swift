@@ -1,5 +1,5 @@
 extension W3C.CSS {
-    public enum WithGlobal<T: Sendable & Hashable>: Sendable, Hashable {
+    @frozen public enum WithGlobal<T: Sendable & Hashable>: Sendable, Hashable {
 
         case value(T)
 

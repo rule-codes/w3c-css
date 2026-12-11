@@ -3,7 +3,7 @@ import W3C_CSS_Syntax
 import W3C_CSS_Values
 
 extension W3C.CSS.PositionTry {
-    public enum SelfAlignment: String, Hashable, Sendable {
+    @frozen public enum SelfAlignment: String, Hashable, Sendable {
 
         case auto
         case normal

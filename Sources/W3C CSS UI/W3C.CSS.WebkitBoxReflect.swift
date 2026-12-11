@@ -3,7 +3,7 @@ import W3C_CSS_Images
 public import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum WebkitBoxReflect: Property {
+    @frozen public enum WebkitBoxReflect: Property {
 
         case none
 

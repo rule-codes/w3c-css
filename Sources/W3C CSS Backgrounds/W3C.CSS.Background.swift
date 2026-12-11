@@ -4,7 +4,7 @@ public import W3C_CSS_Images
 public import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum Background: Property, ColorConvertible {
+    @frozen public enum Background: Property, ColorConvertible {
 
         case none
 

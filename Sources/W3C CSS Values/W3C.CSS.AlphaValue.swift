@@ -1,6 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS {
+    @frozen
     public enum AlphaValue: Sendable, Hashable, ExpressibleByIntegerLiteral, ExpressibleByFloatLiteral,
         W3C.CSS.PercentageConvertible
     {
@@ -33,7 +34,6 @@ extension W3C.CSS.AlphaValue: CustomStringConvertible {
 }
 
 extension W3C.CSS.AlphaValue: W3C.CSS.CalculationConvertible, W3C.CSS.SubstitutionConvertible {
-    /// A calculation in place of an alpha value computes a number.
     public static func calc(_ calculation: W3C.CSS.Calculation) -> W3C.CSS.AlphaValue {
         .number(.calc(calculation))
     }

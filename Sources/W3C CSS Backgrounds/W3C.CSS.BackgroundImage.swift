@@ -3,7 +3,7 @@ public import W3C_CSS_Images
 public import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum BackgroundImage: Property {
+    @frozen public enum BackgroundImage: Property {
 
         case single(Image)
 

@@ -1,5 +1,5 @@
 extension W3C.CSS {
-    public enum BoxDecorationBreak: Property {
+    @frozen public enum BoxDecorationBreak: Property {
 
         case slice
 

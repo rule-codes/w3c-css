@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS {
-    public enum FontSynthesisWeight: Property {
+    @frozen public enum FontSynthesisWeight: Property {
 
         case auto
 

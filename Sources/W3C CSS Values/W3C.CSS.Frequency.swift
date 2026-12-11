@@ -1,13 +1,12 @@
 public import W3C_CSS
 
 extension W3C.CSS {
-    public enum Frequency: Sendable, Hashable {
+    @frozen public enum Frequency: Sendable, Hashable {
 
         case hz(Number)
 
         case khz(Number)
 
-        /// The math function that computes this frequency.
         case calculation(W3C.CSS.Calculation)
     }
 }

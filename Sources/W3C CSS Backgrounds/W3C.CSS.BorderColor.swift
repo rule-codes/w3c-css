@@ -3,7 +3,7 @@ public import W3C_CSS_Color
 public import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum BorderColor: Property, ColorConvertible {
+    @frozen public enum BorderColor: Property, ColorConvertible {
 
         case all(W3C.CSS.Color)
 

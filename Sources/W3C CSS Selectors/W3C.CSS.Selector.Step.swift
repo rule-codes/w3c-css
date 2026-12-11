@@ -1,8 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS.Selector {
-    /// A combinator and the compound selector it leads to.
-    public struct Step: Sendable, Hashable {
+    @frozen public struct Step: Sendable, Hashable {
         public var combinator: Combinator
         public var compound: Compound
 

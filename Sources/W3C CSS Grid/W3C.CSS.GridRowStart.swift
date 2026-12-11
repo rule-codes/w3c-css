@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS {
-    public enum GridRowStart: Property {
+    @frozen public enum GridRowStart: Property {
 
         case auto
 

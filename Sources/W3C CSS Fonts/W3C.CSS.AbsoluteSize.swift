@@ -2,7 +2,7 @@ public import W3C
 public import W3C_CSS
 
 extension W3C.CSS {
-    public enum AbsoluteSize: String, Sendable, Hashable {
+    @frozen public enum AbsoluteSize: String, Sendable, Hashable {
 
         case xxSmall = "xx-small"
 

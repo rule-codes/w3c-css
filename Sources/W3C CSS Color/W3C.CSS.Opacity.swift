@@ -2,14 +2,12 @@ public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum Opacity: Property, NumberConvertible, PercentageConvertible {
+    @frozen public enum Opacity: Property, NumberConvertible, PercentageConvertible {
 
-        /// A number from 0 to 1 or a percentage; a number may be a calculation.
         case value(AlphaValue)
 
         case global(Global)
 
-        /// A literal opacity, held between 0 and 1.
         public init(_ value: Double) {
             self = .value(.number(Number(Swift.max(0, Swift.min(1, value)))))
         }
@@ -35,7 +33,6 @@ extension W3C.CSS.Opacity {
         .value(.calc(calculation))
     }
 
-    /// A literal opacity, held between 0 and 1.
     public static func value(_ value: Double) -> W3C.CSS.Opacity {
         .init(value)
     }

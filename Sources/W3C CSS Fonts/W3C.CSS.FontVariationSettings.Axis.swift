@@ -1,8 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS.FontVariationSettings {
-    /// One variation axis: its four-letter tag and its value.
-    public struct Axis: Sendable, Hashable {
+    @frozen public struct Axis: Sendable, Hashable {
         public let tag: String
         public let value: Double
 

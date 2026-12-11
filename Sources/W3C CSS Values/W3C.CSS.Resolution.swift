@@ -2,9 +2,7 @@ import Formatter
 public import W3C_CSS
 
 extension W3C.CSS {
-    /// A `<resolution>`: a number of dots per unit, or the math function that computes it
-    /// (CSS Values Level 4, section 7.4).
-    public enum Resolution: Sendable, Hashable {
+    @frozen public enum Resolution: Sendable, Hashable {
 
         case dpi(Double)
 

@@ -3,7 +3,7 @@ import W3C_CSS_Images
 import W3C_CSS_Values
 
 extension W3C.CSS.WebkitMaskBoxImage.RepeatStyle {
-    public enum Style: String, Sendable, Hashable {
+    @frozen public enum Style: String, Sendable, Hashable {
 
         case stretch
 

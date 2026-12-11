@@ -2,7 +2,7 @@ public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum Padding: Property, LengthPercentageConvertible {
+    @frozen public enum Padding: Property, LengthPercentageConvertible {
 
         case all(LengthPercentage)
 
@@ -44,7 +44,6 @@ extension W3C.CSS.Padding {
 
         case .named(let sides):
 
-            // WHY: The shorthand sets every side; a side not given takes the initial value, zero.
             let top = sides.top ?? .px(0)
             let right = sides.right ?? .px(0)
             let bottom = sides.bottom ?? .px(0)

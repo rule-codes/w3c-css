@@ -3,7 +3,7 @@ import W3C_CSS_Values
 import W3C_CSS_Variables
 
 extension W3C.CSS {
-    public enum EasingFunction: Sendable, Hashable {
+    @frozen public enum EasingFunction: Sendable, Hashable {
 
         case linear
 
@@ -25,7 +25,6 @@ extension W3C.CSS {
 
         case steps(Int, StepPosition?)
 
-        /// A custom property in place of the easing function.
         case substitution(W3C.CSS.Substitution)
     }
 }

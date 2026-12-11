@@ -2,11 +2,10 @@ public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum Transition: Property {
+    @frozen public enum Transition: Property {
 
         case config(Configuration)
 
-        /// Several transitions in one declaration, separated by commas.
         case list([Configuration])
 
         case global(Global)
@@ -96,7 +95,6 @@ extension W3C.CSS.Transition {
         )
     }
 
-    /// No property transitions.
     public static let none: W3C.CSS.Transition = .config(
         Configuration(
             property: .none,
@@ -126,7 +124,6 @@ extension W3C.CSS.Transition {
 
 extension W3C.CSS.Transition {
 
-    /// Several transitions in one declaration; a global value among them is left out.
     public static func list(_ transitions: W3C.CSS.Transition...) -> W3C.CSS.Transition {
         .list(
             transitions.flatMap { transition -> [Configuration] in

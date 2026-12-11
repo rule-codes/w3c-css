@@ -4,7 +4,7 @@ import W3C_CSS_Positioning
 import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum Mask: Property {
+    @frozen public enum Mask: Property {
 
         case none
 

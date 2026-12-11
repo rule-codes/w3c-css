@@ -2,7 +2,7 @@ public import W3C_CSS
 import W3C_CSS_Values
 
 extension W3C.CSS.SpeakAs {
-    public enum PunctuationMode: String, Sendable, Hashable, CustomStringConvertible {
+    @frozen public enum PunctuationMode: String, Sendable, Hashable, CustomStringConvertible {
 
         case auto
 

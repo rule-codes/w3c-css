@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS {
-    public enum StrokeLinejoin: Property {
+    @frozen public enum StrokeLinejoin: Property {
 
         case miter
 

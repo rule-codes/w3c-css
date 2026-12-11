@@ -3,7 +3,7 @@ import W3C_CSS_Positioning
 import W3C_CSS_Values
 
 extension W3C.CSS {
-    public struct ObjectStyle: Sendable, Hashable {
+    @frozen public struct ObjectStyle: Sendable, Hashable {
 
         public let position: ObjectPosition
 

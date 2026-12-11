@@ -3,7 +3,7 @@ import W3C_CSS_Syntax
 import W3C_CSS_Values
 
 extension W3C.CSS.PositionTry {
-    public enum AnchorValue: Hashable, Sendable {
+    @frozen public enum AnchorValue: Hashable, Sendable {
 
         case anchor(String)
 

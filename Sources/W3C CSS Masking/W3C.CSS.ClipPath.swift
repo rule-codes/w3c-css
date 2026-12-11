@@ -2,7 +2,7 @@ public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum ClipPath: Property {
+    @frozen public enum ClipPath: Property {
 
         case none
 
@@ -18,7 +18,6 @@ extension W3C.CSS {
 
         case path(W3C.CSSOM.String)
 
-        /// A value given as CSS text, written as is.
         case custom(String)
 
         case global(Global)

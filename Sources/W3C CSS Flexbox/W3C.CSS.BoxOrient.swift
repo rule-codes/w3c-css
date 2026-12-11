@@ -1,9 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS {
-    /// The axis a legacy flexible box lays its children along. Browsers know it under a vendor prefix only,
-    /// where line clamping still needs it.
-    public enum BoxOrient: Property {
+    @frozen public enum BoxOrient: Property {
 
         case horizontal
 

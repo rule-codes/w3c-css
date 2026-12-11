@@ -2,13 +2,12 @@ public import W3C_CSS
 import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum TransitionProperty: Property {
+    @frozen public enum TransitionProperty: Property {
 
         case all
 
         case none
 
-        /// One property, by name: an identifier, written without quotes.
         case custom(Declaration.Name)
 
         case list([Declaration.Name])
@@ -54,7 +53,6 @@ extension W3C.CSS.TransitionProperty: Binary.Serializable {
 }
 
 extension W3C.CSS.TransitionProperty {
-    /// The property of type `Named`: `.property(Opacity.self)`.
     public static func property<Named: W3C.CSS.Property>(_ property: Named.Type) -> W3C.CSS.TransitionProperty {
         .custom(.init(property))
     }

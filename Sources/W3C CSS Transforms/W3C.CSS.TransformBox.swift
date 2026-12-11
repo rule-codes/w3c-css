@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS {
-    public enum TransformBox: Property {
+    @frozen public enum TransformBox: Property {
 
         case contentBox
 

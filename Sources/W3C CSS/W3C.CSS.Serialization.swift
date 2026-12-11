@@ -1,14 +1,11 @@
 public import ASCII
 
 extension W3C.CSS {
-    /// The leaves CSS text is written with: each appends UTF-8 to a buffer the caller owns and makes no
-    /// allocation of its own, so a value written with them grows only that buffer.
-    public enum Serialization {}
+    @frozen public enum Serialization {}
 }
 
 extension W3C.CSS.Serialization {
 
-    /// Appends the UTF-8 of `text`, read where it lies.
     @inlinable
     public static func append<Buffer: RangeReplaceableCollection>(
         _ text: String,
@@ -17,7 +14,6 @@ extension W3C.CSS.Serialization {
         buffer.append(contentsOf: text.utf8.lazy.map(Byte.init(bitPattern:)))
     }
 
-    /// Appends `values`, with `separator` between each two.
     @inlinable
     public static func append<Value: Binary.Serializable, Buffer: RangeReplaceableCollection>(
         _ values: [Value],
@@ -30,7 +26,6 @@ extension W3C.CSS.Serialization {
         }
     }
 
-    /// Appends `value` in decimal.
     @inlinable
     public static func append<Integer: FixedWidthInteger, Buffer: RangeReplaceableCollection>(
         _ value: Integer,
@@ -39,12 +34,6 @@ extension W3C.CSS.Serialization {
         ASCII.Decimal.serialize(value, into: &buffer)
     }
 
-    /// Appends `value` as `Formatter.Number()` writes it: the shortest decimal that reads back as `value`, with
-    /// no exponent and no trailing zero.
-    ///
-    /// The digits are the standard library's shortest form of the magnitude, which a string holds inline up to
-    /// 15 bytes; a longer one, such as that of `0.1 + 0.2`, makes one allocation. It stands in for a form of
-    /// `Formatter.Number` that writes into a buffer, and goes when rule-codes/formatter#1 closes.
     @inlinable
     public static func append<Buffer: RangeReplaceableCollection>(
         _ value: Double,

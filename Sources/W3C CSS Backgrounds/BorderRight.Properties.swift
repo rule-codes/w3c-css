@@ -2,7 +2,7 @@ public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS.BorderRight {
-    public struct Properties: Sendable, Hashable, CustomStringConvertible {
+    @frozen public struct Properties: Sendable, Hashable, CustomStringConvertible {
 
         public let width: W3C.CSS.BorderWidth?
 

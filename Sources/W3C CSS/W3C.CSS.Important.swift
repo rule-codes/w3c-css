@@ -1,6 +1,5 @@
 extension W3C.CSS {
-    /// A property whose declaration carries `!important` (CSS Cascading Level 4, section 6.4).
-    public struct Important<Base: Property>: Property {
+    @frozen public struct Important<Base: Property>: Property {
 
         public let base: Base
 
@@ -24,6 +23,5 @@ extension W3C.CSS.Important {
 }
 
 extension W3C.CSS.Property {
-    /// The same value, declared `!important`.
     public var important: W3C.CSS.Important<Self> { W3C.CSS.Important(self) }
 }

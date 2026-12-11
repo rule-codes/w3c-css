@@ -3,7 +3,7 @@ import W3C_CSS_Text
 import W3C_CSS_Values
 
 extension W3C.CSS.Font {
-    public enum Variant: String, Sendable, Hashable {
+    @frozen public enum Variant: String, Sendable, Hashable {
 
         case normal
 

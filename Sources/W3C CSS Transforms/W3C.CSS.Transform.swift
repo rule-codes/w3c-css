@@ -2,7 +2,7 @@ public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum Transform: Property {
+    @frozen public enum Transform: Property {
 
         case none
 
@@ -133,8 +133,6 @@ extension W3C.CSS.Transform: CustomStringConvertible {
 
 extension W3C.CSS.Transform {
 
-    /// The functions of both, in order. `none` adds nothing; a CSS-wide keyword stands for the whole value
-    /// and wins over functions, the right-hand one where both are keywords.
     public static func + (lhs: W3C.CSS.Transform, rhs: W3C.CSS.Transform) -> W3C.CSS.Transform {
         switch (lhs, rhs) {
         case (_, .global): return rhs

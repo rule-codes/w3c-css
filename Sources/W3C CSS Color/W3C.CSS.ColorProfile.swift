@@ -3,8 +3,7 @@ public import W3C_CSS_Syntax
 import W3C_CSS_Values
 
 extension W3C.CSS {
-    /// The `@color-profile` rule (CSS Color Level 5, section 12): a profile's name and its descriptors.
-    public struct ColorProfile: DescriptorRule {
+    @frozen public struct ColorProfile: DescriptorRule {
         public var name: String
         public var descriptors: [Declaration] = []
 

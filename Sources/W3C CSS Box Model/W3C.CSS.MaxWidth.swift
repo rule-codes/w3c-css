@@ -2,7 +2,7 @@ public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum MaxWidth: Property, LengthPercentageConvertible {
+    @frozen public enum MaxWidth: Property, LengthPercentageConvertible {
         case lengthPercentage(LengthPercentage)
 
         case none
@@ -68,5 +68,4 @@ extension W3C.CSS.MaxWidth: ExpressibleByIntegerLiteral, ExpressibleByFloatLiter
     }
 }
 
-/// A sizing or margin property accepts `anchor-size()` (CSS Anchor Positioning Level 1, section 4.1).
 extension W3C.CSS.MaxWidth: W3C.CSS.AnchorSizeConvertible {}

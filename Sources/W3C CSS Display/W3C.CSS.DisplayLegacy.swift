@@ -2,7 +2,7 @@ public import W3C
 public import W3C_CSS
 
 extension W3C.CSS {
-    public enum DisplayLegacy: String, Sendable, Hashable {
+    @frozen public enum DisplayLegacy: String, Sendable, Hashable {
 
         case inlineBlock = "inline-block"
 

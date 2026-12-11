@@ -2,7 +2,7 @@ public import W3C_CSS
 import W3C_CSS_Values
 
 extension W3C.CSS.TextEmphasis {
-    public struct Configuration: Sendable, Hashable, CustomStringConvertible {
+    @frozen public struct Configuration: Sendable, Hashable, CustomStringConvertible {
 
         public let style: W3C.CSS.TextEmphasisStyle
 

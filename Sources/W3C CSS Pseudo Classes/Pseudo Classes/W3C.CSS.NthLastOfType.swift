@@ -2,7 +2,7 @@ public import W3C
 public import W3C_CSS
 
 extension W3C.CSS {
-    public struct NthLastOfType: PseudoClass {
+    @frozen public struct NthLastOfType: PseudoClass {
         public let description: String
 
         public init(_ n: some BinaryInteger) {

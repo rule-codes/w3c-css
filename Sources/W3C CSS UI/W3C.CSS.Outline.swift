@@ -2,7 +2,7 @@ public import W3C_CSS
 import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum Outline: Property {
+    @frozen public enum Outline: Property {
 
         case style(OutlineStyle)
 
@@ -19,7 +19,6 @@ extension W3C.CSS {
 extension W3C.CSS.Outline: CustomStringConvertible {
     public static let property: String = "outline"
 
-    /// No outline.
     public static let none: W3C.CSS.Outline = .style(.none)
 
     public var description: String {

@@ -3,7 +3,7 @@ public import W3C
 public import W3C_CSS
 
 extension W3C.CSS {
-    public enum Hue: Sendable, Hashable, AngleConvertible {
+    @frozen public enum Hue: Sendable, Hashable, AngleConvertible {
 
         case number(Number)
 
@@ -13,7 +13,6 @@ extension W3C.CSS {
 
 extension W3C.CSS.Hue {
 
-    /// The hue in degrees, from 0 up to 360; nil where the hue is a calculation.
     public func normalizedDegrees() -> Double? {
         let degrees: Double
 

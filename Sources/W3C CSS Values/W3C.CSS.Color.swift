@@ -2,7 +2,7 @@ public import W3C_CSS
 import W3C_CSS_Variables
 
 extension W3C.CSS {
-    public indirect enum Color: Sendable, Hashable {
+    @frozen public indirect enum Color: Sendable, Hashable {
 
         case named(W3C.CSS.NamedColor)
 
@@ -34,12 +34,8 @@ extension W3C.CSS {
 
         case transparent
 
-        /// `light-dark()` (CSS Color Level 5, section 13): the first colour where the element's used
-        /// colour scheme is light or unknown, the second where it is dark. The scheme comes from
-        /// `color-scheme`, so without it the light colour is used.
         case lightDark(Color, Color)
 
-        /// A custom property in place of the colour.
         case substitution(W3C.CSS.Substitution)
     }
 }

@@ -2,7 +2,7 @@ public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum MaxInlineSize: Property {
+    @frozen public enum MaxInlineSize: Property {
 
         case size(Size)
 
@@ -62,5 +62,4 @@ extension W3C.CSS.MaxInlineSize: ExpressibleByIntegerLiteral, ExpressibleByFloat
     }
 }
 
-/// A sizing or margin property accepts `anchor-size()` (CSS Anchor Positioning Level 1, section 4.1).
 extension W3C.CSS.MaxInlineSize: W3C.CSS.AnchorSizeConvertible {}

@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS {
-    public enum MarkerStart: Property {
+    @frozen public enum MarkerStart: Property {
 
         case none
 

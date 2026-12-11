@@ -2,7 +2,7 @@ public import W3C_CSS
 import W3C_CSS_Values
 
 extension W3C.CSS.PositionArea {
-    public enum SelfLogical: String, Sendable, Hashable {
+    @frozen public enum SelfLogical: String, Sendable, Hashable {
 
         case selfBlockStart = "self-block-start"
         case center

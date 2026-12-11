@@ -4,8 +4,7 @@ public import W3C_CSS_Syntax
 public import W3C_CSS_Values
 
 extension W3C.CSS {
-    /// The `@font-palette-values` rule (CSS Fonts Level 4, section 9.1): a palette's name and its descriptors.
-    public struct FontPaletteValues: DescriptorRule {
+    @frozen public struct FontPaletteValues: DescriptorRule {
         public var name: W3C.CSSOM.DashedIdent
         public var descriptors: [Declaration] = []
 
@@ -30,7 +29,6 @@ extension W3C.CSS.FontPaletteValues {
         return palette
     }
 
-    /// The palette at `index` in the font, counted from 0.
     public func basePalette(_ index: Ordinal) -> W3C.CSS.FontPaletteValues {
         var palette = self
         palette = palette.setting("base-palette", index.description)

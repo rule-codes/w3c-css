@@ -3,7 +3,7 @@ import W3C_CSS_Syntax
 import W3C_CSS_Values
 
 extension W3C.CSS.FontFace {
-    public enum FontDisplay: String, Hashable, Sendable {
+    @frozen public enum FontDisplay: String, Hashable, Sendable {
 
         case auto
 

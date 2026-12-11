@@ -3,7 +3,7 @@ import W3C_CSS_Images
 import W3C_CSS_Values
 
 extension W3C.CSS.WebkitMaskBoxImage {
-    public struct EdgeOffset: Sendable, Hashable {
+    @frozen public struct EdgeOffset: Sendable, Hashable {
 
         public let top: OffsetValue
 

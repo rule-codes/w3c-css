@@ -1,11 +1,10 @@
 public import W3C_CSS
 
 extension W3C.CSS {
-    public enum FontFeatureSettings: Property {
+    @frozen public enum FontFeatureSettings: Property {
 
         case normal
 
-        /// Features in the order written.
         case features([Feature])
 
         case global(Global)

@@ -3,9 +3,7 @@ public import W3C_CSS_Syntax
 public import W3C_CSS_Values
 
 extension W3C.CSS {
-    /// The `@starting-style` rule (CSS Transitions Level 2, section 3). At the top level it holds rules, given
-    /// with `W3C.CSS.Rule.At(_:_:)`; nested in a style rule it holds declarations, set here in order.
-    public struct StartingStyle: DescriptorRule {
+    @frozen public struct StartingStyle: DescriptorRule {
         public var descriptors: [Declaration] = []
 
         public init() {}

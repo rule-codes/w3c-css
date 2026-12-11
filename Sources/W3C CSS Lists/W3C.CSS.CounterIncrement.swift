@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS {
-    public enum CounterIncrement: Property {
+    @frozen public enum CounterIncrement: Property {
 
         case none
 

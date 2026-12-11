@@ -2,7 +2,7 @@ public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS.Transition {
-    public struct Configuration: Sendable, Hashable, CustomStringConvertible {
+    @frozen public struct Configuration: Sendable, Hashable, CustomStringConvertible {
 
         public let property: W3C.CSS.TransitionProperty
 

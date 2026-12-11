@@ -2,7 +2,7 @@ import Formatter
 public import W3C_CSS
 
 extension W3C.CSS {
-    public enum Angle: Sendable, Hashable, ExpressibleByIntegerLiteral, ExpressibleByFloatLiteral {
+    @frozen public enum Angle: Sendable, Hashable, ExpressibleByIntegerLiteral, ExpressibleByFloatLiteral {
 
         case deg(Double)
 
@@ -12,7 +12,6 @@ extension W3C.CSS {
 
         case turn(Double)
 
-        /// The math function that computes this angle.
         case calculation(W3C.CSS.Calculation)
 
         public init(integerLiteral value: Int) {

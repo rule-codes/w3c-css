@@ -1,6 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS {
+    @frozen
     public enum LengthPercentage: Sendable, Hashable, LengthConvertible, W3C.CSS.PercentageConvertible, CalculationConvertible,
         SubstitutionConvertible
     {
@@ -81,7 +82,6 @@ extension W3C.CSS.LengthPercentage {
 }
 
 extension W3C.CSS.LengthPercentage {
-    /// A custom property in place of the value is a leaf of a calculation, so it can be a term of one.
     public static func substitution(_ substitution: W3C.CSS.Substitution) -> W3C.CSS.LengthPercentage {
         .calculation(.substitution(substitution))
     }

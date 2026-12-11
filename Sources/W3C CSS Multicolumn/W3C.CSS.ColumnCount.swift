@@ -3,7 +3,7 @@ public import W3C_CSS
 import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum ColumnCount: Property {
+    @frozen public enum ColumnCount: Property {
 
         case auto
 

@@ -3,9 +3,7 @@ public import W3C_CSS_Syntax
 public import W3C_CSS_Values
 
 extension W3C.CSS {
-    /// The `@position-try` rule (CSS Anchor Positioning Level 1, section 5.1): a fallback's name and the
-    /// declarations it tries, in the order set.
-    public struct PositionTry: DescriptorRule {
+    @frozen public struct PositionTry: DescriptorRule {
         public var name: W3C.CSSOM.DashedIdent
         public var descriptors: [Declaration] = []
 

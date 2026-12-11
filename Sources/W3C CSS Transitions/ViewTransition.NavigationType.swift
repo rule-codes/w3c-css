@@ -3,7 +3,7 @@ import W3C_CSS_Syntax
 import W3C_CSS_Values
 
 extension W3C.CSS.ViewTransition {
-    public enum NavigationType: String, Hashable, Sendable {
+    @frozen public enum NavigationType: String, Hashable, Sendable {
 
         case auto
 

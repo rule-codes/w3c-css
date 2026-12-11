@@ -2,7 +2,7 @@ public import W3C_CSS
 import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum Resize: Property {
+    @frozen public enum Resize: Property {
 
         case none
 

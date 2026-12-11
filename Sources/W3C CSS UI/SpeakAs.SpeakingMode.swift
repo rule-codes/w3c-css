@@ -2,7 +2,7 @@ public import W3C_CSS
 import W3C_CSS_Values
 
 extension W3C.CSS.SpeakAs {
-    public enum SpeakingMode: Sendable, Hashable, CustomStringConvertible {
+    @frozen public enum SpeakingMode: Sendable, Hashable, CustomStringConvertible {
 
         case normal
 

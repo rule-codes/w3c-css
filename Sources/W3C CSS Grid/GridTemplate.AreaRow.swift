@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS.GridTemplate {
-    public struct AreaRow: Sendable, Hashable {
+    @frozen public struct AreaRow: Sendable, Hashable {
 
         public let area: String
 

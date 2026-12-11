@@ -1,5 +1,5 @@
 extension W3C.CSS {
-    public enum SelfPosition: String, Sendable, Hashable, CaseIterable {
+    @frozen public enum SelfPosition: String, Sendable, Hashable, CaseIterable {
 
         case center
 

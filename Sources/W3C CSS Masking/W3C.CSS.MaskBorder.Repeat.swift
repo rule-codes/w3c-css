@@ -3,7 +3,7 @@ import W3C_CSS_Images
 import W3C_CSS_Values
 
 extension W3C.CSS.MaskBorder {
-    public struct Repeat: Sendable, Hashable {
+    @frozen public struct Repeat: Sendable, Hashable {
 
         public let horizontal: Value
 

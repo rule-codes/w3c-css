@@ -2,7 +2,7 @@ public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS {
-    public enum MinMaxValue: Sendable, Hashable, CustomStringConvertible, LengthPercentageConvertible {
+    @frozen public enum MinMaxValue: Sendable, Hashable, CustomStringConvertible, LengthPercentageConvertible {
 
         case auto
 
@@ -12,7 +12,6 @@ extension W3C.CSS {
 
         case maxContent
 
-        /// A length, a percentage, a calculation such as `min(280px, 100%)`, or a variable.
         case lengthPercentage(LengthPercentage)
     }
 }

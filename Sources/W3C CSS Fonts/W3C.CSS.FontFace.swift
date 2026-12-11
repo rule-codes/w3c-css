@@ -3,8 +3,7 @@ public import W3C_CSS_Syntax
 public import W3C_CSS_Values
 
 extension W3C.CSS {
-    /// The `@font-face` rule (CSS Fonts Level 4, section 4): a font's descriptors, in the order set.
-    public struct FontFace: DescriptorRule {
+    @frozen public struct FontFace: DescriptorRule {
         public var descriptors: [Declaration] = []
 
         public init() {}

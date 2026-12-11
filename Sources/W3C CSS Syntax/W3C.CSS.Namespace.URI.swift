@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS.Namespace {
-    public enum URI: Hashable, Sendable {
+    @frozen public enum URI: Hashable, Sendable {
 
         case url(String)
     }

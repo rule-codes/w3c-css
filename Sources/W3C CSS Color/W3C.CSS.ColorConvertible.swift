@@ -317,12 +317,10 @@ extension W3C.CSS.ColorConvertible {
 }
 
 extension W3C.CSS.ColorConvertible {
-    /// The colour a custom property holds: `var(--name)`.
     public static func variable(_ variable: W3C.CSS.Variable<W3C.CSS.Color>) -> Self {
         .color(.variable(variable))
     }
 
-    /// The colour a custom property holds, or `fallback` where it is not set.
     public static func variable(
         _ variable: W3C.CSS.Variable<W3C.CSS.Color>,
         fallback: W3C.CSS.Color

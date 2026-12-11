@@ -1,6 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS {
+    @frozen
     public enum NumberPercentage: Sendable, Hashable, NumberConvertible, W3C.CSS.PercentageConvertible, CalculationConvertible,
         SubstitutionConvertible
     {
@@ -44,7 +45,6 @@ extension W3C.CSS.NumberPercentage: ExpressibleByFloatLiteral {
 }
 
 extension W3C.CSS.NumberPercentage {
-    /// A custom property in place of the value is a leaf of a calculation, so it can be a term of one.
     public static func substitution(_ substitution: W3C.CSS.Substitution) -> W3C.CSS.NumberPercentage {
         .calculation(.substitution(substitution))
     }

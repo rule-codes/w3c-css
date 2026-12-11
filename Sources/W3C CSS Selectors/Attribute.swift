@@ -2,7 +2,7 @@ public import W3C
 public import W3C_CSS
 
 extension W3C.CSS {
-    public struct AttributeSelector: Sendable, Hashable {
+    @frozen public struct AttributeSelector: Sendable, Hashable {
 
         private let attribute: String
 
@@ -40,7 +40,6 @@ extension W3C.CSS.AttributeSelector: CustomStringConvertible {
         return "[\(W3C.CSSOM.Ident(attribute))\(Self.spelling(of: `operator`))\(W3C.CSSOM.String(value))\(caseFlag)]"
     }
 
-    /// The operator as it is written between the attribute and its value.
     private static func spelling(of symbol: Operator) -> String {
         symbol.rawValue
     }

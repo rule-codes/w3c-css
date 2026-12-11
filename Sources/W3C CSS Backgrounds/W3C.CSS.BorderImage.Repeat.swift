@@ -2,7 +2,7 @@ public import W3C_CSS
 import W3C_CSS_Values
 
 extension W3C.CSS.BorderImage {
-    public struct Repeat: Sendable, Hashable {
+    @frozen public struct Repeat: Sendable, Hashable {
 
         public let horizontal: Value
 

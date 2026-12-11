@@ -2,7 +2,7 @@ public import W3C
 public import W3C_CSS
 
 extension W3C.CSS {
-    public enum GenericFamily: String, Sendable, Hashable {
+    @frozen public enum GenericFamily: String, Sendable, Hashable {
 
         case serif
 
@@ -16,7 +16,6 @@ extension W3C.CSS {
 
         case systemUi = "system-ui"
 
-        /// The system font by the name WebKit knew it by before `system-ui`.
         case appleSystem = "-apple-system"
 
         case uiSerif = "ui-serif"

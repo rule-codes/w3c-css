@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS.Anchor.Size {
-    public enum Dimension: String, Sendable, Hashable, CaseIterable {
+    @frozen public enum Dimension: String, Sendable, Hashable, CaseIterable {
         case width
         case height
         case block

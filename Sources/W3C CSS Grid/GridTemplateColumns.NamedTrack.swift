@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS.GridTemplateColumns {
-    public struct NamedTrack: Sendable, Hashable {
+    @frozen public struct NamedTrack: Sendable, Hashable {
 
         public let before: String?
 
