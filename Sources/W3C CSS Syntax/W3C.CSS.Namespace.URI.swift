@@ -1,7 +1,8 @@
 public import W3C_CSS
 
 extension W3C.CSS.Namespace {
-    @frozen public enum URI: Hashable, Sendable {
+    // UNFROZEN: a list of CSS keywords or forms; later CSS levels add to it
+    public enum URI: Hashable, Sendable {
 
         case url(String)
     }

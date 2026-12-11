@@ -1,7 +1,7 @@
 public import ASCII
 
 extension W3C.CSS {
-    @frozen public enum Serialization {}
+    public enum Serialization {}
 }
 
 extension W3C.CSS.Serialization {

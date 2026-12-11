@@ -2,7 +2,8 @@ public import W3C
 public import W3C_CSS
 
 extension W3C.CSS {
-    @frozen public struct AttributeSelector: Sendable, Hashable {
+    // UNFROZEN: a record of parts; later CSS levels add parts
+    public struct AttributeSelector: Sendable, Hashable {
 
         private let attribute: String
 

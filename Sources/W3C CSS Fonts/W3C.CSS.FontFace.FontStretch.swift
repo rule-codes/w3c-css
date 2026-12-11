@@ -3,7 +3,8 @@ import W3C_CSS_Syntax
 import W3C_CSS_Values
 
 extension W3C.CSS.FontFace {
-    @frozen public enum FontStretch: CustomStringConvertible, Hashable, Sendable {
+    // UNFROZEN: a list of CSS keywords or forms; later CSS levels add to it
+    public enum FontStretch: CustomStringConvertible, Hashable, Sendable {
 
         case value(Int)
 

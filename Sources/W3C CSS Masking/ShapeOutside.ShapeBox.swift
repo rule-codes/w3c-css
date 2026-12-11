@@ -2,7 +2,8 @@ public import W3C_CSS
 import W3C_CSS_Values
 
 extension W3C.CSS.ShapeOutside {
-    @frozen public enum ShapeBox: String, Sendable {
+    // UNFROZEN: a list of CSS keywords or forms; later CSS levels add to it
+    public enum ShapeBox: String, Sendable {
 
         case marginBox = "margin-box"
 

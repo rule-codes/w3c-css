@@ -1,7 +1,8 @@
 public import W3C_CSS
 
 extension W3C.CSS.Anchor {
-    @frozen public struct Size: Sendable, Hashable {
+    // UNFROZEN: a record of parts; later CSS levels add parts
+    public struct Size: Sendable, Hashable {
         public var name: W3C.CSSOM.DashedIdent?
 
         public var dimension: Dimension?

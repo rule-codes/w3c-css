@@ -2,7 +2,8 @@ public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS {
-    @frozen public enum Border: Property {
+    // UNFROZEN: the values of a CSS property; later CSS levels add values
+    public enum Border: Property {
 
         case properties(width: BorderWidth? = nil, style: LineStyle? = nil, color: Color? = nil)
 

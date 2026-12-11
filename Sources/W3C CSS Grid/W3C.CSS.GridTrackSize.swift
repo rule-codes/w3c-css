@@ -2,7 +2,8 @@ public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS {
-    @frozen public indirect enum GridTrackSize: Sendable, Hashable, CustomStringConvertible, LengthPercentageConvertible {
+    // UNFROZEN: a list of CSS keywords or forms; later CSS levels add to it
+    public indirect enum GridTrackSize: Sendable, Hashable, CustomStringConvertible, LengthPercentageConvertible {
 
         case auto
 

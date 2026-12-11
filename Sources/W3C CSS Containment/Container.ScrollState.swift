@@ -3,7 +3,8 @@ import W3C_CSS_Syntax
 import W3C_CSS_Values
 
 extension W3C.CSS.Container {
-    @frozen public enum ScrollState: Sendable, Hashable {
+    // UNFROZEN: a list of CSS keywords or forms; later CSS levels add to it
+    public enum ScrollState: Sendable, Hashable {
         case scrollable(ScrollDirection)
         case stuck(ScrollDirection)
         case snapped(ScrollDirection)

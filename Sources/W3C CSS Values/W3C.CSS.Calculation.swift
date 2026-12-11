@@ -3,7 +3,8 @@ public import W3C_CSS
 public import W3C_CSS_Variables
 
 extension W3C.CSS {
-    @frozen public indirect enum Calculation: Sendable, Hashable {
+    // UNFROZEN: a list of CSS keywords or forms; later CSS levels add to it
+    public indirect enum Calculation: Sendable, Hashable {
         case length(Double, Length.Unit)
         case percentage(Percentage)
         case number(Number)

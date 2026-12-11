@@ -2,7 +2,8 @@ public import W3C_CSS
 import W3C_CSS_Syntax
 
 extension W3C.CSS.CounterStyle {
-    @frozen public enum SpeakAs: String, Hashable, Sendable {
+    // UNFROZEN: a list of CSS keywords or forms; later CSS levels add to it
+    public enum SpeakAs: String, Hashable, Sendable {
 
         case numbers
 

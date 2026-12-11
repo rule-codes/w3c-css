@@ -3,7 +3,8 @@ import W3C_CSS_Images
 import W3C_CSS_Values
 
 extension W3C.CSS.MaskBorder {
-    @frozen public struct Configuration: Sendable, Hashable, CustomStringConvertible {
+    // UNFROZEN: a record of parts; later CSS levels add parts
+    public struct Configuration: Sendable, Hashable, CustomStringConvertible {
 
         public let source: Source
 

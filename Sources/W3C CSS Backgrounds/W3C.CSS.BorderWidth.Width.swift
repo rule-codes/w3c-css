@@ -2,7 +2,8 @@ public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS.BorderWidth {
-    @frozen public enum Width: Sendable, Hashable, CustomStringConvertible, W3C.CSS.LengthConvertible {
+    // UNFROZEN: a list of CSS keywords or forms; later CSS levels add to it
+    public enum Width: Sendable, Hashable, CustomStringConvertible, W3C.CSS.LengthConvertible {
 
         case thin
 

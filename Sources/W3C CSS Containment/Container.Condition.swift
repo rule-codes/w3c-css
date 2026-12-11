@@ -3,7 +3,8 @@ import W3C_CSS_Syntax
 import W3C_CSS_Values
 
 extension W3C.CSS.Container {
-    @frozen public indirect enum Condition: Sendable, Hashable {
+    // UNFROZEN: a list of CSS keywords or forms; later CSS levels add to it
+    public indirect enum Condition: Sendable, Hashable {
         case size(SizeFeature, SizeComparison)
         case aspectRatio(RatioComparison)
         case orientation(Orientation)

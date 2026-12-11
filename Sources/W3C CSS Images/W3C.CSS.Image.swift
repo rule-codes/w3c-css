@@ -3,7 +3,8 @@ public import W3C_CSS_Values
 import W3C_CSS_Variables
 
 extension W3C.CSS {
-    @frozen public indirect enum Image: Sendable, Hashable {
+    // UNFROZEN: a list of CSS keywords or forms; later CSS levels add to it
+    public indirect enum Image: Sendable, Hashable {
 
         case url(W3C.CSSOM.Url)
 

@@ -3,7 +3,8 @@ public import W3C_CSS_Selectors
 import W3C_CSS_Syntax
 
 extension W3C.CSS.Supports {
-    @frozen public indirect enum Condition: Sendable, Hashable {
+    // UNFROZEN: a list of CSS keywords or forms; later CSS levels add to it
+    public indirect enum Condition: Sendable, Hashable {
         case declaration(W3C.CSS.Declaration)
         case selector(W3C.CSS.Selector)
         case fontTech(FontTechnology)

@@ -4,7 +4,8 @@ import W3C_CSS_Positioning
 import W3C_CSS_Values
 
 extension W3C.CSS.Mask {
-    @frozen public enum MaskingMode: Sendable, Hashable {
+    // UNFROZEN: a list of CSS keywords or forms; later CSS levels add to it
+    public enum MaskingMode: Sendable, Hashable {
 
         case alpha
 

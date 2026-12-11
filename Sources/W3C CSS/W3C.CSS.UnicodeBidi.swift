@@ -1,5 +1,6 @@
 extension W3C.CSS {
-    @frozen public enum UnicodeBidi: Property {
+    // UNFROZEN: the values of a CSS property; later CSS levels add values
+    public enum UnicodeBidi: Property {
 
         case normal
 

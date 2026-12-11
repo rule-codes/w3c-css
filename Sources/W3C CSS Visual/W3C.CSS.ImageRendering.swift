@@ -1,7 +1,8 @@
 public import W3C_CSS
 
 extension W3C.CSS {
-    @frozen public enum ImageRendering: Property {
+    // UNFROZEN: the values of a CSS property; later CSS levels add values
+    public enum ImageRendering: Property {
 
         case auto
 

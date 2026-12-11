@@ -3,7 +3,8 @@ import W3C_CSS_Syntax
 public import W3C_CSS_Values
 
 extension W3C.CSS.Page {
-    @frozen public enum Size: Hashable, Sendable {
+    // UNFROZEN: a list of CSS keywords or forms; later CSS levels add to it
+    public enum Size: Hashable, Sendable {
 
         case a3
         case a4

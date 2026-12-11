@@ -2,7 +2,8 @@ public import W3C_CSS
 import W3C_CSS_Values
 
 extension W3C.CSS {
-    @frozen public struct ImageSetItem: Sendable, Hashable {
+    // UNFROZEN: a record of parts; later CSS levels add parts
+    public struct ImageSetItem: Sendable, Hashable {
         public let url: W3C.CSSOM.Url
         public let resolution: String
 

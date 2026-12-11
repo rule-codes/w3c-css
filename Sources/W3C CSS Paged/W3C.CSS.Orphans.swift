@@ -2,7 +2,8 @@ public import Cardinal
 public import W3C_CSS
 
 extension W3C.CSS {
-    @frozen public enum Orphans: Property {
+    // UNFROZEN: the values of a CSS property; later CSS levels add values
+    public enum Orphans: Property {
 
         case value(Int)
 

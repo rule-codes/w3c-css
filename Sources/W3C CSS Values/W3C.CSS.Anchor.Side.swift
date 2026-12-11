@@ -1,7 +1,8 @@
 public import W3C_CSS
 
 extension W3C.CSS.Anchor {
-    @frozen public enum Side: Sendable, Hashable {
+    // UNFROZEN: a list of CSS keywords or forms; later CSS levels add to it
+    public enum Side: Sendable, Hashable {
         case inside
         case outside
         case top

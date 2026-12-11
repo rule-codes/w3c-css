@@ -4,7 +4,8 @@ public import W3C_CSS_Images
 public import W3C_CSS_Values
 
 extension W3C.CSS.Background {
-    @frozen public struct Layer: Sendable, Hashable {
+    // UNFROZEN: a record of parts; later CSS levels add parts
+    public struct Layer: Sendable, Hashable {
 
         public var image: W3C.CSS.Image?
 

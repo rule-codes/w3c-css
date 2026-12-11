@@ -1,5 +1,6 @@
 extension W3C.CSS {
-    @frozen public enum BoxEdge: String, Sendable, Hashable {
+    // UNFROZEN: a list of CSS keywords or forms; later CSS levels add to it
+    public enum BoxEdge: String, Sendable, Hashable {
 
         case contentBox = "content-box"
 

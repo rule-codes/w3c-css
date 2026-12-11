@@ -1,7 +1,8 @@
 public import W3C_CSS
 
 extension W3C.CSS {
-    @frozen public enum FontVariantPosition: Property {
+    // UNFROZEN: the values of a CSS property; later CSS levels add values
+    public enum FontVariantPosition: Property {
 
         case normal
 

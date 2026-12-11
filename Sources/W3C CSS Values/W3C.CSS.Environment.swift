@@ -1,7 +1,8 @@
 public import W3C_CSS
 
 extension W3C.CSS {
-    @frozen public enum Environment: String, Sendable, Hashable, CaseIterable {
+    // UNFROZEN: a list of CSS keywords or forms; later CSS levels add to it
+    public enum Environment: String, Sendable, Hashable, CaseIterable {
         case safeAreaInsetTop = "safe-area-inset-top"
         case safeAreaInsetRight = "safe-area-inset-right"
         case safeAreaInsetBottom = "safe-area-inset-bottom"

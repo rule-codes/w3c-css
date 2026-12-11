@@ -2,7 +2,8 @@ public import W3C_CSS
 import W3C_CSS_Variables
 
 extension W3C.CSS {
-    @frozen public indirect enum Color: Sendable, Hashable {
+    // UNFROZEN: a list of CSS keywords or forms; later CSS levels add to it
+    public indirect enum Color: Sendable, Hashable {
 
         case named(W3C.CSS.NamedColor)
 

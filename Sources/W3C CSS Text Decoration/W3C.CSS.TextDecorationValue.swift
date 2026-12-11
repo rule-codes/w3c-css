@@ -2,7 +2,8 @@ public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS {
-    @frozen public struct TextDecorationValue: Sendable, Hashable, CustomStringConvertible {
+    // UNFROZEN: a record of parts; later CSS levels add parts
+    public struct TextDecorationValue: Sendable, Hashable, CustomStringConvertible {
 
         public let lines: [TextDecorationLine]
 

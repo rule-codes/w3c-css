@@ -1,7 +1,8 @@
 public import W3C_CSS
 
 extension W3C.CSS {
-    @frozen public enum FontFeatureSettings: Property {
+    // UNFROZEN: the values of a CSS property; later CSS levels add values
+    public enum FontFeatureSettings: Property {
 
         case normal
 

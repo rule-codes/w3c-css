@@ -3,7 +3,8 @@ import W3C_CSS_Easing
 import W3C_CSS_Values
 
 extension W3C.CSS {
-    @frozen public enum Animation: Property {
+    // UNFROZEN: the values of a CSS property; later CSS levels add values
+    public enum Animation: Property {
 
         case single(AnimationProperties)
 

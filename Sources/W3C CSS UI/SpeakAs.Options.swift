@@ -2,7 +2,8 @@ public import W3C_CSS
 import W3C_CSS_Values
 
 extension W3C.CSS.SpeakAs {
-    @frozen public struct Options: Sendable, Hashable, CustomStringConvertible {
+    // UNFROZEN: a record of parts; later CSS levels add parts
+    public struct Options: Sendable, Hashable, CustomStringConvertible {
 
         public let mode: SpeakingMode
 

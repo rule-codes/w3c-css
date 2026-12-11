@@ -2,7 +2,8 @@ public import W3C_CSS
 public import W3C_CSS_Variables
 
 extension W3C.CSS.FontFamily {
-    @frozen public enum Family: Sendable, Hashable, CustomStringConvertible {
+    // UNFROZEN: a list of CSS keywords or forms; later CSS levels add to it
+    public enum Family: Sendable, Hashable, CustomStringConvertible {
 
         case specific(String)
 

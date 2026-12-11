@@ -1,7 +1,8 @@
 public import W3C_CSS
 
 extension W3C.CSS.Selector {
-    @frozen public enum Simple: Sendable, Hashable {
+    // UNFROZEN: a list of CSS keywords or forms; later CSS levels add to it
+    public enum Simple: Sendable, Hashable {
         case universal
         case nesting
         case type(W3C.CSS.TypeSelector)

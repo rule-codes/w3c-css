@@ -1,7 +1,8 @@
 public import W3C_CSS
 
 extension W3C.CSS {
-    @frozen public struct Import: AtRule, CustomStringConvertible {
+    // UNFROZEN: a record of parts; later CSS levels add parts
+    public struct Import: AtRule, CustomStringConvertible {
         public var url: W3C.CSSOM.Url
 
         public var layer: String?

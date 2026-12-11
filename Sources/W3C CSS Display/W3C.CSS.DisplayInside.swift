@@ -2,7 +2,8 @@ public import W3C
 public import W3C_CSS
 
 extension W3C.CSS {
-    @frozen public enum DisplayInside: String, Sendable, Hashable {
+    // UNFROZEN: a list of CSS keywords or forms; later CSS levels add to it
+    public enum DisplayInside: String, Sendable, Hashable {
 
         case flow
 

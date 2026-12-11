@@ -3,7 +3,8 @@ import W3C_CSS_Syntax
 import W3C_CSS_Values
 
 extension W3C.CSS.Media {
-    @frozen public enum ReducedMotion: String, Hashable, Sendable {
+    // UNFROZEN: a list of CSS keywords or forms; later CSS levels add to it
+    public enum ReducedMotion: String, Hashable, Sendable {
         case reduce
         case noPreference = "no-preference"
     }

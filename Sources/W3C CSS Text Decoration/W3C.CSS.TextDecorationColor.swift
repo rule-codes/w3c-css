@@ -3,7 +3,8 @@ public import W3C_CSS_Color
 public import W3C_CSS_Values
 
 extension W3C.CSS {
-    @frozen public enum TextDecorationColor: Property, ColorConvertible {
+    // UNFROZEN: the values of a CSS property; later CSS levels add values
+    public enum TextDecorationColor: Property, ColorConvertible {
 
         case color(W3C.CSS.Color)
 

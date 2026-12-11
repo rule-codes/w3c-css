@@ -1,7 +1,8 @@
 public import W3C_CSS
 
 extension W3C.CSS.Marker {
-    @frozen public enum Value: Sendable, Hashable, CustomStringConvertible {
+    // UNFROZEN: a list of CSS keywords or forms; later CSS levels add to it
+    public enum Value: Sendable, Hashable, CustomStringConvertible {
 
         case none
 

@@ -4,7 +4,8 @@ public import W3C_CSS_Images
 public import W3C_CSS_Values
 
 extension W3C.CSS {
-    @frozen public enum Background: Property, ColorConvertible {
+    // UNFROZEN: the values of a CSS property; later CSS levels add values
+    public enum Background: Property, ColorConvertible {
 
         case none
 

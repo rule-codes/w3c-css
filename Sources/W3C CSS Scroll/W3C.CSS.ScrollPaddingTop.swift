@@ -2,7 +2,8 @@ public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS {
-    @frozen public enum ScrollPaddingTop: Property, LengthPercentageConvertible, CustomStringConvertible {
+    // UNFROZEN: the values of a CSS property; later CSS levels add values
+    public enum ScrollPaddingTop: Property, LengthPercentageConvertible, CustomStringConvertible {
 
         case auto
 

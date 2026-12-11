@@ -4,7 +4,8 @@ import W3C_CSS_Values
 import W3C_CSS_Variables
 
 extension W3C.CSS {
-    @frozen public enum BoxShadow: Property {
+    // UNFROZEN: the values of a CSS property; later CSS levels add values
+    public enum BoxShadow: Property {
 
         case none
 

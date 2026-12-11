@@ -3,7 +3,8 @@ import W3C_CSS_Values
 import W3C_CSS_Variables
 
 extension W3C.CSS {
-    @frozen public enum EasingFunction: Sendable, Hashable {
+    // UNFROZEN: a list of CSS keywords or forms; later CSS levels add to it
+    public enum EasingFunction: Sendable, Hashable {
 
         case linear
 

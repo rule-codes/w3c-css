@@ -2,7 +2,8 @@ public import W3C_CSS
 import W3C_CSS_Variables
 
 extension W3C.CSS {
-    @frozen public enum FontFamily: Property {
+    // UNFROZEN: the values of a CSS property; later CSS levels add values
+    public enum FontFamily: Property {
 
         case families([Family])
 

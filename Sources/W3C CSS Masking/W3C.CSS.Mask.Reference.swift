@@ -4,7 +4,8 @@ import W3C_CSS_Positioning
 import W3C_CSS_Values
 
 extension W3C.CSS.Mask {
-    @frozen public enum Reference: Sendable, Hashable, CustomStringConvertible {
+    // UNFROZEN: a list of CSS keywords or forms; later CSS levels add to it
+    public enum Reference: Sendable, Hashable, CustomStringConvertible {
 
         case none
 
