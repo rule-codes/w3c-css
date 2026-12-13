@@ -50,16 +50,6 @@ extension W3C.CSS.BorderWidth {
 
 extension W3C.CSS.BorderWidth.Values {
 
-    @usableFromInline enum Pattern: Sendable, Hashable {
-        case all
-        case verticalHorizontal
-        case topHorizontalBottom
-        case fourSides
-    }
-}
-
-extension W3C.CSS.BorderWidth.Values {
-
     public var description: String {
         switch pattern {
         case .all:

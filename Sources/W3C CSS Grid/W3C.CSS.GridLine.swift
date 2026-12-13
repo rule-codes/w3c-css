@@ -29,17 +29,6 @@ extension W3C.CSS {
 
 extension W3C.CSS.GridLine {
 
-    @usableFromInline enum LineType: Sendable, Hashable {
-        case number(Int)
-        case name(String)
-        case span(Int)
-        case spanName(String)
-        case auto
-    }
-}
-
-extension W3C.CSS.GridLine {
-
     public static func end(_ number: some BinaryInteger) -> W3C.CSS.GridLine {
 
         let number = Int(number)
