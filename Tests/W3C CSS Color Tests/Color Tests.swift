@@ -210,6 +210,16 @@ extension `Color Tests` {
             let mix2 = W3C.CSS.Color.mix(.polar(.hsl), .rgb(255, 0, 0), .rgb(0, 0, 255), 25)
             #expect(mix2.description == "color-mix(in hsl, rgb(255, 0, 0), rgb(0, 0, 255) 25%)")
         }
+
+        @Test func `color-mix with a percentage on the first color`() {
+            let mix = W3C.CSS.Color.mix(in: .rectangular(.oklab), .rgba(10, 14, 20, 0.86), 72, with: .transparent)
+            #expect(mix.description == "color-mix(in oklab, rgba(10, 14, 20, 0.86) 72%, transparent)")
+        }
+
+        @Test func `color-mix with a percentage on both colors`() {
+            let mix = W3C.CSS.Color.mix(in: .rectangular(.oklab), .hex("79f2b0"), 82, with: .rgba(255, 255, 255, 0.86), 10)
+            #expect(mix.description == "color-mix(in oklab, #79f2b0 82%, rgba(255, 255, 255, 0.86) 10%)")
+        }
     }
 }
 

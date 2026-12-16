@@ -27,7 +27,13 @@ extension W3C.CSS {
 
         case oklch(Double, Double, Double)
 
-        case mix(ColorInterpolationMethod, Color, Color, Double? = nil)
+        case mix(
+            in: ColorInterpolationMethod,
+            _ first: Color,
+            _ firstPercentage: Double? = nil,
+            with: Color,
+            _ secondPercentage: Double? = nil
+        )
 
         case system(W3C.CSS.SystemColor)
 
@@ -81,12 +87,8 @@ extension W3C.CSS.Color: CustomStringConvertible {
         case .oklch(let l, let c, let h):
             return "oklch(\(l.formatted(Formatter.Number())) \(c.formatted(Formatter.Number())) \(h.formatted(Formatter.Number())))"
 
-        case .mix(let method, let color1, let color2, let percentage):
-            guard let percentage else {
-                return "color-mix(\(method), \(color1), \(color2))"
-            }
-            return
-                "color-mix(\(method), \(color1), \(color2) \(percentage.formatted(Formatter.Number()))%)"
+        case .mix(let method, let first, let firstPercentage, let second, let secondPercentage):
+            return "color-mix(\(method), \(Self.component(first, firstPercentage)), \(Self.component(second, secondPercentage)))"
 
         case .system(let color):
             return color.description
@@ -103,6 +105,23 @@ extension W3C.CSS.Color: CustomStringConvertible {
         case .substitution(let substitution):
             return substitution.description
         }
+    }
+}
+
+extension W3C.CSS.Color {
+
+    public static func mix(
+        _ method: W3C.CSS.ColorInterpolationMethod,
+        _ first: W3C.CSS.Color,
+        _ second: W3C.CSS.Color,
+        _ percentage: Double? = nil
+    ) -> W3C.CSS.Color {
+        .mix(in: method, first, with: second, percentage)
+    }
+
+    private static func component(_ color: W3C.CSS.Color, _ percentage: Double?) -> String {
+        guard let percentage else { return color.description }
+        return "\(color) \(percentage.formatted(Formatter.Number()))%"
     }
 }
 
