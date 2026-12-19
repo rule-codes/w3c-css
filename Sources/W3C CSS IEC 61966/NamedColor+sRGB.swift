@@ -1,5 +1,7 @@
 #if IEC61966
+    public import IEC
     public import IEC_61966
+    public import IEC_61966_2_1
     public import W3C
     public import W3C_CSS
     public import W3C_CSS_Values
