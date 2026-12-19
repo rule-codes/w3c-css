@@ -3,9 +3,7 @@ public import Geometry
 import Numeric
 
 extension W3C.CSS.Figure where Value == Geometry<Double, W3C.CSS.Space>.Path {
-    // swift-linter:disable:next raw concept
-    // REASON: CSS text for the clip-path property (a basic shape such as `circle(...)`), not a file value.
-    public var clipPath: String {
+    public var clipPath: W3C.CSS.ClipShape {
         var d = ""
 
         for (subpathIndex, subpath) in value.subpaths.enumerated() {
@@ -81,7 +79,7 @@ extension W3C.CSS.Figure where Value == Geometry<Double, W3C.CSS.Space>.Path {
             }
         }
 
-        return "path(\(W3C.CSSOM.String(d)))"
+        return W3C.CSS.ClipShape("path(\(W3C.CSSOM.String(d)))")
     }
 
     private static func arc(

@@ -38,7 +38,7 @@ extension W3C.CSS.Supports {
         }
 
         @Test func `an import holds under a supports condition`() {
-            #expect(W3C.CSS.Import("a.css").supports(.declares(W3C.CSS.All.unset)).description == #"@import url("a.css") supports((all: unset));"#)
+            #expect(W3C.CSS.Import(url: "a.css").supports(.declares(W3C.CSS.All.unset)).description == #"@import url("a.css") supports((all: unset));"#)
         }
 
         @Test func `layers are written as identifiers`() {

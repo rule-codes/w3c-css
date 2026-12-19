@@ -65,7 +65,7 @@ extension W3C.CSS.Rule {
         }
 
         @Test func `statements end in a semicolon`() {
-            #expect(W3C.CSS.Import("a.css").layer("base").description == #"@import url("a.css") layer(base);"#)
+            #expect(W3C.CSS.Import(url: "a.css").layer("base").description == #"@import url("a.css") layer(base);"#)
             #expect(W3C.CSS.Namespace.prefixed("svg", W3C.CSS.Namespace.CommonNamespaces.svg).description == #"@namespace svg url("http://www.w3.org/2000/svg");"#)
             #expect(W3C.CSS.CharSet.utf8.description == #"@charset "UTF-8";"#)
         }

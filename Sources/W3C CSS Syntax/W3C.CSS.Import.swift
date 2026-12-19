@@ -14,12 +14,6 @@ extension W3C.CSS {
         public init(url: W3C.CSSOM.Url) {
             self.url = url
         }
-
-        // swift-linter:disable:next raw concept
-        // REASON: A CSS import's url text, written into the rule as a url(); looked at File.Path, RFC_3986.URI and CSSOM's W3C.CSSOM.Url, which this wraps it in.
-        public init(_ path: String) {
-            self.init(url: W3C.CSSOM.Url(path))
-        }
     }
 }
 
