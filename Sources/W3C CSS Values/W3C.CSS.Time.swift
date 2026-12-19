@@ -45,11 +45,11 @@ extension W3C.CSS.Time: Binary.Serializable {
     ) where Buffer.Element == Byte {
         switch time {
         case .s(let value):
-            W3C.CSS.Serialization.append(value, into: &buffer)
+            Formatter.Number().format(value, into: &buffer)
             W3C.CSS.Serialization.append("s", into: &buffer)
 
         case .ms(let value):
-            W3C.CSS.Serialization.append(value, into: &buffer)
+            Formatter.Number().format(value, into: &buffer)
             W3C.CSS.Serialization.append("ms", into: &buffer)
 
         case .calculation(let calculation):

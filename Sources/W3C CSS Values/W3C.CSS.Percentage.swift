@@ -50,7 +50,7 @@ extension W3C.CSS.Percentage: Binary.Serializable {
     ) where Buffer.Element == Byte {
         switch percentage {
         case .literal(let value):
-            W3C.CSS.Serialization.append(value, into: &buffer)
+            Formatter.Number().format(value, into: &buffer)
             W3C.CSS.Serialization.append("%", into: &buffer)
 
         case .calculation(let calculation):

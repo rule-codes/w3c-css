@@ -51,7 +51,7 @@ extension W3C.CSS.EasingFunction: Binary.Serializable {
             W3C.CSS.Serialization.append("linear(", into: &buffer)
             for index in points.indices {
                 if index > points.startIndex { W3C.CSS.Serialization.append(", ", into: &buffer) }
-                W3C.CSS.Serialization.append(points[index].value, into: &buffer)
+                Formatter.Number().format(points[index].value, into: &buffer)
                 if let percentage = points[index].percentage {
                     W3C.CSS.Serialization.append(" ", into: &buffer)
                     W3C.CSS.Percentage.serialize(percentage, into: &buffer)
@@ -73,13 +73,13 @@ extension W3C.CSS.EasingFunction: Binary.Serializable {
 
         case .cubicBezier(let x1, let y1, let x2, let y2):
             W3C.CSS.Serialization.append("cubic-bezier(", into: &buffer)
-            W3C.CSS.Serialization.append(x1, into: &buffer)
+            Formatter.Number().format(x1, into: &buffer)
             W3C.CSS.Serialization.append(", ", into: &buffer)
-            W3C.CSS.Serialization.append(y1, into: &buffer)
+            Formatter.Number().format(y1, into: &buffer)
             W3C.CSS.Serialization.append(", ", into: &buffer)
-            W3C.CSS.Serialization.append(x2, into: &buffer)
+            Formatter.Number().format(x2, into: &buffer)
             W3C.CSS.Serialization.append(", ", into: &buffer)
-            W3C.CSS.Serialization.append(y2, into: &buffer)
+            Formatter.Number().format(y2, into: &buffer)
             W3C.CSS.Serialization.append(")", into: &buffer)
 
         case .stepStart:
