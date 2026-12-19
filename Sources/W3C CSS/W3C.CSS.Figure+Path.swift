@@ -68,7 +68,7 @@ extension W3C.CSS.Figure where Value == Geometry<Double, W3C.CSS.Space>.Path {
                 case .ellipticalArc(let arc):
                     d += Self.arc(
                         radii: "\(arc.semiaxes.major.value.formatted(Formatter.Number())) \(arc.semiaxes.minor.value.formatted(Formatter.Number()))",
-                        rotation: arc.rotation.underlying * 180 / Double.pi,
+                        rotation: arc.orientation.angle.underlying * 180 / Double.pi,
                         sweep: arc.sweep.underlying,
                         mid: arc.point(at: 0.5),
                         end: arc.point(at: 1)
