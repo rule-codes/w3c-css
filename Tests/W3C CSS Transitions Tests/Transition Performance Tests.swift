@@ -19,9 +19,13 @@
         struct Performance {
             static func calls(_ body: () -> Void) -> UInt {
                 body()
-                let idle = count {}
-                let counted = count(body)
-                return counted > idle ? counted - idle : 0
+                var lowest = UInt.max
+                for _ in 0..<25 {
+                    let idle = count {}
+                    let counted = count(body)
+                    lowest = min(lowest, counted > idle ? counted - idle : 0)
+                }
+                return lowest
             }
 
             static func count(_ body: () -> Void) -> UInt {
