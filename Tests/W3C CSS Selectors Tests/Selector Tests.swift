@@ -312,7 +312,7 @@ extension `Selector Tests` {
 extension `Selector Tests` {
     @Suite
     struct `Selector - Sendable Conformance` {
-        @Test func `selectors are sendable`() async {
+        @Test(.timeLimit(.minutes(1))) func `selectors are sendable`() async {
             let selector = W3C.CSS.TypeSelector("div")
 
             await Task {

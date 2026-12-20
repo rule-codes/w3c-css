@@ -394,7 +394,7 @@ extension `Combinator Tests` {
 extension `Combinator Tests` {
     @Suite
     struct `Combinator - Sendable Conformance` {
-        @Test func `combinators are sendable`() async {
+        @Test(.timeLimit(.minutes(1))) func `combinators are sendable`() async {
             let combinator = W3C.CSS.ChildCombinator()
 
             await Task {

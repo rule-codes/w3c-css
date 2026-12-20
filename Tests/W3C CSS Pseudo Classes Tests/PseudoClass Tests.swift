@@ -511,7 +511,7 @@ extension `PseudoClass Tests` {
 extension `PseudoClass Tests` {
     @Suite
     struct `PseudoClass - Sendable Conformance` {
-        @Test func `pseudo classes are sendable`() async {
+        @Test(.timeLimit(.minutes(1))) func `pseudo classes are sendable`() async {
             let hover = W3C.CSS.Hover()
 
             await Task {
