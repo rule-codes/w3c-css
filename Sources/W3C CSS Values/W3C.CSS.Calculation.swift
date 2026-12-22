@@ -4,26 +4,26 @@ public import W3C_CSS_Variables
 
 extension W3C.CSS {
     // UNFROZEN: a list of CSS keywords or forms; later CSS levels add to it
-    public indirect enum Calculation: Sendable, Hashable {
+    public enum Calculation: Sendable, Hashable {
         case length(Double, Length.Unit)
-        case percentage(Percentage)
-        case number(Number)
-        case angle(Angle)
-        case time(Time)
-        case frequency(Frequency)
-        case resolution(Resolution)
-        case flex(Flex)
-        case environment(Environment, fallback: Calculation?)
-        case anchor(Anchor)
-        case anchorSize(Anchor.Size)
+        indirect case percentage(Percentage)
+        indirect case number(Number)
+        indirect case angle(Angle)
+        indirect case time(Time)
+        indirect case frequency(Frequency)
+        indirect case resolution(Resolution)
+        indirect case flex(Flex)
+        indirect case environment(Environment, fallback: Calculation?)
+        indirect case anchor(Anchor)
+        indirect case anchorSize(Anchor.Size)
         case substitution(W3C.CSS.Substitution)
-        case sum(Calculation, Calculation)
-        case difference(Calculation, Calculation)
-        case product(Calculation, Calculation)
-        case quotient(Calculation, Calculation)
+        indirect case sum(Calculation, Calculation)
+        indirect case difference(Calculation, Calculation)
+        indirect case product(Calculation, Calculation)
+        indirect case quotient(Calculation, Calculation)
         case minimum([Calculation])
         case maximum([Calculation])
-        case clamp(minimum: Calculation, preferred: Calculation, maximum: Calculation)
+        indirect case clamp(minimum: Calculation, preferred: Calculation, maximum: Calculation)
     }
 }
 

@@ -46,21 +46,21 @@ extension W3C.CSS.BorderInline: CustomStringConvertible {
     public var description: String {
         switch self {
         case .properties(let width, let style, let color):
-            var parts: [String] = []
+            var text = ""
 
             if let width {
-                parts.append(width.description)
+                W3C.CSS.Serialization.append(width.description, to: &text)
             }
 
             if let style {
-                parts.append(style.description)
+                W3C.CSS.Serialization.append(style.description, to: &text)
             }
 
             if let color {
-                parts.append(color.description)
+                W3C.CSS.Serialization.append(color.description, to: &text)
             }
 
-            return parts.joined(separator: " ")
+            return text
 
         case .global(let global):
             return global.description

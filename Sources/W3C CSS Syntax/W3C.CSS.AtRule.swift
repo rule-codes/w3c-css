@@ -10,6 +10,10 @@ extension W3C.CSS {
 
 extension W3C.CSS.AtRule {
     public var rawValue: String {
-        "@" + Self.identifier + (prelude.isEmpty ? "" : " " + prelude)
+        let prelude = prelude
+        var text = "@"
+        text += Self.identifier
+        if !prelude.isEmpty { W3C.CSS.Serialization.append(prelude, to: &text) }
+        return text
     }
 }

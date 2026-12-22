@@ -44,15 +44,11 @@ extension W3C.CSS.Supports {
     }
 
     public func and(_ other: W3C.CSS.Supports) -> W3C.CSS.Supports {
-        let left: [Condition] = if case .and(let conditions) = condition { conditions } else { [condition] }
-        let right: [Condition] = if case .and(let conditions) = other.condition { conditions } else { [other.condition] }
-        return W3C.CSS.Supports(.and(left + right))
+        W3C.CSS.Supports(condition.and(other.condition))
     }
 
     public func or(_ other: W3C.CSS.Supports) -> W3C.CSS.Supports {
-        let left: [Condition] = if case .or(let conditions) = condition { conditions } else { [condition] }
-        let right: [Condition] = if case .or(let conditions) = other.condition { conditions } else { [other.condition] }
-        return W3C.CSS.Supports(.or(left + right))
+        W3C.CSS.Supports(condition.or(other.condition))
     }
 }
 

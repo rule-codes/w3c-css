@@ -29,7 +29,7 @@ extension W3C.CSS.FontFeatureValues {
 
     public var description: String { rule.description }
 
-    private func naming(_ block: String, _ values: [(String, String)]) -> W3C.CSS.FontFeatureValues {
+    private func naming(_ block: String, _ values: some Swift.Sequence<(String, String)>) -> W3C.CSS.FontFeatureValues {
         var copy = self
         let declarations = values.map { W3C.CSS.Declaration(name: .init(W3C.CSSOM.Ident($0.0)), value: $0.1) }
         guard let index = copy.blocks.firstIndex(where: { $0.name == block }) else {
@@ -47,29 +47,29 @@ extension W3C.CSS.FontFeatureValues {
     }
 
     public func styleset(_ features: KeyValuePairs<String, [Int]>) -> W3C.CSS.FontFeatureValues {
-        naming("styleset", features.map { ($0.key, W3C.CSS.Serialization.joined($0.value, separator: " ")) })
+        naming("styleset", features.lazy.map { ($0.key, W3C.CSS.Serialization.joined($0.value, separator: " ")) })
     }
 
     public func stylistic(_ features: KeyValuePairs<String, Int>) -> W3C.CSS.FontFeatureValues {
-        naming("stylistic", features.map { ($0.key, String($0.value)) })
+        naming("stylistic", features.lazy.map { ($0.key, String($0.value)) })
     }
 
     public func swash(_ features: KeyValuePairs<String, Int>) -> W3C.CSS.FontFeatureValues {
-        naming("swash", features.map { ($0.key, String($0.value)) })
+        naming("swash", features.lazy.map { ($0.key, String($0.value)) })
     }
 
     public func annotation(_ features: KeyValuePairs<String, Int>) -> W3C.CSS.FontFeatureValues {
-        naming("annotation", features.map { ($0.key, String($0.value)) })
+        naming("annotation", features.lazy.map { ($0.key, String($0.value)) })
     }
 
     public func ornaments(_ features: KeyValuePairs<String, Int>) -> W3C.CSS.FontFeatureValues {
-        naming("ornaments", features.map { ($0.key, String($0.value)) })
+        naming("ornaments", features.lazy.map { ($0.key, String($0.value)) })
     }
 
     public func characterVariant(_ features: KeyValuePairs<String, (Int, Int?)>) -> W3C.CSS.FontFeatureValues {
         naming(
             "character-variant",
-            features.map { name, values in
+            features.lazy.map { name, values in
                 (name, values.1.map { "\(values.0) \($0)" } ?? String(values.0))
             }
         )

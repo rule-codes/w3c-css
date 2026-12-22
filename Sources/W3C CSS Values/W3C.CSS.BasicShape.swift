@@ -43,25 +43,31 @@ extension W3C.CSS.BasicShape: CustomStringConvertible {
     public var description: String {
         switch self {
         case .inset(let top, let right, let bottom, let left, let borderRadius):
-            let insetValues = "\(top) \(right) \(bottom) \(left)"
-            guard let radius = borderRadius else {
-                return "inset(\(insetValues))"
+            return W3C.CSS.Serialization.function("inset") { text in
+                text += top.description
+                W3C.CSS.Serialization.append(right.description, to: &text)
+                W3C.CSS.Serialization.append(bottom.description, to: &text)
+                W3C.CSS.Serialization.append(left.description, to: &text)
+                if let borderRadius { W3C.CSS.Serialization.append(borderRadius, after: " round ", to: &text) }
             }
-            return "inset(\(insetValues) round \(radius))"
 
         case .xywh(let x, let y, let width, let height, let borderRadius):
-            let values = "\(x) \(y) \(width) \(height)"
-            guard let radius = borderRadius else {
-                return "xywh(\(values))"
+            return W3C.CSS.Serialization.function("xywh") { text in
+                text += x.description
+                W3C.CSS.Serialization.append(y.description, to: &text)
+                W3C.CSS.Serialization.append(width.description, to: &text)
+                W3C.CSS.Serialization.append(height.description, to: &text)
+                if let borderRadius { W3C.CSS.Serialization.append(borderRadius, after: " round ", to: &text) }
             }
-            return "xywh(\(values) round \(radius))"
 
         case .rect(let top, let right, let bottom, let left, let borderRadius):
-            let values = "\(top) \(right) \(bottom) \(left)"
-            guard let radius = borderRadius else {
-                return "rect(\(values))"
+            return W3C.CSS.Serialization.function("rect") { text in
+                text += top.description
+                W3C.CSS.Serialization.append(right.description, to: &text)
+                W3C.CSS.Serialization.append(bottom.description, to: &text)
+                W3C.CSS.Serialization.append(left.description, to: &text)
+                if let borderRadius { W3C.CSS.Serialization.append(borderRadius, after: " round ", to: &text) }
             }
-            return "rect(\(values) round \(radius))"
 
         case .circle(let radius, let position):
             var result = "circle("
@@ -90,8 +96,8 @@ extension W3C.CSS.BasicShape: CustomStringConvertible {
             if let fillRule {
                 result += "\(fillRule.rawValue), "
             }
-            let pointsStr = W3C.CSS.Serialization.joined(points, separator: ", ") { "\($0.x) \($0.y)" }
-            result += pointsStr + ")"
+            result += W3C.CSS.Serialization.joined(points, separator: ", ") { "\($0.x) \($0.y)" }
+            result += ")"
             return result
 
         case .path(let fillRule, let pathData):

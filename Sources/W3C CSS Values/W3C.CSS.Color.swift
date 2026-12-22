@@ -3,7 +3,7 @@ import W3C_CSS_Variables
 
 extension W3C.CSS {
     // UNFROZEN: a list of CSS keywords or forms; later CSS levels add to it
-    public indirect enum Color: Sendable, Hashable {
+    public enum Color: Sendable, Hashable {
 
         case named(W3C.CSS.NamedColor)
 
@@ -27,7 +27,7 @@ extension W3C.CSS {
 
         case oklch(Double, Double, Double)
 
-        case mix(
+        indirect case mix(
             in: ColorInterpolationMethod,
             _ first: Color,
             _ firstPercentage: Double? = nil,
@@ -41,7 +41,7 @@ extension W3C.CSS {
 
         case transparent
 
-        case lightDark(Color, Color)
+        indirect case lightDark(Color, Color)
 
         case substitution(W3C.CSS.Substitution)
     }

@@ -4,7 +4,7 @@ import W3C_CSS_Variables
 
 extension W3C.CSS {
     // UNFROZEN: a list of CSS keywords or forms; later CSS levels add to it
-    public indirect enum Image: Sendable, Hashable {
+    public enum Image: Sendable, Hashable {
 
         case url(W3C.CSSOM.Url)
 
@@ -12,7 +12,7 @@ extension W3C.CSS {
 
         case element(id: String)
 
-        case crossFade(percentage: Percentage, from: Image, to: Image)
+        indirect case crossFade(percentage: Percentage, from: Image, to: Image)
 
         case imageSet(images: [ImageSetItem])
 

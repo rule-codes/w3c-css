@@ -31,7 +31,12 @@ extension W3C.CSS.Media {
 
     public func and(_ other: W3C.CSS.Media?) -> W3C.CSS.Media {
         guard let other else { return self }
-        return W3C.CSS.Media(queries.flatMap { query in other.queries.map { query.and($0) } })
+        var combined: [Query] = []
+        combined.reserveCapacity(queries.count * other.queries.count)
+        for query in queries {
+            for second in other.queries { combined.append(query.and(second)) }
+        }
+        return W3C.CSS.Media(combined)
     }
 
     public func not() -> W3C.CSS.Media {

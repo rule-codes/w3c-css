@@ -4,12 +4,12 @@ import W3C_CSS_Syntax
 
 extension W3C.CSS.Supports {
     // UNFROZEN: a list of CSS keywords or forms; later CSS levels add to it
-    public indirect enum Condition: Sendable, Hashable {
+    public enum Condition: Sendable, Hashable {
         case declaration(W3C.CSS.Declaration)
         case selector(W3C.CSS.Selector)
         case fontTech(FontTechnology)
         case fontFormat(FontFormat)
-        case not(Condition)
+        indirect case not(Condition)
         case and([Condition])
         case or([Condition])
     }
@@ -36,6 +36,24 @@ extension W3C.CSS.Supports.Condition: CustomStringConvertible {
         case .and(let conditions) where conditions.count == 1: conditions[0].inParens
         case .or(let conditions) where conditions.count == 1: conditions[0].inParens
         default: "(" + description + ")"
+        }
+    }
+
+    func and(_ other: Self) -> Self {
+        switch (self, other) {
+        case (.and(let left), .and(let right)): .and(left + right)
+        case (.and(let left), _): .and(left + CollectionOfOne(other))
+        case (_, .and(let right)): .and(CollectionOfOne(self) + right)
+        default: .and([self, other])
+        }
+    }
+
+    func or(_ other: Self) -> Self {
+        switch (self, other) {
+        case (.or(let left), .or(let right)): .or(left + right)
+        case (.or(let left), _): .or(left + CollectionOfOne(other))
+        case (_, .or(let right)): .or(CollectionOfOne(self) + right)
+        default: .or([self, other])
         }
     }
 }

@@ -28,7 +28,9 @@ extension W3C.CSS.FontFamily {
         _ specificNames: [String],
         fallback: W3C.CSS.GenericFamily
     ) -> W3C.CSS.FontFamily {
-        var families = specificNames.map { Family.specific($0) }
+        var families: [Family] = []
+        families.reserveCapacity(specificNames.count + 1)
+        for name in specificNames { families.append(.specific(name)) }
         families.append(.generic(fallback))
         return .families(families)
     }

@@ -14,11 +14,11 @@ extension W3C.CSS.BorderRadius {
         }
 
         public init(_ radius: W3C.CSS.LengthPercentage) {
-            self.init(horizontal: [radius])
+            self.init(corners: [radius, radius, radius, radius])
         }
 
         public init(_ first: W3C.CSS.LengthPercentage, _ second: W3C.CSS.LengthPercentage) {
-            self.init(horizontal: [first, second])
+            self.init(corners: [first, second, first, second])
         }
 
         public init(
@@ -26,7 +26,7 @@ extension W3C.CSS.BorderRadius {
             _ second: W3C.CSS.LengthPercentage,
             _ third: W3C.CSS.LengthPercentage
         ) {
-            self.init(horizontal: [first, second, third])
+            self.init(corners: [first, second, third, second])
         }
 
         public init(
@@ -35,11 +35,19 @@ extension W3C.CSS.BorderRadius {
             _ bottomRight: W3C.CSS.LengthPercentage,
             _ bottomLeft: W3C.CSS.LengthPercentage
         ) {
-            self.init(horizontal: [topLeft, topRight, bottomRight, bottomLeft])
+            self.init(corners: [topLeft, topRight, bottomRight, bottomLeft])
         }
 
         public init(horizontal: W3C.CSS.LengthPercentage, vertical: W3C.CSS.LengthPercentage) {
-            self.init(horizontal: [horizontal], vertical: [vertical])
+            self.init(
+                corners: [horizontal, horizontal, horizontal, horizontal],
+                vertical: [vertical, vertical, vertical, vertical]
+            )
+        }
+
+        private init(corners: [W3C.CSS.LengthPercentage], vertical: [W3C.CSS.LengthPercentage]? = nil) {
+            self.horizontal = corners
+            self.vertical = vertical
         }
     }
 }
@@ -61,7 +69,7 @@ extension W3C.CSS.BorderRadius.Values {
             return [radii[0], radii[1], radii[2], radii[1]]
 
         case 4:
-            return [radii[0], radii[1], radii[2], radii[3]]
+            return radii
 
         default:
 

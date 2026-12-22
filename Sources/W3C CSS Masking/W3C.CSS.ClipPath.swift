@@ -53,7 +53,12 @@ extension W3C.CSS.EllipseShape: CustomStringConvertible {
 
 extension W3C.CSS.InsetShape: CustomStringConvertible {
     public var description: String {
-        let insetPart = "inset(\(top) \(right) \(bottom) \(left))"
+        let insetPart = W3C.CSS.Serialization.function("inset") { text in
+            text += top.description
+            W3C.CSS.Serialization.append(right.description, to: &text)
+            W3C.CSS.Serialization.append(bottom.description, to: &text)
+            W3C.CSS.Serialization.append(left.description, to: &text)
+        }
         guard let borderRadius else {
             return insetPart
         }

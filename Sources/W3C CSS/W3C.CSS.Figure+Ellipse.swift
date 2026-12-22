@@ -7,7 +7,16 @@ extension W3C.CSS.Figure where Value == Geometry<Double, W3C.CSS.Space>.Ellipse 
             return nil
         }
         return W3C.CSS.ClipShape(
-            "ellipse(\(value.semiaxes.major.value.formatted(Formatter.Number()))px \(value.semiaxes.minor.value.formatted(Formatter.Number()))px at \(value.center.x.formatted(Formatter.Number()))px \(value.center.y.formatted(Formatter.Number()))px)"
+            W3C.CSS.Serialization.function("ellipse") { text in
+                text += value.semiaxes.major.value.formatted(Formatter.Number())
+                text += "px "
+                text += value.semiaxes.minor.value.formatted(Formatter.Number())
+                text += "px at "
+                text += value.center.x.formatted(Formatter.Number())
+                text += "px "
+                text += value.center.y.formatted(Formatter.Number())
+                text += "px"
+            }
         )
     }
 }

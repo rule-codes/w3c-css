@@ -60,7 +60,12 @@ extension W3C.CSS.Percentage: Binary.Serializable {
 }
 
 extension W3C.CSS.Percentage: CustomStringConvertible {
-    public var description: String { String(self) }
+    public var description: String {
+        switch self {
+        case .literal(let value): value.formatted(Formatter.Number()) + "%"
+        case .calculation(let calculation): calculation.description
+        }
+    }
 }
 
 extension W3C.CSS.Percentage: ExpressibleByIntegerLiteral {

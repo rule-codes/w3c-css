@@ -6,11 +6,11 @@ extension W3C.CSS {
         public let description: String
 
         public init(_ n: some BinaryInteger) {
-            self.description = ":nth-child(\(n))"
+            self.description = W3C.CSS.Serialization.function(":nth-child", String(n))
         }
 
         public init(formula: String) {
-            self.description = ":nth-child(\(formula))"
+            self.description = W3C.CSS.Serialization.function(":nth-child", formula)
         }
     }
 }

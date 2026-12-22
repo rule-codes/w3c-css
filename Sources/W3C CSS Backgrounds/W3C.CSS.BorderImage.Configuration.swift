@@ -34,29 +34,29 @@ extension W3C.CSS.BorderImage {
 extension W3C.CSS.BorderImage.Configuration {
 
     public var description: String {
-        var parts: [String] = []
+        var text = ""
 
-        parts.append(sourceDescription)
+        W3C.CSS.Serialization.append(sourceDescription, to: &text)
 
-        parts.append(sliceDescription)
+        W3C.CSS.Serialization.append(sliceDescription, to: &text)
 
         if let width {
             let widthPart = " / \(widthDescription(width))"
 
             if let outset {
-                parts.append(widthPart + " / \(outsetDescription(outset))")
+                W3C.CSS.Serialization.append(widthPart + " / \(outsetDescription(outset))", to: &text)
             } else {
-                parts.append(widthPart)
+                W3C.CSS.Serialization.append(widthPart, to: &text)
             }
         } else if let outset {
-            parts.append(" / / \(outsetDescription(outset))")
+            W3C.CSS.Serialization.append(" / / \(outsetDescription(outset))", to: &text)
         }
 
         if let `repeat` {
-            parts.append(repeatDescription(`repeat`))
+            W3C.CSS.Serialization.append(repeatDescription(`repeat`), to: &text)
         }
 
-        return parts.joined(separator: " ")
+        return text
     }
 
     private var sourceDescription: String {
@@ -90,58 +90,58 @@ extension W3C.CSS.BorderImage.Configuration {
     }
 
     private var sliceDescription: String {
-        var sliceValues: [String] = [slice.top.description]
+        var text = slice.top.description
 
         if let right = slice.right {
-            sliceValues.append(right.description)
+            W3C.CSS.Serialization.append(right.description, to: &text)
 
             if let bottom = slice.bottom {
-                sliceValues.append(bottom.description)
+                W3C.CSS.Serialization.append(bottom.description, to: &text)
 
                 if let left = slice.left {
-                    sliceValues.append(left.description)
+                    W3C.CSS.Serialization.append(left.description, to: &text)
                 }
             }
         }
 
-        let sliceStr = sliceValues.joined(separator: " ")
-        return slice.fill ? "\(sliceStr) fill" : sliceStr
+        if slice.fill { text += " fill" }
+        return text
     }
 
     private func widthDescription(_ width: W3C.CSS.BorderImage.Width) -> String {
-        var widthValues: [String] = [width.top.description]
+        var text = width.top.description
 
         if let right = width.right {
-            widthValues.append(right.description)
+            W3C.CSS.Serialization.append(right.description, to: &text)
 
             if let bottom = width.bottom {
-                widthValues.append(bottom.description)
+                W3C.CSS.Serialization.append(bottom.description, to: &text)
 
                 if let left = width.left {
-                    widthValues.append(left.description)
+                    W3C.CSS.Serialization.append(left.description, to: &text)
                 }
             }
         }
 
-        return widthValues.joined(separator: " ")
+        return text
     }
 
     private func outsetDescription(_ outset: W3C.CSS.BorderImage.Outset) -> String {
-        var outsetValues: [String] = [outset.top.description]
+        var text = outset.top.description
 
         if let right = outset.right {
-            outsetValues.append(right.description)
+            W3C.CSS.Serialization.append(right.description, to: &text)
 
             if let bottom = outset.bottom {
-                outsetValues.append(bottom.description)
+                W3C.CSS.Serialization.append(bottom.description, to: &text)
 
                 if let left = outset.left {
-                    outsetValues.append(left.description)
+                    W3C.CSS.Serialization.append(left.description, to: &text)
                 }
             }
         }
 
-        return outsetValues.joined(separator: " ")
+        return text
     }
 
     private func repeatDescription(_ repeat: W3C.CSS.BorderImage.Repeat) -> String {

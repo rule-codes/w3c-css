@@ -31,7 +31,12 @@ extension W3C.CSS.ClipValue: CustomStringConvertible {
 
 extension W3C.CSS.ClipRect: CustomStringConvertible {
     public var description: String {
-        "rect(\(top), \(right), \(bottom), \(left))"
+        W3C.CSS.Serialization.function("rect") { text in
+            text += top.description
+            W3C.CSS.Serialization.append(right.description, after: ", ", to: &text)
+            W3C.CSS.Serialization.append(bottom.description, after: ", ", to: &text)
+            W3C.CSS.Serialization.append(left.description, after: ", ", to: &text)
+        }
     }
 }
 

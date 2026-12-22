@@ -44,6 +44,6 @@ extension W3C.CSS.BorderImage.Width {
 
 extension W3C.CSS.BorderImage.Width: W3C.CSS.LengthConvertible {
     public static func length(_ length: W3C.CSS.Length) -> W3C.CSS.BorderImage.Width {
-        W3C.CSS.BorderImage.Width(.length(length))
+        W3C.CSS.BorderImage.Width(Value.lengthPercentage(.length(length)))
     }
 }

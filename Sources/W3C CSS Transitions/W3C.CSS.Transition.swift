@@ -126,14 +126,15 @@ extension W3C.CSS.Transition {
 extension W3C.CSS.Transition {
 
     public static func list(_ transitions: W3C.CSS.Transition...) -> W3C.CSS.Transition {
-        .list(
-            transitions.flatMap { transition -> [Configuration] in
-                switch transition {
-                case .config(let configuration): [configuration]
-                case .list(let configurations): configurations
-                case .global: []
-                }
+        var configurations: [Configuration] = []
+        configurations.reserveCapacity(transitions.count)
+        for transition in transitions {
+            switch transition {
+            case .config(let configuration): configurations.append(configuration)
+            case .list(let nested): configurations.append(contentsOf: nested)
+            case .global: break
             }
-        )
+        }
+        return .list(configurations)
     }
 }

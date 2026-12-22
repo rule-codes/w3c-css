@@ -13,7 +13,7 @@ extension W3C.CSS {
 
         case multiple([Shadow])
 
-        indirect case list([BoxShadow])
+        case list([BoxShadow])
 
         case global(Global)
 

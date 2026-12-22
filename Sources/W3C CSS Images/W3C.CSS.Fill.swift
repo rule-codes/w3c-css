@@ -4,7 +4,7 @@ public import W3C_CSS_Values
 
 extension W3C.CSS {
     // UNFROZEN: the values of a CSS property; later CSS levels add values
-    public indirect enum Fill: Property, ColorConvertible {
+    public enum Fill: Property, ColorConvertible {
 
         case none
 
@@ -16,7 +16,7 @@ extension W3C.CSS {
 
         case url(W3C.CSSOM.Url)
 
-        case urlWithFallback(url: W3C.CSSOM.Url, fallback: Fill = .none)
+        indirect case urlWithFallback(url: W3C.CSSOM.Url, fallback: Fill = .none)
 
         case global(Global)
     }

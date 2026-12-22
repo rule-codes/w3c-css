@@ -69,14 +69,14 @@ extension W3C.CSS.ShapeOutside {
     }
 
     public static func polygon(_ points: [(Double, Double)], box: ShapeBox? = nil) -> Self {
-        let polygonPoints = points.map { x, y -> (W3C.CSS.LengthPercentage, W3C.CSS.LengthPercentage) in
-            (
-                W3C.CSS.LengthPercentage.percentage(.init(floatLiteral: x)),
+        let polygonPoints = points.map { x, y in
+            W3C.CSS.BasicShape.PolygonPoint(
+                .percentage(.init(floatLiteral: x)),
                 .percentage(.init(floatLiteral: y))
             )
         }
 
-        let shape = W3C.CSS.BasicShape.polygon(points: polygonPoints)
+        let shape = W3C.CSS.BasicShape.polygon(fillRule: nil, points: polygonPoints)
         guard let box else {
             return .shape(shape)
         }

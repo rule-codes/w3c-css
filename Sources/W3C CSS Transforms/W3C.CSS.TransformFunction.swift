@@ -146,7 +146,14 @@ extension W3C.CSS.TransformFunction: CustomStringConvertible {
     public var description: String {
         switch self {
         case .matrix(let a, let b, let c, let d, let tx, let ty):
-            return "matrix(\(a), \(b), \(c), \(d), \(tx), \(ty))"
+            return W3C.CSS.Serialization.function("matrix") { text in
+                text += a.description
+                W3C.CSS.Serialization.append(b.description, after: ", ", to: &text)
+                W3C.CSS.Serialization.append(c.description, after: ", ", to: &text)
+                W3C.CSS.Serialization.append(d.description, after: ", ", to: &text)
+                W3C.CSS.Serialization.append(tx.description, after: ", ", to: &text)
+                W3C.CSS.Serialization.append(ty.description, after: ", ", to: &text)
+            }
 
         case .matrix3d(let values):
             let valuesString = W3C.CSS.Serialization.joined(values, separator: ", ")

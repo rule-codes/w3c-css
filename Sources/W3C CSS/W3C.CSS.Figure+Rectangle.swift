@@ -13,7 +13,16 @@ extension W3C.CSS.Figure where Value == Geometry<Double, W3C.CSS.Space>.Rectangl
         let right = referenceWidth - (value.llx.underlying + value.width.underlying)
 
         return
-            "inset(\(top.formatted(Formatter.Number()))px \(right.formatted(Formatter.Number()))px \(bottom.formatted(Formatter.Number()))px \(left.formatted(Formatter.Number()))px)"
+            W3C.CSS.Serialization.function("inset") { text in
+                text += top.formatted(Formatter.Number())
+                text += "px "
+                text += right.formatted(Formatter.Number())
+                text += "px "
+                text += bottom.formatted(Formatter.Number())
+                text += "px "
+                text += left.formatted(Formatter.Number())
+                text += "px"
+            }
     }
 
     public var xywh: String? {
@@ -21,6 +30,15 @@ extension W3C.CSS.Figure where Value == Geometry<Double, W3C.CSS.Space>.Rectangl
             return nil
         }
         return
-            "xywh(\(value.llx.formatted(Formatter.Number()))px \(value.lly.formatted(Formatter.Number()))px \(value.width.formatted(Formatter.Number()))px \(value.height.formatted(Formatter.Number()))px)"
+            W3C.CSS.Serialization.function("xywh") { text in
+                text += value.llx.formatted(Formatter.Number())
+                text += "px "
+                text += value.lly.formatted(Formatter.Number())
+                text += "px "
+                text += value.width.formatted(Formatter.Number())
+                text += "px "
+                text += value.height.formatted(Formatter.Number())
+                text += "px"
+            }
     }
 }

@@ -76,11 +76,28 @@ extension W3C.CSS.Gradient: CustomStringConvertible {
         _ interpolation: W3C.CSS.ColorInterpolationMethod?,
         _ colorStops: [ColorStop]
     ) -> String {
-        let prelude = W3C.CSS.Serialization.joined(
-            (shape + [interpolation?.description]).lazy.compactMap { $0 },
-            separator: " "
-        ) { $0 }
-        return name + "(" + (prelude.isEmpty ? "" : prelude + ", ") + formatColorStops(colorStops) + ")"
+        W3C.CSS.Serialization.function(name) { text in
+            var separator = ""
+            for part in shape {
+                guard let part else { continue }
+                text += separator
+                text += part
+                separator = " "
+            }
+            if let interpolation {
+                text += separator
+                text += interpolation.description
+                separator = " "
+            }
+            if !separator.isEmpty { text += ", " }
+            separator = ""
+            for stop in colorStops {
+                text += separator
+                text += stop.color.description
+                if let position = stop.position { W3C.CSS.Serialization.append(position.description, to: &text) }
+                separator = ", "
+            }
+        }
     }
 
     private static func direction(_ direction: Direction) -> String {
@@ -104,15 +121,6 @@ extension W3C.CSS.Gradient: CustomStringConvertible {
 
     private static func conic(_ angle: W3C.CSS.Angle?, _ position: W3C.CSS.Position?) -> [String?] {
         [angle.map { "from \($0)" }, position.map { "at \($0)" }]
-    }
-
-    private func formatColorStops(_ stops: [ColorStop]) -> String {
-        W3C.CSS.Serialization.joined(stops, separator: ", ") { stop in
-            guard let position = stop.position else {
-                return stop.color.description
-            }
-            return "\(stop.color) \(position)"
-        }
     }
 }
 

@@ -22,11 +22,25 @@ extension W3C.CSS.Rule.At {
 
 extension W3C.CSS.Rule.At: CustomStringConvertible {
     public var description: String {
-        let head = "@" + name + (prelude.isEmpty ? "" : " " + prelude)
+        var text = ""
+        text.reserveCapacity(3 + name.utf8.count + prelude.utf8.count)
+        text += "@"
+        text += name
+        if !prelude.isEmpty { W3C.CSS.Serialization.append(prelude, to: &text) }
         switch block {
-        case nil: return head + ";"
-        case .rules(let rules): return head + " {" + String(rules: rules) + "\n}"
-        case .declarations(let declarations): return head + " {" + String(block: declarations) + " }"
+        case nil:
+            text += ";"
+
+        case .rules(let rules):
+            text += " {"
+            text += String(rules: rules)
+            text += "\n}"
+
+        case .declarations(let declarations):
+            text += " {"
+            text += String(block: declarations)
+            text += " }"
         }
+        return text
     }
 }

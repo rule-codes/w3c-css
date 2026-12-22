@@ -8,11 +8,11 @@ extension W3C.CSS {
 
 extension W3C.CSS.CalculationConvertible {
     public static func min(_ first: W3C.CSS.Calculation, _ rest: W3C.CSS.Calculation...) -> Self {
-        .calc(.minimum([first] + rest))
+        .calc(.minimum(CollectionOfOne(first) + rest))
     }
 
     public static func max(_ first: W3C.CSS.Calculation, _ rest: W3C.CSS.Calculation...) -> Self {
-        .calc(.maximum([first] + rest))
+        .calc(.maximum(CollectionOfOne(first) + rest))
     }
 
     public static func clamp(

@@ -4,13 +4,13 @@ import W3C_CSS_Values
 
 extension W3C.CSS.Container {
     // UNFROZEN: a list of CSS keywords or forms; later CSS levels add to it
-    public indirect enum Condition: Sendable, Hashable {
+    public enum Condition: Sendable, Hashable {
         case size(SizeFeature, SizeComparison)
         case aspectRatio(RatioComparison)
         case orientation(Orientation)
         case scrollState(ScrollState)
         case style(W3C.CSS.Declaration)
-        case not(Condition)
+        indirect case not(Condition)
         case and([Condition])
         case or([Condition])
     }
@@ -27,15 +27,21 @@ extension W3C.CSS.Container.Condition {
     public static func blockSize(_ comparison: W3C.CSS.Container.SizeComparison) -> Self { .size(.blockSize, comparison) }
 
     func and(_ other: Self) -> Self {
-        let left: [Self] = if case .and(let conditions) = self { conditions } else { [self] }
-        let right: [Self] = if case .and(let conditions) = other { conditions } else { [other] }
-        return .and(left + right)
+        switch (self, other) {
+        case (.and(let left), .and(let right)): .and(left + right)
+        case (.and(let left), _): .and(left + CollectionOfOne(other))
+        case (_, .and(let right)): .and(CollectionOfOne(self) + right)
+        default: .and([self, other])
+        }
     }
 
     func or(_ other: Self) -> Self {
-        let left: [Self] = if case .or(let conditions) = self { conditions } else { [self] }
-        let right: [Self] = if case .or(let conditions) = other { conditions } else { [other] }
-        return .or(left + right)
+        switch (self, other) {
+        case (.or(let left), .or(let right)): .or(left + right)
+        case (.or(let left), _): .or(left + CollectionOfOne(other))
+        case (_, .or(let right)): .or(CollectionOfOne(self) + right)
+        default: .or([self, other])
+        }
     }
 }
 
@@ -44,7 +50,13 @@ extension W3C.CSS.Container.Condition: CustomStringConvertible {
         switch self {
         case .size(let sizeFeature, let comparison): "(" + comparison.serialized(sizeFeature.rawValue) + ")"
         case .aspectRatio(let comparison): "(" + comparison.serialized + ")"
-        case .orientation(let orientation): "(orientation: \(orientation.rawValue))"
+
+        case .orientation(let orientation):
+            W3C.CSS.Serialization.function("") { text in
+                text += "orientation: "
+                text += orientation.rawValue
+            }
+
         case .scrollState(let state): "scroll-state(\(state.description))"
         case .style(let declaration): "style(\(declaration.name.text): \(declaration.value))"
         case .not(let condition): "not " + condition.inParens

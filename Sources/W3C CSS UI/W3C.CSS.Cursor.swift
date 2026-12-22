@@ -3,7 +3,7 @@ import W3C_CSS_Values
 
 extension W3C.CSS {
     // UNFROZEN: the values of a CSS property; later CSS levels add values
-    public indirect enum Cursor: Property {
+    public enum Cursor: Property {
 
         case auto
 
@@ -67,9 +67,9 @@ extension W3C.CSS {
 
         case zoomOut
 
-        case url(url: W3C.CSSOM.Url, fallback: Cursor = .auto)
+        indirect case url(url: W3C.CSSOM.Url, fallback: Cursor = .auto)
 
-        case urlWithCoordinates(url: W3C.CSSOM.Url, x: Int, y: Int, fallback: Cursor = .auto)
+        indirect case urlWithCoordinates(url: W3C.CSSOM.Url, x: Int, y: Int, fallback: Cursor = .auto)
 
         case global(Global)
     }
