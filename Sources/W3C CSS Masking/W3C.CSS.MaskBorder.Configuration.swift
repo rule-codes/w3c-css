@@ -46,7 +46,7 @@ extension W3C.CSS.MaskBorder.Configuration {
         W3C.CSS.Serialization.append(sliceDescription, to: &text)
 
         if let width {
-            let widthPart = " / \(widthDescription(width))"
+            let widthPart = "/ \(widthDescription(width))"
 
             if let outset {
                 W3C.CSS.Serialization.append(widthPart + " / \(outsetDescription(outset))", to: &text)
@@ -54,7 +54,7 @@ extension W3C.CSS.MaskBorder.Configuration {
                 W3C.CSS.Serialization.append(widthPart, to: &text)
             }
         } else if let outset {
-            W3C.CSS.Serialization.append(" / / \(outsetDescription(outset))", to: &text)
+            W3C.CSS.Serialization.append("/ / \(outsetDescription(outset))", to: &text)
         }
 
         if let `repeat` {
