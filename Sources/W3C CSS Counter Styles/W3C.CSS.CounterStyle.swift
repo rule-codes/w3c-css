@@ -32,7 +32,7 @@ extension W3C.CSS.CounterStyle {
 
     public func additiveSymbols(_ symbols: [(Int, String)]) -> W3C.CSS.CounterStyle {
         var style = self
-        let symbolString = W3C.CSS.Serialization.joined(symbols, separator: " ") { "\($0.0) \(W3C.CSSOM.String($0.1))" }
+        let symbolString = W3C.CSS.Serialization.joined(symbols, separator: ", ") { "\($0.0) \(W3C.CSSOM.String($0.1))" }
         style = style.setting("additive-symbols", symbolString)
         return style
     }
@@ -69,7 +69,7 @@ extension W3C.CSS.CounterStyle {
 
     public func speakAs(_ speakAs: SpeakAs) -> W3C.CSS.CounterStyle {
         var style = self
-        style = style.setting("speak-as", speakAs.rawValue)
+        style = style.setting("speak-as", speakAs.description)
         return style
     }
 

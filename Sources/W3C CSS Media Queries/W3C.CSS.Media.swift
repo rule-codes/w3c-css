@@ -45,7 +45,7 @@ extension W3C.CSS.Media {
             let negated = W3C.CSS.Media([query.negated])
             result = result?.and(negated) ?? negated
         }
-        return result ?? self
+        return result ?? W3C.CSS.Media([.type(.all, .not)])
     }
 
     public func only() -> W3C.CSS.Media {

@@ -35,7 +35,7 @@ extension W3C.CSS.TimelineScope: CustomStringConvertible {
             return ident.description
 
         case .multiple(let idents):
-            return W3C.CSS.Serialization.joined(idents, separator: " ")
+            return W3C.CSS.Serialization.joined(idents, separator: ", ")
 
         case .global(let global):
             return global.description

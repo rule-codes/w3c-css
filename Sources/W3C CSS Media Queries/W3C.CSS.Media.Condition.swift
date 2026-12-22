@@ -46,13 +46,4 @@ extension W3C.CSS.Media.Condition: CustomStringConvertible {
         default: .and([self, other])
         }
     }
-
-    func or(_ other: Self) -> Self {
-        switch (self, other) {
-        case (.or(let left), .or(let right)): .or(left + right)
-        case (.or(let left), _): .or(left + CollectionOfOne(other))
-        case (_, .or(let right)): .or(CollectionOfOne(self) + right)
-        default: .or([self, other])
-        }
-    }
 }

@@ -56,7 +56,7 @@ extension W3C.CSS.GridTemplateRows {
             return W3C.CSS.Serialization.joined(sizes, separator: " ")
 
         case .named(let namedTracks):
-            return W3C.CSS.Serialization.joined(namedTracks, separator: " ") { $0.description }
+            return W3C.CSS.GridTrackSize.lineNamedList(namedTracks.lazy.map { (before: $0.before, size: $0.size, after: $0.after) })
 
         case .repeat(let count, let sizes):
             let sizeStr = W3C.CSS.Serialization.joined(sizes, separator: " ")

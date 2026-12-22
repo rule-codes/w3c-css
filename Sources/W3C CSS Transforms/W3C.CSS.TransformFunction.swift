@@ -232,10 +232,6 @@ extension W3C.CSS.TransformFunction {
 
     public static let identity = W3C.CSS.TransformFunction.matrix(a: 1, b: 0, c: 0, d: 1, tx: 0, ty: 0)
 
-    public static func translate(_ distance: W3C.CSS.LengthPercentage) -> W3C.CSS.TransformFunction {
-        return .translate(distance, distance)
-    }
-
     public static func translate(_ x: W3C.CSS.Length, _ y: W3C.CSS.Length) -> W3C.CSS.TransformFunction {
         return Self.translate(W3C.CSS.LengthPercentage.length(x), W3C.CSS.LengthPercentage.length(y))
     }

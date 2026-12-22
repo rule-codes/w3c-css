@@ -23,7 +23,7 @@ extension W3C.CSS.CounterStyle.Range {
             return "auto"
 
         case .infinite:
-            return "infinite"
+            return "infinite infinite"
         }
     }
 

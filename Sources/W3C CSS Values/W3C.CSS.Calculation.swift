@@ -35,7 +35,7 @@ extension W3C.CSS.Calculation: W3C.CSS.PercentageConvertible, W3C.CSS.NumberConv
 
 extension W3C.CSS.Calculation: W3C.CSS.LengthConvertible {
     public static func length(_ length: W3C.CSS.Length) -> Self {
-        Self(length) ?? .number(0)
+        Self(length) ?? .length(0, .px)
     }
 }
 

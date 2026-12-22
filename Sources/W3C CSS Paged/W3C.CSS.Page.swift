@@ -37,7 +37,16 @@ extension W3C.CSS.Page {
     }
 
     public func size(_ value: Size, _ orientation: Orientation) -> W3C.CSS.Page {
-        return setting("size", "\(value.description) \(orientation.rawValue)")
+        switch value {
+        case .a3, .a4, .a5, .b4, .b5, .letter, .legal, .ledger:
+            return setting("size", "\(value.description) \(orientation.rawValue)")
+
+        case .auto:
+            return setting("size", orientation.rawValue)
+
+        case .custom:
+            return setting("size", value.description)
+        }
     }
 
     public func margin(_ value: W3C.CSS.LengthPercentage) -> W3C.CSS.Page {
@@ -69,7 +78,7 @@ extension W3C.CSS.Page {
         return setting("margin-left", "\(value)")
     }
 
-    public func pageOrientation(_ value: Orientation) -> W3C.CSS.Page {
+    public func pageOrientation(_ value: PageOrientation) -> W3C.CSS.Page {
         return setting("page-orientation", "\(value.rawValue)")
     }
 }

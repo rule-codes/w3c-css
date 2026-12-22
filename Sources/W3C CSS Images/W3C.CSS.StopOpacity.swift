@@ -19,7 +19,7 @@ extension W3C.CSS.StopOpacity {
     public var description: String {
         switch self {
         case .number(.literal(let value)):
-            return String(Swift.min(1.0, Swift.max(0.0, value)))
+            return Swift.min(1.0, Swift.max(0.0, value)).formatted(Formatter.Number())
 
         case .number(let number):
             return number.description

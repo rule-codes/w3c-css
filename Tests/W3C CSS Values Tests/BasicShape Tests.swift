@@ -122,7 +122,7 @@ extension `BasicShape Tests` {
 
         @Test func `circle with no radius renders correctly`() {
             let circleNoRadius = W3C.CSS.BasicShape.circle(radius: nil, at: .center)
-            #expect(circleNoRadius.description == "circle( at center)")
+            #expect(circleNoRadius.description == "circle(at center)")
         }
 
         @Test func `empty circle renders correctly`() {
@@ -175,7 +175,7 @@ extension `BasicShape Tests` {
 
         @Test func `ellipse with no radii renders correctly`() {
             let ellipseNoRadii = W3C.CSS.BasicShape.ellipse(radiusX: nil, radiusY: nil, at: .center)
-            #expect(ellipseNoRadii.description == "ellipse( at center)")
+            #expect(ellipseNoRadii.description == "ellipse(at center)")
         }
 
         @Test func `empty ellipse renders correctly`() {

@@ -363,7 +363,7 @@ let package = Package(
         .testTarget(
             name: "W3C CSS Animations Tests",
             dependencies: [
-                .target(name: "W3C CSS Syntax"),
+                .target(name: "W3C CSS Syntax"), .target(name: "W3C CSS Easing"),
                 .target(name: "W3C CSS Animations"),
                 .target(name: "W3C CSS Values"),
                 .target(name: "W3C CSS"),
@@ -394,11 +394,28 @@ let package = Package(
             ]
         ),
         .testTarget(
+            name: "W3C CSS IEC 61966 Tests",
+            dependencies: [
+                .target(name: "W3C CSS"), .target(name: "W3C CSS Values"),
+                .target(name: "W3C CSS IEC 61966"),
+                .product(name: "IEC", package: "iec", condition: .when(traits: ["IEC61966"])),
+                .product(name: "IEC 61966", package: "iec-61966", condition: .when(traits: ["IEC61966"])),
+                .product(name: "IEC 61966 2-1", package: "iec-61966", condition: .when(traits: ["IEC61966"])),
+            ]
+        ),
+        .testTarget(
+            name: "W3C CSS Visual Tests",
+            dependencies: [
+                .target(name: "W3C CSS"), .target(name: "W3C CSS Positioning"),
+                .target(name: "W3C CSS Values"), .target(name: "W3C CSS Visual"),
+            ]
+        ),
+        .testTarget(
             name: "W3C CSS Color Tests",
             dependencies: [
                 .target(name: "W3C CSS"), .product(name: "W3C", package: "w3c"),
                 .target(name: "W3C CSS Color"),
-                .target(name: "W3C CSS Values"),
+                .target(name: "W3C CSS Values"), .target(name: "W3C CSS Variables"),
             ]
         ),
         .testTarget(
@@ -419,7 +436,7 @@ let package = Package(
         .testTarget(
             name: "W3C CSS Counter Styles Tests",
             dependencies: [
-                .target(name: "W3C CSS Syntax"),
+                .target(name: "W3C CSS Syntax"), .product(name: "Cardinal", package: "cardinal"),
                 .target(name: "W3C CSS Counter Styles"),
                 .target(name: "W3C CSS"),
             ]
@@ -451,7 +468,7 @@ let package = Package(
         .testTarget(
             name: "W3C CSS Flexbox Tests",
             dependencies: [
-                .product(name: "W3C", package: "w3c"),
+                .product(name: "W3C", package: "w3c"), .target(name: "W3C CSS Values"),
                 .target(name: "W3C CSS Flexbox"),
                 .target(name: "W3C CSS"),
             ]
@@ -467,7 +484,7 @@ let package = Package(
         .testTarget(
             name: "W3C CSS Grid Tests",
             dependencies: [
-                .target(name: "W3C CSS Variables"), .target(name: "W3C CSS Values"),
+                .target(name: "W3C CSS Variables"), .target(name: "W3C CSS Values"), .product(name: "Cardinal", package: "cardinal"),
                 .target(name: "W3C CSS Grid"),
                 .target(name: "W3C CSS"),
             ]
@@ -516,6 +533,8 @@ let package = Package(
         .testTarget(
             name: "W3C CSS Multicolumn Tests",
             dependencies: [
+                .target(name: "W3C CSS Values"), .target(name: "W3C CSS Color"), .target(name: "W3C CSS Backgrounds"),
+                .product(name: "Cardinal", package: "cardinal"),
                 .target(name: "W3C CSS Multicolumn"),
                 .target(name: "W3C CSS"),
             ]
@@ -523,6 +542,7 @@ let package = Package(
         .testTarget(
             name: "W3C CSS Paged Tests",
             dependencies: [
+                .target(name: "W3C CSS Values"), .target(name: "W3C CSS Syntax"), .product(name: "Cardinal", package: "cardinal"),
                 .target(name: "W3C CSS Paged"),
                 .target(name: "W3C CSS"),
             ]
@@ -530,7 +550,7 @@ let package = Package(
         .testTarget(
             name: "W3C CSS Positioning Tests",
             dependencies: [
-                .target(name: "W3C CSS Values"), .product(name: "W3C", package: "w3c"),
+                .target(name: "W3C CSS Values"), .product(name: "W3C", package: "w3c"), .target(name: "W3C CSS Syntax"),
                 .target(name: "W3C CSS Positioning"),
                 .target(name: "W3C CSS"),
             ]

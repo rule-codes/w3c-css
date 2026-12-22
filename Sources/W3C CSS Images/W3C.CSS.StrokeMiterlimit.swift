@@ -28,7 +28,7 @@ extension W3C.CSS.StrokeMiterlimit {
         case .value(let limit):
 
             let clampedValue = Swift.max(1.0, limit)
-            return String(clampedValue)
+            return clampedValue.formatted(Formatter.Number())
 
         case .global(let global):
             return global.description

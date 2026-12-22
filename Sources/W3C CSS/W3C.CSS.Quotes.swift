@@ -55,6 +55,6 @@ extension W3C.CSS.Quotes {
     }
 
     public static var germanQuotes: W3C.CSS.Quotes {
-        .pair("„", "\"")
+        .pair("„", "“")
     }
 }

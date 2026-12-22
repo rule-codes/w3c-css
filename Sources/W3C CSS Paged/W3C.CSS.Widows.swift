@@ -16,7 +16,7 @@ extension W3C.CSS.Widows {
     public var description: String {
         switch self {
         case .integer(let value):
-            return "\(value)"
+            return "\(Swift.max(1, value))"
 
         case .global(let global):
             return global.description
@@ -27,6 +27,6 @@ extension W3C.CSS.Widows {
 extension W3C.CSS.Widows: ExpressibleByIntegerLiteral {
 
     public init(integerLiteral value: Int) {
-        self = .integer(value)
+        self = .integer(Swift.max(1, value))
     }
 }

@@ -33,7 +33,9 @@ extension W3C.CSS.Layer {
         }
     }
 
-    public var rule: W3C.CSS.Rule { .at(.init(Self.identifier, prelude)) }
+    public var rule: W3C.CSS.Rule {
+        .at(.init(Self.identifier, prelude, names.isEmpty ? W3C.CSS.Rule.At.Block.rules([]) : nil))
+    }
 
     public static func declaring(_ names: String...) -> W3C.CSS.Layer {
         W3C.CSS.Layer(names: names.map(path))

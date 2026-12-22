@@ -12,6 +12,7 @@
         static let size: W3C.CSS.Page.Size = W3C.CSS.Page.Size.a3
         static let orientation: W3C.CSS.Page.Orientation = W3C.CSS.Page.Orientation.portrait
         static let lengthPercentage: W3C.CSS.LengthPercentage = W3C.CSS.LengthPercentage.auto
+        static let pageOrientation: W3C.CSS.Page.PageOrientation = W3C.CSS.Page.PageOrientation.upright
     }
 
     extension Allocations {
@@ -27,7 +28,7 @@
             Self.record("W3C.CSS.Page.marginRight(_:)", expected: 1) { Benchmark.consume(Sample.page.marginRight(Sample.lengthPercentage)) }
             Self.record("W3C.CSS.Page.marginBottom(_:)", expected: 1) { Benchmark.consume(Sample.page.marginBottom(Sample.lengthPercentage)) }
             Self.record("W3C.CSS.Page.marginLeft(_:)", expected: 1) { Benchmark.consume(Sample.page.marginLeft(Sample.lengthPercentage)) }
-            Self.record("W3C.CSS.Page.pageOrientation(_:)", expected: 1) { Benchmark.consume(Sample.page.pageOrientation(Sample.orientation)) }
+            Self.record("W3C.CSS.Page.pageOrientation(_:)", expected: 1) { Benchmark.consume(Sample.page.pageOrientation(Sample.pageOrientation)) }
         }
     }
 #endif

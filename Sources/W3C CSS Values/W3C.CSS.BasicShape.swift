@@ -75,7 +75,7 @@ extension W3C.CSS.BasicShape: CustomStringConvertible {
                 result += r.description
             }
             if let pos = position {
-                result += " at \(pos)"
+                result += result.hasSuffix("(") ? "at \(pos)" : " at \(pos)"
             }
             result += ")"
             return result
@@ -86,7 +86,7 @@ extension W3C.CSS.BasicShape: CustomStringConvertible {
                 result += "\(radiusX) \(radiusY)"
             }
             if let pos = position {
-                result += " at \(pos)"
+                result += result.hasSuffix("(") ? "at \(pos)" : " at \(pos)"
             }
             result += ")"
             return result

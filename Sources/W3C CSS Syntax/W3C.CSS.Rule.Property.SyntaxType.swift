@@ -43,10 +43,6 @@ extension W3C.CSS.Rule.Property.SyntaxType {
         "\(type.rawValue)+"
     }
 
-    public static func zeroOrMore(_ type: W3C.CSS.Rule.Property.SyntaxType) -> String {
-        "\(type.rawValue)*"
-    }
-
     public static func list(_ type: W3C.CSS.Rule.Property.SyntaxType) -> String {
         "\(type.rawValue)#"
     }
@@ -56,7 +52,6 @@ extension W3C.CSS.Rule.Property.SyntaxType {
     }
 
     public static func any(_ types: W3C.CSS.Rule.Property.SyntaxType...) -> String {
-        let typeList = W3C.CSS.Serialization.joined(types, separator: " | ") { syntaxType in syntaxType.rawValue }
-        return "[ \(typeList) ]+"
+        W3C.CSS.Serialization.joined(types, separator: " | ") { syntaxType in syntaxType.rawValue }
     }
 }

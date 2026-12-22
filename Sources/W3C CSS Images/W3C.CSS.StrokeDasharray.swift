@@ -44,7 +44,7 @@ extension W3C.CSS.StrokeDasharray {
             return "none"
 
         case .numbers(let values):
-            return W3C.CSS.Serialization.joined(values, separator: ", ") { String($0) }
+            return W3C.CSS.Serialization.joined(values, separator: ", ") { value in value.formatted(Formatter.Number()) }
 
         case .lengths(let values):
             return W3C.CSS.Serialization.joined(values, separator: ", ")

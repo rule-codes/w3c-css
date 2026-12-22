@@ -43,12 +43,11 @@ extension W3C.CSS.WebkitTapHighlightColor {
         let clampedOpacity = Swift.max(0, Swift.min(1, opacity))
 
         switch color {
-        case .rgba(let r, let g, let b, _):
+        case .rgb(let r, let g, let b), .rgba(let r, let g, let b, _):
             return .color(.rgba(r, g, b, clampedOpacity))
 
         default:
-
-            return .color(.rgba(0, 0, 0, clampedOpacity))
+            return .color(.mix(in: .rectangular(.srgb), color, clampedOpacity * 100, with: .transparent))
         }
     }
 }

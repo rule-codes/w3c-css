@@ -41,9 +41,9 @@ extension W3C.CSS {
 
 extension W3C.CSS.GridAreaCoordinates {
     public var description: String {
-        guard let rowEnd, let columnEnd else {
-            return "\(rowStart) / \(columnStart)"
-        }
-        return "\(rowStart) / \(columnStart) / \(rowEnd) / \(columnEnd)"
+        var text = "\(rowStart) / \(columnStart)"
+        if rowEnd != nil || columnEnd != nil { text += " / \(rowEnd ?? .auto)" }
+        if let columnEnd { text += " / \(columnEnd)" }
+        return text
     }
 }
