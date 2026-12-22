@@ -31,3 +31,7 @@ extension Geometry<Double, W3C.CSS.Space>.Polygon {
 extension Geometry.Path where Scalar == Double, Space == W3C.CSS.Space {
     public var css: W3C.CSS.Figure<Self> { W3C.CSS.Figure(self) }
 }
+
+extension W3C.CSS.Figure: Swift.Sendable where Value: Swift.Sendable {}
+extension W3C.CSS.Figure: Swift.Equatable where Value: Swift.Equatable {}
+extension W3C.CSS.Figure: Swift.Hashable where Value: Swift.Hashable {}

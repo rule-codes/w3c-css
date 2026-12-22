@@ -42,3 +42,6 @@ extension W3C.CSS.Color.Property.Safe {
         return W3C.CSS.Color.Property.validatedOklch(lightness, chroma, hue)
     }
 }
+
+extension W3C.CSS.Color.Property.Safe: Swift.Equatable {}
+extension W3C.CSS.Color.Property.Safe: Swift.Hashable {}

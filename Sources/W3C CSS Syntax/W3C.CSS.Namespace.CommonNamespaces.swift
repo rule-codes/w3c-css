@@ -15,3 +15,6 @@ extension W3C.CSS.Namespace.CommonNamespaces {
 
     public static let xlink: W3C.CSSOM.Url = "http://www.w3.org/1999/xlink"
 }
+
+extension W3C.CSS.Namespace.CommonNamespaces: Swift.Equatable {}
+extension W3C.CSS.Namespace.CommonNamespaces: Swift.Hashable {}

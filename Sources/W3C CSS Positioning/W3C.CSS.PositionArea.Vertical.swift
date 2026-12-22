@@ -38,3 +38,5 @@ extension W3C.CSS.PositionArea.Vertical {
         }
     }
 }
+
+extension W3C.CSS.PositionArea.Vertical: Swift.Sendable {}

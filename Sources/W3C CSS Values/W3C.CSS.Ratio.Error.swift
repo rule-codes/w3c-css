@@ -8,3 +8,6 @@ extension W3C.CSS.Ratio {
         case invalidValue(String)
     }
 }
+
+extension W3C.CSS.Ratio.Error: Swift.Equatable {}
+extension W3C.CSS.Ratio.Error: Swift.Hashable {}

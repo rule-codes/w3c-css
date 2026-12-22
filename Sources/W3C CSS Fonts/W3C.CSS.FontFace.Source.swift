@@ -30,3 +30,7 @@ extension W3C.CSS.FontFace.Source {
         }
     }
 }
+
+extension W3C.CSS.FontFace.Source: Swift.Sendable {}
+extension W3C.CSS.FontFace.Source: Swift.Equatable {}
+extension W3C.CSS.FontFace.Source: Swift.Hashable {}

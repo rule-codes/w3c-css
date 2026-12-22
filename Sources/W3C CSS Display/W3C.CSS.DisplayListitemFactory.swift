@@ -5,3 +5,6 @@ extension W3C.CSS {
     @frozen public struct DisplayListitemFactory {
     }
 }
+
+extension W3C.CSS.DisplayListitemFactory: Swift.Equatable {}
+extension W3C.CSS.DisplayListitemFactory: Swift.Hashable {}
