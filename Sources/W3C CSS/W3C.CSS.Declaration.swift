@@ -29,6 +29,13 @@ extension W3C.CSS.Declaration: Binary.Serializable {
 
 extension W3C.CSS.Declaration: CustomStringConvertible {
     public var description: String {
-        name.text + ":" + value + (isImportant ? "!important" : "")
+        let importance = isImportant ? "!important" : ""
+        var text = ""
+        text.reserveCapacity(name.text.utf8.count + 1 + value.utf8.count + importance.utf8.count)
+        text.append(name.text)
+        text.append(":")
+        text.append(value)
+        text.append(importance)
+        return text
     }
 }
