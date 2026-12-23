@@ -5,7 +5,7 @@ import W3C_CSS_Syntax
 
 @Suite struct `Layer and Font Condition CSS Text Tests` {
     @Test func `an anonymous layer is a block without a name`() {
-        #expect(W3C.CSS.Layer().prelude == "")
+        #expect(W3C.CSS.Layer().prelude.isEmpty)
         #expect(W3C.CSS.Layer().rule.description == "@layer {\n}")
     }
 
