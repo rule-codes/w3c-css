@@ -6,7 +6,7 @@ import W3C_CSS_Values
 
 @Suite struct `StartingStyle CSS Text Tests` {
     @Test func `an empty rule, standalone or nested`() {
-        #expect(W3C.CSS.StartingStyle().prelude == "")
+        #expect(W3C.CSS.StartingStyle().prelude.isEmpty)
         #expect(W3C.CSS.StartingStyle().description == "@starting-style { }")
         #expect(W3C.CSS.StartingStyle.standalone().description == "@starting-style { }")
         #expect(W3C.CSS.StartingStyle.nested().description == "@starting-style { }")
@@ -30,7 +30,7 @@ import W3C_CSS_Values
     }
 
     @Test func `the view transition rule`() {
-        #expect(W3C.CSS.ViewTransition().prelude == "")
+        #expect(W3C.CSS.ViewTransition().prelude.isEmpty)
         #expect(W3C.CSS.ViewTransition().description == "@view-transition { }")
         #expect(W3C.CSS.ViewTransition().navigation(.auto).description == "@view-transition { navigation: auto; }")
     }

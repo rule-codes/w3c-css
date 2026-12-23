@@ -99,7 +99,7 @@ extension W3C.CSS.Page {
     @Suite struct Text {
         @Test func `a page without descriptors keeps its selector`() {
             #expect(W3C.CSS.Page.all.descriptors.isEmpty)
-            #expect(W3C.CSS.Page.all.prelude == "")
+            #expect(W3C.CSS.Page.all.prelude.isEmpty)
             #expect(W3C.CSS.Page.all.description == "@page { }")
             #expect(W3C.CSS.Page.first.description == "@page :first { }")
         }
