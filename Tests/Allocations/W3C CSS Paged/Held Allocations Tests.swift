@@ -10,9 +10,9 @@
     private enum Sample {
         static let page: W3C.CSS.Page = W3C.CSS.Page.all
         static let size: W3C.CSS.Page.Size = W3C.CSS.Page.Size.a3
-        static let orientation: W3C.CSS.Page.Orientation = W3C.CSS.Page.Orientation.portrait
+        static let orientation: W3C.CSS.Page.Size.Orientation = W3C.CSS.Page.Size.Orientation.portrait
         static let lengthPercentage: W3C.CSS.LengthPercentage = W3C.CSS.LengthPercentage.auto
-        static let pageOrientation: W3C.CSS.Page.PageOrientation = W3C.CSS.Page.PageOrientation.upright
+        static let pageOrientation: W3C.CSS.Page.Orientation = W3C.CSS.Page.Orientation.upright
     }
 
     extension Allocations {
