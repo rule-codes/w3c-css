@@ -713,6 +713,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `W3C.CSS.Page` (struct)
 - `W3C.CSS.Page.MarginBox` (enum)
 - `W3C.CSS.Page.Orientation` (enum)
+- `W3C.CSS.Page.PageOrientation` (enum)
 - `W3C.CSS.Page.Size` (enum)
 - `W3C.CSS.PageBreakAfter` (enum)
 - `W3C.CSS.PageBreakBefore` (enum)
