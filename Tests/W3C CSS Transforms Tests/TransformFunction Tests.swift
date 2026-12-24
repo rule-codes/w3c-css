@@ -422,7 +422,7 @@ extension `TransformFunction Tests` {
         }
 
         @Test func `scale with percentage convenience method`() {
-            let uniformScale2 = W3C.CSS.TransformFunction.scale(20.percent)
+            let uniformScale2 = W3C.CSS.TransformFunction.scale(W3C.CSS.Percentage(20))
             #expect(uniformScale2.description == "scale(20%)")
         }
 

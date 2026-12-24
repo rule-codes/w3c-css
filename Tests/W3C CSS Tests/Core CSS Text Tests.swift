@@ -1,10 +1,7 @@
-import Geometry
 import Testing
 import W3C_CSS
 
 @Suite struct `Core CSS Text Tests` {
-    typealias Plane = Geometry<Double, W3C.CSS.Space>
-
     @Test func `keyword properties write their keywords`() {
         let visibility: [W3C.CSS.BackfaceVisibility] = [.visible, .hidden, .global(.unset)]
         #expect(visibility.map(\.description) == ["visible", "hidden", "unset"])
@@ -67,24 +64,5 @@ import W3C_CSS
         let passed: W3C.CSS.WithGlobal<Int> = keyword.flatMap { number in W3C.CSS.WithGlobal<Int>.value(number) }
         #expect(replaced.description == "initial")
         #expect(passed.description == "unset")
-    }
-
-    @Test func `a circle and an ellipse clip around their centre`() {
-        let circle = Plane.Circle(center: .init(x: 20, y: 30), radius: 10)
-        #expect(circle.css.clipPath?.description == "circle(10px at 20px 30px)")
-
-        let ellipse = Plane.Ellipse(center: .init(x: 40, y: 50), semiaxes: .init(major: 30, minor: 20), orientation: .identity)
-        #expect(ellipse.css.clipPath?.description == "ellipse(30px 20px at 40px 50px)")
-    }
-
-    @Test func `a polygon lists its vertices`() throws {
-        let polygon = try Plane.Polygon(vertices: [.init(x: 0, y: 0), .init(x: 10, y: 0), .init(x: 0, y: 20)])
-        #expect(polygon.css.clipPath.description == "polygon(0px 0px, 10px 0px, 0px 20px)")
-    }
-
-    @Test func `a rectangle is an inset from the reference box or an origin and size`() {
-        let rectangle = Plane.Rectangle(llx: 10, lly: 5, urx: 40, ury: 25)
-        #expect(rectangle.css.inset(referenceWidth: 100, referenceHeight: 50) == "inset(5px 60px 25px 10px)")
-        #expect(rectangle.css.xywh == "xywh(10px 5px 30px 20px)")
     }
 }

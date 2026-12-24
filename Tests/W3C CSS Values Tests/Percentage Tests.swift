@@ -15,8 +15,6 @@ import W3C_CSS_Values
         let part: W3C.CSS.Percentage = 12.5
         #expect(whole == .literal(25))
         #expect(part == .literal(12.5))
-        #expect(40.percent == .literal(40))
-        #expect(2.5.percentage == .literal(2.5))
         #expect(W3C.CSS.Percentage.zero == .literal(0))
         #expect(W3C.CSS.Percentage.half == .literal(50))
         #expect(W3C.CSS.Percentage.full == .literal(100))

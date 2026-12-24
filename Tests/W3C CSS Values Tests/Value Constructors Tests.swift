@@ -52,28 +52,6 @@ extension `Value Constructors Tests` {
             #expect(size.description == text)
         }
 
-        @Test(arguments: [
-            (1.rem, "1rem"),
-            (1.vh, "1vh"),
-            (1.mm, "1mm"),
-            (1.in, "1in"),
-            (1.pt, "1pt"),
-            (1.pc, "1pc"),
-            (1.ex, "1ex"),
-            (1.ch, "1ch"),
-            (1.lh, "1lh"),
-            (1.vmin, "1vmin"),
-            (1.vmax, "1vmax"),
-            (1.cap, "1cap"),
-            (1.ic, "1ic"),
-            (1.rlh, "1rlh"),
-            (1.5.ic, "1.5ic"),
-            (1.5.rlh, "1.5rlh"),
-        ])
-        func `a number names a length in its unit`(length: W3C.CSS.Length, text: Swift.String) {
-            #expect(length.description == text)
-        }
-
         @Test
         func `a length built from a calculation or a variable is written as one`() {
             let gap = W3C.CSS.Variable<W3C.CSS.Length>("gap")
@@ -115,5 +93,5 @@ extension `Value Constructors Tests` {
 }
 
 extension Double {
-    fileprivate var percentShare: `Value Constructors Tests`.Share { .percent(self.percent) }
+    fileprivate var percentShare: `Value Constructors Tests`.Share { .percent(W3C.CSS.Percentage(self)) }
 }

@@ -76,11 +76,6 @@ let package = Package(
             branch: "main",
             traits: ["Number", "Conversions", "Tagged"]
         ),
-        .package(
-            url: "https://github.com/rule-codes/geometry",
-            branch: "main",
-            traits: ["Affine"]
-        ),
         .package(url: "https://github.com/rule-codes/iec", branch: "main"),
         .package(url: "https://github.com/rule-codes/iec-61966", branch: "main"),
         .package(url: "https://github.com/rule-codes/iec-61966-2-1", branch: "main"),
@@ -108,7 +103,6 @@ let package = Package(
                 .product(name: "Binary", package: "binary"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Formatter", package: "formatter"),
-                .product(name: "Geometry", package: "geometry"),
                 .product(name: "Linear", package: "linear"),
                 .product(name: "Numeric", package: "numeric"),
                 .product(name: "Cardinal", package: "cardinal"),
@@ -590,8 +584,7 @@ let package = Package(
         .testTarget(
             name: "W3C CSS Tests",
             dependencies: [
-                .product(name: "Geometry", package: "geometry"),
-                .target(name: "W3C CSS"),
+                .target(name: "W3C CSS")
             ]
         ),
         .testTarget(

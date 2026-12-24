@@ -22,7 +22,7 @@ extension W3C.CSS.TextKashidaSpace: CustomStringConvertible {
     public var description: String {
         switch self {
         case .none:
-            return 0.percent.description
+            return W3C.CSS.Percentage(0).description
 
         case .percentage(let percentage):
             return percentage.description

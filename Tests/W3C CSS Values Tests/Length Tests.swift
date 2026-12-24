@@ -7,40 +7,6 @@ enum `Length Tests` {}
 
 extension `Length Tests` {
     @Suite
-    struct `Length - Unit Creation` {
-        @Test(arguments: [
-
-            (10.0.px, "10px"),
-            (2.5.cm, "2.5cm"),
-            (5.0.mm, "5mm"),
-            (1.0.in, "1in"),
-            (12.0.pt, "12pt"),
-            (2.0.pc, "2pc"),
-            (5.0.q, "5q"),
-
-            (1.5.em, "1.5em"),
-            (2.0.rem, "2rem"),
-            (3.0.ex, "3ex"),
-            (4.0.ch, "4ch"),
-            (2.0.cap, "2cap"),
-            (3.0.lh, "3lh"),
-
-            (50.0.vw, "50vw"),
-            (100.0.vh, "100vh"),
-            (10.0.vmin, "10vmin"),
-            (90.0.vmax, "90vmax"),
-        ])
-        func `length with unit renders correctly`(
-            length: W3C.CSS.Length,
-            expected: String
-        ) {
-            #expect(length.description == expected)
-        }
-    }
-}
-
-extension `Length Tests` {
-    @Suite
     struct `Length - Keywords` {
         @Test(arguments: [
             (W3C.CSS.Length.Keyword.auto, "auto"),
@@ -151,44 +117,6 @@ extension `Length Tests` {
 
 extension `Length Tests` {
     @Suite
-    struct `Length - Int Extensions` {
-        @Test(arguments: [
-            (10.px, "10px"),
-            (2.em, "2em"),
-            (50.vw, "50vw"),
-            (1.cm, "1cm"),
-            (3.q, "3q"),
-        ])
-        func `int extension creates correct length`(
-            length: W3C.CSS.Length,
-            expected: String
-        ) {
-            #expect(length.description == expected)
-        }
-    }
-}
-
-extension `Length Tests` {
-    @Suite
-    struct `Length - Double Extensions` {
-        @Test(arguments: [
-            (10.5.px, "10.5px"),
-            (1.5.em, "1.5em"),
-            (50.5.vw, "50.5vw"),
-            (2.25.cm, "2.25cm"),
-            (3.75.q, "3.75q"),
-        ])
-        func `double extension creates correct length`(
-            length: W3C.CSS.Length,
-            expected: String
-        ) {
-            #expect(length.description == expected)
-        }
-    }
-}
-
-extension `Length Tests` {
-    @Suite
     struct `Length - Hashable Conformance` {
         @Test func `equal values are equal`() {
             #expect(W3C.CSS.Length.px(10) == W3C.CSS.Length.px(10))
@@ -258,7 +186,7 @@ extension `Length Tests` {
         }
 
         @Test func `multiplication of different units creates calc`() {
-            let mixedProduct = 10.px * 2.em
+            let mixedProduct = W3C.CSS.Length.px(10) * W3C.CSS.Length.em(2)
             #expect(mixedProduct.description == "calc(10px * 2em)")
         }
     }

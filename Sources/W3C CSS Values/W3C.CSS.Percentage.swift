@@ -112,13 +112,3 @@ extension W3C.CSS.Percentage {
         }
     }
 }
-
-extension Int {
-    public var percentage: W3C.CSS.Percentage { .init(integerLiteral: self) }
-    public var percent: W3C.CSS.Percentage { self.percentage }
-}
-
-extension Double {
-    public var percentage: W3C.CSS.Percentage { .init(floatLiteral: self) }
-    public var percent: W3C.CSS.Percentage { self.percentage }
-}

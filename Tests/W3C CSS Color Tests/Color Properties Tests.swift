@@ -10,19 +10,6 @@ enum `Color Properties Tests` {}
 
 extension `Color Properties Tests` {
     @Suite
-    struct `Color Properties - Validated Components` {
-        @Test func `validated colors clamp each component to its range`() {
-            let safe = W3C.CSS.Color.Property.Safe.self
-            #expect(safe.rgb(300, -5, 7) == .rgb(255, 0, 7))
-            #expect(safe.rgba(300, -5, 7, 2) == .rgba(255, 0, 7, 1))
-            #expect(safe.hsl(120, 150, -1) == .hsl(120, 100, 0))
-            #expect(safe.hsla(120, 150, -1, -1) == .hsla(120, 100, 0, 0))
-            #expect(safe.hwb(120, 150, -1) == .hwb(120, 100, 0))
-            #expect(safe.oklch(2, -1, 400) == .oklch(1, 0, 40))
-        }
-    }
-
-    @Suite
     struct `Color Properties - Opacity` {
         @Test func `opacity is clamped and written as a number`() {
             #expect(W3C.CSS.Opacity.transparent.description == "0")

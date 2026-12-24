@@ -5,8 +5,6 @@
     import Byte
     import Cardinal
     import Formatter
-    import Geometry
-    import Linear
     import Numeric
     import Ordinal
     import Testing
