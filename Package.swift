@@ -86,7 +86,6 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/binary", branch: "main", traits: ["Serializer"]),
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
         .package(url: "https://github.com/rule-codes/linear", branch: "main"),
-        .package(url: "https://github.com/rule-codes/numeric", branch: "main"),
         .package(url: "https://github.com/rule-codes/text", branch: "main"),
         .package(url: "https://github.com/rule-codes/benchmark", branch: "main"),
         .package(url: "https://github.com/rule-codes/apple-darwin", branch: "main"),
@@ -105,7 +104,6 @@ let package = Package(
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Formatter", package: "formatter"),
                 .product(name: "Linear", package: "linear"),
-                .product(name: "Numeric", package: "numeric"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Ordinal", package: "ordinal"),
                 .product(name: "Text", package: "text"),
@@ -135,7 +133,7 @@ let package = Package(
 
         .target(
             name: "W3C CSS Color",
-            dependencies: [.product(name: "W3C", package: "w3c"), .target(name: "W3C CSS Variables"), .target(name: "W3C CSS"), .target(name: "W3C CSS Values"), .target(name: "W3C CSS Syntax")]
+            dependencies: [.target(name: "W3C CSS Variables"), .target(name: "W3C CSS"), .target(name: "W3C CSS Values"), .target(name: "W3C CSS Syntax")]
         ),
 
         .target(
