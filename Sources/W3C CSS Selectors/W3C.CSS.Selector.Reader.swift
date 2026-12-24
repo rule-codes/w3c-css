@@ -20,8 +20,6 @@ extension W3C.CSS.Selector {
 }
 
 extension W3C.CSS.Selector.Reader {
-    typealias Failure = W3C.CSS.Selector.Error
-
     var endPosition: Text.Position {
         Text.Position(_unchecked: Ordinal(UInt(text.utf8.count)))
     }
@@ -33,8 +31,8 @@ extension W3C.CSS.Selector.Reader {
 
     var isAtEnd: Bool { index >= limit }
 
-    func failure(_ reason: Failure.Reason) -> Failure {
-        Failure(reason, at: index < tokens.count ? tokens[index].position : endPosition)
+    func failure(_ reason: W3C.CSS.Selector.Error.Reason) -> W3C.CSS.Selector.Error {
+        W3C.CSS.Selector.Error(reason, at: index < tokens.count ? tokens[index].position : endPosition)
     }
 
     @discardableResult
@@ -53,7 +51,7 @@ extension W3C.CSS.Selector.Reader {
         return true
     }
 
-    mutating func whole<Value>(_ read: (inout Self) throws(Failure) -> Value) throws(Failure) -> Value {
+    mutating func whole<Value>(_ read: (inout Self) throws(W3C.CSS.Selector.Error) -> Value) throws(W3C.CSS.Selector.Error) -> Value {
         skipWhitespace()
         let value = try read(&self)
         skipWhitespace()

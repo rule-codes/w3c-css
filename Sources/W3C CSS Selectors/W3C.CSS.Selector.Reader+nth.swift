@@ -1,7 +1,7 @@
 internal import W3C_CSS
 
 extension W3C.CSS.Selector.Reader {
-    mutating func nth() throws(Failure) -> W3C.CSS.Selector.Nth {
+    mutating func nth() throws(W3C.CSS.Selector.Error) -> W3C.CSS.Selector.Nth {
         switch kind() {
         case .ident(let word):
             let word = word.lowercased()
@@ -35,7 +35,7 @@ extension W3C.CSS.Selector.Reader {
         }
     }
 
-    private mutating func afterN(step: Int, unit: Substring) throws(Failure) -> W3C.CSS.Selector.Nth {
+    private mutating func afterN(step: Int, unit: Substring) throws(W3C.CSS.Selector.Error) -> W3C.CSS.Selector.Nth {
         guard unit.first == "n" else { throw failure(.invalidNth) }
         let rest = unit.dropFirst()
         if rest.isEmpty {
@@ -56,7 +56,7 @@ extension W3C.CSS.Selector.Reader {
         return .init(step: step, offset: -offset)
     }
 
-    private mutating func offsetAfterN() throws(Failure) -> Int {
+    private mutating func offsetAfterN() throws(W3C.CSS.Selector.Error) -> Int {
         let start = index
         skipWhitespace()
         switch kind() {
@@ -81,7 +81,7 @@ extension W3C.CSS.Selector.Reader {
         }
     }
 
-    private mutating func signless(sign: Int) throws(Failure) -> Int {
+    private mutating func signless(sign: Int) throws(W3C.CSS.Selector.Error) -> Int {
         guard case .number(let number) = kind(), number.isInteger, !number.isSigned, let value = Int(number.representation) else {
             throw failure(.invalidNth)
         }

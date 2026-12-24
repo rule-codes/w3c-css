@@ -1,7 +1,7 @@
 internal import W3C_CSS
 
 extension W3C.CSS.Selector.Reader {
-    mutating func list() throws(Failure) -> W3C.CSS.Selector.List {
+    mutating func list() throws(W3C.CSS.Selector.Error) -> W3C.CSS.Selector.List {
         var selectors: [W3C.CSS.Selector] = []
         repeat {
             skipWhitespace()
@@ -17,8 +17,8 @@ extension W3C.CSS.Selector.Reader {
         for segment in segments() {
             index = segment.lowerBound
             limit = segment.upperBound
-            do throws(Failure) {
-                selectors.append(try whole { reader throws(Failure) in try reader.complex() })
+            do throws(W3C.CSS.Selector.Error) {
+                selectors.append(try whole { reader throws(W3C.CSS.Selector.Error) in try reader.complex() })
             } catch {
             }
             limit = outer
@@ -27,7 +27,7 @@ extension W3C.CSS.Selector.Reader {
         return .init(selectors)
     }
 
-    mutating func complex() throws(Failure) -> W3C.CSS.Selector {
+    mutating func complex() throws(W3C.CSS.Selector.Error) -> W3C.CSS.Selector {
         var selector = W3C.CSS.Selector(try compound())
         while true {
             let spaced = skipWhitespace()
@@ -42,7 +42,7 @@ extension W3C.CSS.Selector.Reader {
         }
     }
 
-    mutating func relative() throws(Failure) -> W3C.CSS.Selector.Relative {
+    mutating func relative() throws(W3C.CSS.Selector.Error) -> W3C.CSS.Selector.Relative {
         let combinator = combinator()
         skipWhitespace()
         return .init(combinator, try complex())
@@ -79,7 +79,7 @@ extension W3C.CSS.Selector.Reader {
         }
     }
 
-    mutating func compound() throws(Failure) -> W3C.CSS.Selector.Compound {
+    mutating func compound() throws(W3C.CSS.Selector.Error) -> W3C.CSS.Selector.Compound {
         var parts: [W3C.CSS.Selector.Simple] = []
         var afterElement = false
         if let first = try typeOrUniversal() { parts.append(first) }
@@ -125,7 +125,7 @@ extension W3C.CSS.Selector.Reader {
         }
     }
 
-    mutating func typeOrUniversal() throws(Failure) -> W3C.CSS.Selector.Simple? {
+    mutating func typeOrUniversal() throws(W3C.CSS.Selector.Error) -> W3C.CSS.Selector.Simple? {
         let namespace = namespace()
         switch kind() {
         case .ident(let name):
@@ -165,7 +165,7 @@ extension W3C.CSS.Selector.Reader {
         }
     }
 
-    mutating func attribute() throws(Failure) -> W3C.CSS.AttributeSelector {
+    mutating func attribute() throws(W3C.CSS.Selector.Error) -> W3C.CSS.AttributeSelector {
         index += 1
         skipWhitespace()
         let namespace = namespace()

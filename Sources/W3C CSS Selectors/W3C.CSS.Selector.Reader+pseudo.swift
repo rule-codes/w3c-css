@@ -1,7 +1,7 @@
 internal import W3C_CSS
 
 extension W3C.CSS.Selector.Reader {
-    mutating func pseudo() throws(Failure) -> W3C.CSS.Selector.Simple {
+    mutating func pseudo() throws(W3C.CSS.Selector.Error) -> W3C.CSS.Selector.Simple {
         let start = index
         index += 1
         let isElement = take(.colon)
@@ -64,7 +64,7 @@ extension W3C.CSS.Selector.Reader {
         }
     }
 
-    mutating func classArgument(_ name: String, isClosed: Bool) throws(Failure) -> W3C.CSS.Selector.Pseudo.Class.Argument {
+    mutating func classArgument(_ name: String, isClosed: Bool) throws(W3C.CSS.Selector.Error) -> W3C.CSS.Selector.Pseudo.Class.Argument {
         switch name {
         case "is", "where":
             isNested = true
@@ -72,12 +72,12 @@ extension W3C.CSS.Selector.Reader {
 
         case "not":
             isNested = true
-            return .selectors(try whole { reader throws(Failure) in try reader.list() })
+            return .selectors(try whole { reader throws(W3C.CSS.Selector.Error) in try reader.list() })
 
         case "has":
             isNested = true
             isInsideHas = true
-            return .relative(try whole { reader throws(Failure) in try reader.relativeList() })
+            return .relative(try whole { reader throws(W3C.CSS.Selector.Error) in try reader.relativeList() })
 
         case "nth-child", "nth-last-child":
             skipWhitespace()
@@ -87,14 +87,14 @@ extension W3C.CSS.Selector.Reader {
             guard spaced, case .ident(let word) = kind(), word.lowercased() == "of" else { throw failure(.invalidNth) }
             index += 1
             isNested = true
-            return .nth(nth, of: try whole { reader throws(Failure) in try reader.list() })
+            return .nth(nth, of: try whole { reader throws(W3C.CSS.Selector.Error) in try reader.list() })
 
         case "nth-of-type", "nth-last-of-type", "nth-col", "nth-last-col":
-            return .nth(try whole { reader throws(Failure) in try reader.nth() })
+            return .nth(try whole { reader throws(W3C.CSS.Selector.Error) in try reader.nth() })
 
         case "host", "host-context":
             isNested = true
-            let compound = try whole { reader throws(Failure) in try reader.compound() }
+            let compound = try whole { reader throws(W3C.CSS.Selector.Error) in try reader.compound() }
             return .selectors([.init(compound)])
 
         case "lang":
@@ -112,14 +112,14 @@ extension W3C.CSS.Selector.Reader {
             return .identifiers(ranges)
 
         case "dir", "state":
-            return .identifier(try whole { reader throws(Failure) in try reader.identifier() })
+            return .identifier(try whole { reader throws(W3C.CSS.Selector.Error) in try reader.identifier() })
 
         default:
             return .value(try anyValue(isClosed: isClosed))
         }
     }
 
-    mutating func relativeList() throws(Failure) -> [W3C.CSS.Selector.Relative] {
+    mutating func relativeList() throws(W3C.CSS.Selector.Error) -> [W3C.CSS.Selector.Relative] {
         var relatives: [W3C.CSS.Selector.Relative] = []
         repeat {
             skipWhitespace()
@@ -129,21 +129,21 @@ extension W3C.CSS.Selector.Reader {
         return relatives
     }
 
-    mutating func identifier() throws(Failure) -> String {
+    mutating func identifier() throws(W3C.CSS.Selector.Error) -> String {
         guard case .ident(let name) = kind() else { throw failure(.invalidArgument) }
         index += 1
         return name
     }
 
-    mutating func elementArgument(_ name: String, isClosed: Bool) throws(Failure) -> String {
+    mutating func elementArgument(_ name: String, isClosed: Bool) throws(W3C.CSS.Selector.Error) -> String {
         switch name {
         case "slotted":
             isNested = true
-            return try whole { reader throws(Failure) in try reader.compound() }.description
+            return try whole { reader throws(W3C.CSS.Selector.Error) in try reader.compound() }.description
 
         case "cue", "cue-region":
             isNested = true
-            return try whole { reader throws(Failure) in try reader.list() }.description
+            return try whole { reader throws(W3C.CSS.Selector.Error) in try reader.list() }.description
 
         case "part":
             var names: [String] = []
@@ -155,14 +155,14 @@ extension W3C.CSS.Selector.Reader {
             return W3C.CSS.Serialization.joined(names, separator: " ")
 
         case "highlight":
-            return W3C.CSSOM.Ident(try whole { reader throws(Failure) in try reader.identifier() }).description
+            return W3C.CSSOM.Ident(try whole { reader throws(W3C.CSS.Selector.Error) in try reader.identifier() }).description
 
         default:
             return try anyValue(isClosed: isClosed)
         }
     }
 
-    mutating func anyValue(isClosed: Bool) throws(Failure) -> String {
+    mutating func anyValue(isClosed: Bool) throws(W3C.CSS.Selector.Error) -> String {
         guard isClosed else { throw failure(.invalidArgument) }
         var expected: [W3C.CSS.Token.Kind] = []
         let start = index
