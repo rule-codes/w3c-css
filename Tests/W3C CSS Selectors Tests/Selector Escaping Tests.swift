@@ -13,7 +13,7 @@ extension W3C.CSS.Selector {
 
         @Test func `an attribute value is serialized as a string`() {
             #expect(W3C.CSS.Selector.attribute("title", .equal, #"say "hi""#).description == #"[title="say \"hi\""]"#)
-            #expect(W3C.CSS.AttributeSelector(attribute: "lang", value: "en", operator: .hyphenMatch, caseInsensitive: true).description == #"[lang|="en" i]"#)
+            #expect(W3C.CSS.AttributeSelector(attribute: "lang", value: "en", operator: .hyphenMatch, modifier: .insensitive).description == #"[lang|="en" i]"#)
         }
     }
 }

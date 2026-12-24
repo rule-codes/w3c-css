@@ -14,7 +14,8 @@ extension W3C.CSS.Selector.Pseudo {
 
 extension W3C.CSS.Selector.Pseudo.Element: CustomStringConvertible {
     public var description: String {
-        guard let argument else { return "::" + name }
-        return "::" + name + "(" + argument + ")"
+        let written = W3C.CSSOM.Ident(name).description
+        guard let argument else { return "::" + written }
+        return "::" + written + "(" + argument + ")"
     }
 }

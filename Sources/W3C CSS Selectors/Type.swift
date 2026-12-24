@@ -5,12 +5,16 @@ extension W3C.CSS {
 
         public let element: W3C.CSSOM.Ident
 
-        public init(_ element: W3C.CSSOM.Ident) {
+        public let namespace: W3C.CSS.Selector.Namespace?
+
+        public init(_ element: W3C.CSSOM.Ident, namespace: W3C.CSS.Selector.Namespace? = nil) {
             self.element = element
+            self.namespace = namespace
         }
 
-        public init(_ element: String) {
+        public init(_ element: String, namespace: W3C.CSS.Selector.Namespace? = nil) {
             self.element = W3C.CSSOM.Ident(element)
+            self.namespace = namespace
         }
     }
 }
@@ -24,6 +28,6 @@ extension W3C.CSS.TypeSelector: ExpressibleByStringLiteral {
 extension W3C.CSS.TypeSelector: CustomStringConvertible {
 
     public var description: String {
-        return element.description
+        return (namespace?.description ?? "") + element.description
     }
 }

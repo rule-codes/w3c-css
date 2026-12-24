@@ -52,9 +52,9 @@ extension W3C.CSS.Selector.Pseudo.Class {
 
     public static func has(_ selectors: [W3C.CSS.Selector.Relative]) -> Self { Self("has", .relative(selectors)) }
 
-    public static func nthChild(_ nth: W3C.CSS.Selector.Nth) -> Self { Self("nth-child", .nth(nth)) }
+    public static func nthChild(_ nth: W3C.CSS.Selector.Nth, of list: W3C.CSS.Selector.List? = nil) -> Self { Self("nth-child", .nth(nth, of: list)) }
 
-    public static func nthLastChild(_ nth: W3C.CSS.Selector.Nth) -> Self { Self("nth-last-child", .nth(nth)) }
+    public static func nthLastChild(_ nth: W3C.CSS.Selector.Nth, of list: W3C.CSS.Selector.List? = nil) -> Self { Self("nth-last-child", .nth(nth, of: list)) }
 
     public static func nthOfType(_ nth: W3C.CSS.Selector.Nth) -> Self { Self("nth-of-type", .nth(nth)) }
 
@@ -63,7 +63,8 @@ extension W3C.CSS.Selector.Pseudo.Class {
 
 extension W3C.CSS.Selector.Pseudo.Class: CustomStringConvertible {
     public var description: String {
-        guard let argument else { return ":" + name }
-        return ":" + name + "(" + argument.description + ")"
+        let written = W3C.CSSOM.Ident(name).description
+        guard let argument else { return ":" + written }
+        return ":" + written + "(" + argument.description + ")"
     }
 }

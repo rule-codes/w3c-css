@@ -191,7 +191,7 @@ extension `Selector Tests` {
                 attribute: "href",
                 value: "EXAMPLE",
                 operator: .equal,
-                caseInsensitive: true
+                modifier: .insensitive
             )
             #expect(selector.description == "[href=\"EXAMPLE\" i]")
         }
@@ -200,8 +200,7 @@ extension `Selector Tests` {
             let selector = W3C.CSS.AttributeSelector(
                 attribute: "href",
                 value: "EXAMPLE",
-                operator: .equal,
-                caseInsensitive: false
+                operator: .equal
             )
             #expect(selector.description == "[href=\"EXAMPLE\"]")
         }

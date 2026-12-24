@@ -87,6 +87,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
         .package(url: "https://github.com/rule-codes/linear", branch: "main"),
         .package(url: "https://github.com/rule-codes/numeric", branch: "main"),
+        .package(url: "https://github.com/rule-codes/text", branch: "main"),
         .package(url: "https://github.com/rule-codes/benchmark", branch: "main"),
         .package(url: "https://github.com/rule-codes/apple-darwin", branch: "main"),
         .package(url: "https://github.com/rule-codes/linux-kernel", branch: "main"),
@@ -107,6 +108,7 @@ let package = Package(
                 .product(name: "Numeric", package: "numeric"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Ordinal", package: "ordinal"),
+                .product(name: "Text", package: "text"),
             ]
         ),
 
@@ -148,7 +150,7 @@ let package = Package(
 
         .target(
             name: "W3C CSS Selectors",
-            dependencies: [.product(name: "W3C", package: "w3c"), .target(name: "W3C CSS")]
+            dependencies: [.product(name: "W3C", package: "w3c"), .product(name: "Text", package: "text"), .target(name: "W3C CSS")]
         ),
 
         .target(
