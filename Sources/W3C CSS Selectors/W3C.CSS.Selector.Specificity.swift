@@ -1,12 +1,13 @@
+public import Cardinal
 public import W3C_CSS
 
 extension W3C.CSS.Selector {
     @frozen public struct Specificity: Sendable, Hashable {
-        public var ids: Int
-        public var classes: Int
-        public var types: Int
+        public var ids: Cardinal
+        public var classes: Cardinal
+        public var types: Cardinal
 
-        public init(ids: Int = 0, classes: Int = 0, types: Int = 0) {
+        public init(ids: Cardinal = .zero, classes: Cardinal = .zero, types: Cardinal = .zero) {
             self.ids = ids
             self.classes = classes
             self.types = types

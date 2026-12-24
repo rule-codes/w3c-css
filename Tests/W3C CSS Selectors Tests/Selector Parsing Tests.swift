@@ -1,3 +1,4 @@
+import Cardinal
 import Testing
 import W3C_CSS
 import W3C_CSS_Selectors
@@ -142,7 +143,7 @@ extension W3C.CSS.Selector.Parsing {
         (":nth-child(even of li, .item)", 0, 2, 0), (":not(em, strong#foo)", 1, 0, 1), ("a:has(> img.x)", 0, 1, 2),
         ("p::first-line", 0, 0, 2), ("::slotted(.a)", 0, 1, 1), (":host(#a)", 1, 1, 0),
     ])
-    func `specificity counts as Selectors Level 4 does`(_ text: String, _ ids: Int, _ classes: Int, _ types: Int) throws {
+    func `specificity counts as Selectors Level 4 does`(_ text: String, _ ids: Cardinal, _ classes: Cardinal, _ types: Cardinal) throws {
         let value = try W3C.CSS.Selector(parsing: text)
         #expect(value.specificity() == .init(ids: ids, classes: classes, types: types))
     }

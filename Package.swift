@@ -150,7 +150,10 @@ let package = Package(
 
         .target(
             name: "W3C CSS Selectors",
-            dependencies: [.product(name: "W3C", package: "w3c"), .product(name: "Text", package: "text"), .target(name: "W3C CSS")]
+            dependencies: [
+                .product(name: "W3C", package: "w3c"), .product(name: "Text", package: "text"), .product(name: "Cardinal", package: "cardinal"),
+                .target(name: "W3C CSS"),
+            ]
         ),
 
         .target(
@@ -578,7 +581,7 @@ let package = Package(
         .testTarget(
             name: "W3C CSS Selectors Tests",
             dependencies: [
-                .product(name: "W3C", package: "w3c"),
+                .product(name: "W3C", package: "w3c"), .product(name: "Cardinal", package: "cardinal"),
                 .target(name: "W3C CSS Selectors"),
                 .target(name: "W3C CSS"),
             ]
