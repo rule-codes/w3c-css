@@ -131,9 +131,13 @@ extension W3C.CSS.Selector.Parsing {
             ("3 n", 0, nil), ("+ 2n", 0, nil), ("+ 2", 0, nil), ("3n + -6", 3, nil), ("2.5n", 0, nil), ("n+1.5", 0, nil),
         ] as [(String, Int, Int?)]
     )
-    func `An+B is read`(_ text: String, _ step: Int, _ offset: Int?) {
-        let value = try? W3C.CSS.Selector.Nth(parsing: text)
-        #expect(value == offset.map { W3C.CSS.Selector.Nth(step: step, offset: $0) })
+    func `An+B is read`(_ text: String, _ step: Int, _ offset: Int?) throws {
+        if let offset {
+            let value = try W3C.CSS.Selector.Nth(parsing: text)
+            #expect(value == W3C.CSS.Selector.Nth(step: step, offset: offset))
+        } else {
+            #expect(throws: W3C.CSS.Selector.Error.self) { try W3C.CSS.Selector.Nth(parsing: text) }
+        }
     }
 
     @Test(arguments: [
