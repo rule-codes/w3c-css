@@ -2,12 +2,13 @@ internal import Text
 
 extension W3C.CSS {
     public struct Tokenizer {
-        private let scalars: [Unicode.Scalar]
-        private var index = 0
+        private let text: String
+        private var index: String.Index
         private var offset = 0
 
         private init(_ text: some StringProtocol) {
-            self.scalars = Self.codePoints(of: text)
+            self.text = String(text)
+            self.index = self.text.startIndex
         }
     }
 }
@@ -16,7 +17,7 @@ extension W3C.CSS.Tokenizer {
     public static func tokens(of text: some StringProtocol) -> [W3C.CSS.Token] {
         var tokenizer = Self(text)
         var tokens: [W3C.CSS.Token] = []
-        tokens.reserveCapacity(tokenizer.scalars.count)
+        tokens.reserveCapacity(tokenizer.text.utf8.count)
         while true {
             tokenizer.skipComments()
             let start = tokenizer.offset
@@ -33,19 +34,18 @@ extension W3C.CSS.Tokenizer {
 }
 
 extension W3C.CSS.Tokenizer {
-    private static func codePoints(of text: some StringProtocol) -> [Unicode.Scalar] {
-        Array(text.unicodeScalars)
-    }
-
     private func peek(_ distance: Int = 0) -> Unicode.Scalar? {
-        let target = index + distance
-        return target < scalars.count ? scalars[target] : nil
+        var target = index
+        for _ in 0..<distance where target < text.endIndex {
+            text.unicodeScalars.formIndex(after: &target)
+        }
+        return target < text.endIndex ? text.unicodeScalars[target] : nil
     }
 
     @discardableResult
     private mutating func advance() -> Unicode.Scalar {
-        let scalar = scalars[index]
-        index += 1
+        let scalar = text.unicodeScalars[index]
+        text.unicodeScalars.formIndex(after: &index)
         offset += UTF8.width(scalar)
         return scalar
     }
@@ -97,7 +97,7 @@ extension W3C.CSS.Tokenizer {
         while peek() == "/", peek(1) == "*" {
             advance()
             advance()
-            while index < scalars.count {
+            while index < text.endIndex {
                 if advance() == "*", peek() == "/" {
                     advance()
                     break
@@ -111,8 +111,8 @@ extension W3C.CSS.Tokenizer {
     }
 
     private mutating func escaped() -> Unicode.Scalar {
-        guard index < scalars.count else { return "\u{FFFD}" }
-        guard scalars[index].properties.isASCIIHexDigit else {
+        guard index < text.endIndex else { return "\u{FFFD}" }
+        guard text.unicodeScalars[index].properties.isASCIIHexDigit else {
             let scalar = advance()
             return scalar == "\0" ? "\u{FFFD}" : scalar
         }
@@ -198,12 +198,13 @@ extension W3C.CSS.Tokenizer {
         guard peek() == "(" else { return .ident(value) }
         advance()
         guard value.lowercased() == "url" else { return .function(value) }
-        var distance = 0
-        while let next = peek(distance), Self.isWhitespace(next) {
-            distance += 1
-        }
-        if peek(distance) == "\"" || peek(distance) == "'" { return .function(value) }
+        let argument = firstPastWhitespace()
+        if argument == "\"" || argument == "'" { return .function(value) }
         return url()
+    }
+
+    private func firstPastWhitespace() -> Unicode.Scalar? {
+        text.unicodeScalars[index...].first { !Self.isWhitespace($0) }
     }
 
     private mutating func url() -> W3C.CSS.Token.Kind {
@@ -238,7 +239,7 @@ extension W3C.CSS.Tokenizer {
     }
 
     private mutating func badURL() -> W3C.CSS.Token.Kind {
-        while index < scalars.count {
+        while index < text.endIndex {
             if isEscape() {
                 advance()
                 _ = escaped()

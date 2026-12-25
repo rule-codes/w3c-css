@@ -47,6 +47,61 @@
         }
 
         @Test
+        func `reading a text allocates its tokens`() {
+            Self.record("W3C.CSS.Selector.Nth.init(parsing:)", expected: 1) {
+                do throws(W3C.CSS.Selector.Error) {
+                    Benchmark.consume(try W3C.CSS.Selector.Nth(parsing: "n"))
+                } catch {
+                    Benchmark.consume(error)
+                }
+            }
+            Self.record("W3C.CSS.Selector.Simple.init(parsing:)", expected: 1) {
+                do throws(W3C.CSS.Selector.Error) {
+                    Benchmark.consume(try W3C.CSS.Selector.Simple(parsing: "a"))
+                } catch {
+                    Benchmark.consume(error)
+                }
+            }
+        }
+
+        @Test
+        func `reading a selector allocates its tokens and the parts it holds`() {
+            Self.record("W3C.CSS.Selector.init(parsing:)", expected: 2) {
+                do throws(W3C.CSS.Selector.Error) {
+                    Benchmark.consume(try W3C.CSS.Selector(parsing: "a"))
+                } catch {
+                    Benchmark.consume(error)
+                }
+            }
+            Self.record("W3C.CSS.Selector.Compound.init(parsing:)", expected: 2) {
+                do throws(W3C.CSS.Selector.Error) {
+                    Benchmark.consume(try W3C.CSS.Selector.Compound(parsing: "a"))
+                } catch {
+                    Benchmark.consume(error)
+                }
+            }
+            Self.record("W3C.CSS.Selector.Relative.init(parsing:)", expected: 2) {
+                do throws(W3C.CSS.Selector.Error) {
+                    Benchmark.consume(try W3C.CSS.Selector.Relative(parsing: "a"))
+                } catch {
+                    Benchmark.consume(error)
+                }
+            }
+        }
+
+        @Test
+        func `reading a selector list allocates its tokens, its selectors and their parts`() {
+            Self.record("W3C.CSS.Selector.List.init(parsing:)", expected: 3) {
+                do throws(W3C.CSS.Selector.Error) {
+                    Benchmark.consume(try W3C.CSS.Selector.List(parsing: "a"))
+                } catch {
+                    Benchmark.consume(error)
+                }
+            }
+            Self.record("W3C.CSS.Selector.List.init(forgiving:)", expected: 3) { Benchmark.consume(W3C.CSS.Selector.List(forgiving: "a")) }
+        }
+
+        @Test
         func `W3C.CSS.TypeSelector is counted by hand`() {
             Self.record("W3C.CSS.TypeSelector.init(_: W3C.CSSOM.Ident)", expected: 0) { Benchmark.consume(W3C.CSS.TypeSelector("a" as W3C.CSSOM.Ident)) }
         }

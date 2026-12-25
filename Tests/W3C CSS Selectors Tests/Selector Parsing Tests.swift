@@ -55,7 +55,9 @@ extension W3C.CSS.Selector.Parsing {
     @Test func `a compound and a simple selector read alone`() throws {
         #expect(try W3C.CSS.Selector.Compound(parsing: "a.b#c").parts.count == 3)
         #expect(try W3C.CSS.Selector.Simple(parsing: "::after") == .pseudoElement(.init("after")))
+        #expect(try W3C.CSS.Selector.Simple(parsing: " a ") == .type("a"))
         #expect(throws: W3C.CSS.Selector.Error.self) { try W3C.CSS.Selector.Simple(parsing: "a.b") }
+        #expect(throws: W3C.CSS.Selector.Error.self) { try W3C.CSS.Selector.Simple(parsing: "") }
         #expect(throws: W3C.CSS.Selector.Error.self) { try W3C.CSS.Selector.Compound(parsing: "a b") }
     }
 
@@ -129,6 +131,7 @@ extension W3C.CSS.Selector.Parsing {
             ("-4n+10", -4, 10), ("0n+0", 0, 0), ("3n + 1", 3, 1), ("+3n - 2", 3, -2), ("-n+ 6", -1, 6), ("+6", 0, 6),
             ("n- 1", 1, -1), ("-n- 1", -1, -1), ("2n- 1", 2, -1), ("n-3", 1, -3), ("-n-3", -1, -3), ("2N+1", 2, 1),
             ("3 n", 0, nil), ("+ 2n", 0, nil), ("+ 2", 0, nil), ("3n + -6", 3, nil), ("2.5n", 0, nil), ("n+1.5", 0, nil),
+            ("x", 0, nil), ("+x", 0, nil), ("2x", 0, nil),
         ] as [(String, Int, Int?)]
     )
     func `An+B is read`(_ text: String, _ step: Int, _ offset: Int?) throws {

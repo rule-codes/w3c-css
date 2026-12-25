@@ -7,6 +7,12 @@
 
     extension Allocations {
         @Test
+        func `the sum of two functions allocates the list it holds`() {
+            let scale = W3C.CSS.Transform.function(.scale(Int(2)))
+            Self.record("W3C.CSS.Transform.+(_:_:)", expected: 1) { Benchmark.consume(scale + scale) }
+        }
+
+        @Test
         func `W3C.CSS.TransformFunction is counted by hand`() {
             Self.record(
                 "W3C.CSS.TransformFunction.matrix(a: some BinaryInteger, b: some BinaryInteger, "

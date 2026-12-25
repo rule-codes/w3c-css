@@ -27,7 +27,16 @@ extension W3C.CSS.Substitution: Binary.Serializable {
 }
 
 extension W3C.CSS.Substitution: CustomStringConvertible {
-    public var description: String { String(self) }
+    public var description: String {
+        var text = "var("
+        text += name.description
+        if let fallback {
+            text += ", "
+            text += fallback
+        }
+        text += ")"
+        return text
+    }
 }
 
 extension W3C.CSS.Substitution: ExpressibleByStringLiteral {

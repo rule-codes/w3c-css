@@ -14,14 +14,18 @@ extension W3C.CSS.Selector.Reader {
     mutating func forgivingList() -> W3C.CSS.Selector.List {
         var selectors: [W3C.CSS.Selector] = []
         let outer = limit
-        for segment in segments() {
-            index = segment.lowerBound
-            limit = segment.upperBound
+        var start = index
+        while true {
+            let end = endOfItem(from: start)
+            index = start
+            limit = end
             do throws(W3C.CSS.Selector.Error) {
                 selectors.append(try whole { reader throws(W3C.CSS.Selector.Error) in try reader.complex() })
             } catch {
             }
             limit = outer
+            if end == outer { break }
+            start = end + 1
         }
         index = outer
         return .init(selectors)
@@ -85,29 +89,7 @@ extension W3C.CSS.Selector.Reader {
         if let first = try typeOrUniversal() { parts.append(first) }
         while true {
             let start = index
-            let part: W3C.CSS.Selector.Simple
-            switch kind() {
-            case .hash(let name, .id):
-                index += 1
-                part = .id(name)
-
-            case .delim("."):
-                index += 1
-                guard case .ident(let name) = kind() else { throw failure(.expectedName) }
-                index += 1
-                part = .class(name)
-
-            case .delim("&"):
-                index += 1
-                part = .nesting
-
-            case .leftBracket:
-                part = .attribute(try attribute())
-
-            case .colon:
-                part = try pseudo()
-
-            default:
+            guard let part = try qualifier() else {
                 guard !parts.isEmpty else { throw failure(.expectedSelector) }
                 return .init(parts)
             }
@@ -122,6 +104,39 @@ extension W3C.CSS.Selector.Reader {
                 }
             }
             parts.append(part)
+        }
+    }
+
+    mutating func simple() throws(W3C.CSS.Selector.Error) -> W3C.CSS.Selector.Simple {
+        if let first = try typeOrUniversal() { return first }
+        guard let part = try qualifier() else { throw failure(.expectedSelector) }
+        return part
+    }
+
+    private mutating func qualifier() throws(W3C.CSS.Selector.Error) -> W3C.CSS.Selector.Simple? {
+        switch kind() {
+        case .hash(let name, .id):
+            index += 1
+            return .id(name)
+
+        case .delim("."):
+            index += 1
+            guard case .ident(let name) = kind() else { throw failure(.expectedName) }
+            index += 1
+            return .class(name)
+
+        case .delim("&"):
+            index += 1
+            return .nesting
+
+        case .leftBracket:
+            return .attribute(try attribute())
+
+        case .colon:
+            return try pseudo()
+
+        default:
+            return nil
         }
     }
 

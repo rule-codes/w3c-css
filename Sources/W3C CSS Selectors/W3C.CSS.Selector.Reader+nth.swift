@@ -14,12 +14,12 @@ extension W3C.CSS.Selector.Reader {
                 return .even
             }
             if word.hasPrefix("-") { return try afterN(step: -1, unit: word.dropFirst()) }
-            return try afterN(step: 1, unit: word[...])
+            return try afterN(step: 1, unit: Substring(word))
 
         case .delim("+"):
             index += 1
             guard case .ident(let word) = kind() else { throw failure(.invalidNth) }
-            return try afterN(step: 1, unit: word.lowercased()[...])
+            return try afterN(step: 1, unit: Substring(word.lowercased()))
 
         case .number(let number):
             guard number.isInteger, let offset = Int(number.representation) else { throw failure(.invalidNth) }
@@ -28,7 +28,7 @@ extension W3C.CSS.Selector.Reader {
 
         case .dimension(let number, let unit):
             guard number.isInteger, let step = Int(number.representation) else { throw failure(.invalidNth) }
-            return try afterN(step: step, unit: unit.lowercased()[...])
+            return try afterN(step: step, unit: Substring(unit.lowercased()))
 
         default:
             throw failure(.invalidNth)

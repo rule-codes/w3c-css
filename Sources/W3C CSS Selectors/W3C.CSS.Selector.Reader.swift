@@ -79,11 +79,9 @@ extension W3C.CSS.Selector.Reader {
         return nil
     }
 
-    func segments() -> [Range<Int>] {
-        var ranges: [Range<Int>] = []
-        var start = index
+    func endOfItem(from start: Int) -> Int {
         var expected: [W3C.CSS.Token.Kind] = []
-        for position in index..<limit {
+        for position in start..<limit {
             let kind = tokens[position].kind
             switch kind {
             case .function, .leftParenthesis: expected.append(.rightParenthesis)
@@ -91,15 +89,13 @@ extension W3C.CSS.Selector.Reader {
             case .leftBrace: expected.append(.rightBrace)
 
             case .comma where expected.isEmpty:
-                ranges.append(start..<position)
-                start = position + 1
+                return position
 
             default:
                 if kind == expected.last { expected.removeLast() }
             }
         }
-        ranges.append(start..<limit)
-        return ranges
+        return limit
     }
 
     func source(from start: Int, to end: Int) -> String {

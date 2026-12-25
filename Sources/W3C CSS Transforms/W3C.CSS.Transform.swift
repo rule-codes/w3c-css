@@ -140,23 +140,20 @@ extension W3C.CSS.Transform {
         case (.global, _): return lhs
         case (.none, _): return rhs
         case (_, .none): return lhs
-        default: return .compound(transformFunctions(from: lhs) + transformFunctions(from: rhs))
-        }
-    }
 
-    private static func transformFunctions(from transform: W3C.CSS.Transform) -> [W3C.CSS.TransformFunction] {
-        switch transform {
-        case .none:
-            return []
+        case (.function(let first), .function(let second)):
+            return .compound([first, second])
 
-        case .function(let function):
-            return [function]
+        case (.function(let first), .compound(var functions)):
+            functions.insert(first, at: 0)
+            return .compound(functions)
 
-        case .compound(let functions):
-            return functions
+        case (.compound(var functions), .function(let second)):
+            functions.append(second)
+            return .compound(functions)
 
-        case .global:
-            return []
+        case (.compound(let first), .compound(let second)):
+            return .compound(first + second)
         }
     }
 }

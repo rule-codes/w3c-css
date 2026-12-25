@@ -28,11 +28,8 @@ extension W3C.CSS.Selector.Compound {
 
 extension W3C.CSS.Selector.Simple {
     public init(parsing text: some StringProtocol) throws(W3C.CSS.Selector.Error) {
-        let compound = try W3C.CSS.Selector.Compound(parsing: text)
-        guard let only = compound.parts.first, compound.parts.count == 1 else {
-            throw W3C.CSS.Selector.Error(.unexpectedToken, at: W3C.CSS.Selector.Reader(text).endPosition)
-        }
-        self = only
+        var reader = W3C.CSS.Selector.Reader(text)
+        self = try reader.whole { reader throws(W3C.CSS.Selector.Error) in try reader.simple() }
     }
 }
 

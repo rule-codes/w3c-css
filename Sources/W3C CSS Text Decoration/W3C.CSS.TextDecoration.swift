@@ -41,12 +41,10 @@ extension W3C.CSS.TextDecoration: CustomStringConvertible {
             return value.description
 
         case .line(let line, let style, let color, let thickness):
-            let value = W3C.CSS.TextDecorationValue(line, style: style, color: color, thickness: thickness)
-            return value.description
+            return W3C.CSS.TextDecorationValue.text(CollectionOfOne(line), style: style, color: color, thickness: thickness)
 
         case .lines(let lines, let style, let color, let thickness):
-            let value = W3C.CSS.TextDecorationValue(lines, style: style, color: color, thickness: thickness)
-            return value.description
+            return W3C.CSS.TextDecorationValue.text(lines, style: style, color: color, thickness: thickness)
 
         case .global(let global):
             return global.description
@@ -56,24 +54,24 @@ extension W3C.CSS.TextDecoration: CustomStringConvertible {
 
 extension W3C.CSS.TextDecorationValue {
     public var description: String {
-        var components: [String] = []
+        Self.text(lines, style: style, color: color, thickness: thickness)
+    }
 
-        if let style {
-            components.append(style.description)
-        }
-
-        let linesString = W3C.CSS.Serialization.joined(lines, separator: " ")
-        components.append(linesString)
-
+    static func text(
+        _ lines: some Swift.Sequence<W3C.CSS.TextDecorationLine>,
+        style: W3C.CSS.TextDecorationStyle?,
+        color: W3C.CSS.Color?,
+        thickness: W3C.CSS.LengthPercentage?
+    ) -> String {
+        var text = style?.description ?? ""
+        W3C.CSS.Serialization.append(W3C.CSS.Serialization.joined(lines, separator: " "), to: &text)
         if let color {
-            components.append(color.description)
+            W3C.CSS.Serialization.append(color.description, to: &text)
         }
-
         if let thickness {
-            components.append(thickness.description)
+            W3C.CSS.Serialization.append(thickness.description, to: &text)
         }
-
-        return components.joined(separator: " ")
+        return text
     }
 }
 
