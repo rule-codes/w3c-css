@@ -1,46 +1,28 @@
+import Product_Macro
 public import W3C_CSS
 public import W3C_CSS_Easing
 public import W3C_CSS_Values
 
 extension W3C.CSS {
     // UNFROZEN: a record of parts; later CSS levels add parts
+    @Memberwise
     public struct AnimationProperties: Sendable, Hashable {
 
-        public var name: AnimationName?
+        public var name: AnimationName? = nil
 
-        public var duration: Time?
+        public var duration: Time? = nil
 
-        public var timingFunction: EasingFunction?
+        public var timingFunction: EasingFunction? = nil
 
-        public var delay: Time?
+        public var delay: Time? = nil
 
-        public var iterationCount: AnimationIterationCount?
+        public var iterationCount: AnimationIterationCount? = nil
 
-        public var direction: AnimationDirection?
+        public var direction: AnimationDirection? = nil
 
-        public var fillMode: AnimationFillMode?
+        public var fillMode: AnimationFillMode? = nil
 
-        public var playState: AnimationPlayState?
-
-        public init(
-            name: AnimationName? = nil,
-            duration: Time? = nil,
-            timingFunction: EasingFunction? = nil,
-            delay: Time? = nil,
-            iterationCount: AnimationIterationCount? = nil,
-            direction: AnimationDirection? = nil,
-            fillMode: AnimationFillMode? = nil,
-            playState: AnimationPlayState? = nil
-        ) {
-            self.name = name
-            self.duration = duration
-            self.timingFunction = timingFunction
-            self.delay = delay
-            self.iterationCount = iterationCount
-            self.direction = direction
-            self.fillMode = fillMode
-            self.playState = playState
-        }
+        public var playState: AnimationPlayState? = nil
 
         public init(properties: [AnimationProperty]) {
             for property in properties {

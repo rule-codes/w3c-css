@@ -1,7 +1,9 @@
+import Product_Macro
 public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS {
+    @Memberwise
     @frozen public struct InsetShape: Sendable, Hashable {
 
         public var top: LengthPercentage
@@ -12,21 +14,7 @@ extension W3C.CSS {
 
         public var left: LengthPercentage
 
-        public var borderRadius: LengthPercentage?
-
-        public init(
-            top: LengthPercentage,
-            right: LengthPercentage,
-            bottom: LengthPercentage,
-            left: LengthPercentage,
-            borderRadius: LengthPercentage? = nil
-        ) {
-            self.top = top
-            self.right = right
-            self.bottom = bottom
-            self.left = left
-            self.borderRadius = borderRadius
-        }
+        public var borderRadius: LengthPercentage? = nil
 
         public init(all: LengthPercentage, borderRadius: LengthPercentage? = nil) {
             self.top = all

@@ -66,6 +66,7 @@ let package = Package(
         .trait(name: "IEC61966", description: "The sRGB values of the named colors, from IEC 61966-2-1")
     ],
     dependencies: [
+        .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
         .package(url: "https://github.com/rule-codes/w3c", branch: "main"),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/ordinal", branch: "main"),
@@ -226,7 +227,10 @@ let package = Package(
 
         .target(
             name: "W3C CSS Backgrounds",
-            dependencies: [.target(name: "W3C CSS Variables"), .target(name: "W3C CSS"), .target(name: "W3C CSS Values"), .target(name: "W3C CSS Color"), .target(name: "W3C CSS Images")]
+            dependencies: [
+                .product(name: "Product Macro", package: "product"),
+                .target(name: "W3C CSS Variables"), .target(name: "W3C CSS"), .target(name: "W3C CSS Values"), .target(name: "W3C CSS Color"), .target(name: "W3C CSS Images"),
+            ]
         ),
 
         .target(
@@ -246,7 +250,10 @@ let package = Package(
 
         .target(
             name: "W3C CSS Masking",
-            dependencies: [.target(name: "W3C CSS"), .target(name: "W3C CSS Values"), .target(name: "W3C CSS Images"), .target(name: "W3C CSS Positioning")]
+            dependencies: [
+                .product(name: "Product Macro", package: "product"),
+                .target(name: "W3C CSS"), .target(name: "W3C CSS Values"), .target(name: "W3C CSS Images"), .target(name: "W3C CSS Positioning"),
+            ]
         ),
 
         .target(
@@ -260,6 +267,7 @@ let package = Package(
         .target(
             name: "W3C CSS Animations",
             dependencies: [
+                .product(name: "Product Macro", package: "product"),
                 .target(name: "W3C CSS Values"), .target(name: "W3C CSS Syntax"), .product(name: "W3C CSSOM", package: "w3c-cssom"), .product(name: "Cardinal", package: "cardinal"),
                 .target(name: "W3C CSS"),
                 .target(name: "W3C CSS Easing"),
@@ -271,6 +279,7 @@ let package = Package(
         .target(
             name: "W3C CSS Transitions",
             dependencies: [
+                .product(name: "Product Macro", package: "product"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .target(name: "W3C CSS"), .target(name: "W3C CSS Values"), .target(name: "W3C CSS Easing"), .target(name: "W3C CSS Color"), .target(name: "W3C CSS Syntax"),
             ]

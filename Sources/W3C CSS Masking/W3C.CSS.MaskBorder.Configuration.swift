@@ -1,38 +1,24 @@
+import Product_Macro
 public import W3C_CSS
 import W3C_CSS_Images
 import W3C_CSS_Values
 
 extension W3C.CSS.MaskBorder {
     // UNFROZEN: a record of parts; later CSS levels add parts
+    @Memberwise
     public struct Configuration: Sendable, Hashable, CustomStringConvertible {
 
         public let source: Source
 
         public let slice: Slice
 
-        public let width: Width?
+        @Default(nil) public let width: Width?
 
-        public let outset: Outset?
+        @Default(nil) public let outset: Outset?
 
-        public let `repeat`: Repeat?
+        @Default(nil) public let `repeat`: Repeat?
 
-        public let mode: W3C.CSS.MaskBorderMode?
-
-        public init(
-            source: Source,
-            slice: Slice,
-            width: Width? = nil,
-            outset: Outset? = nil,
-            repeat: Repeat? = nil,
-            mode: W3C.CSS.MaskBorderMode? = nil
-        ) {
-            self.source = source
-            self.slice = slice
-            self.width = width
-            self.outset = outset
-            self.repeat = `repeat`
-            self.mode = mode
-        }
+        @Default(nil) public let mode: W3C.CSS.MaskBorderMode?
     }
 }
 
