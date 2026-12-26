@@ -326,3 +326,7 @@ extension W3C.CSS.Tokenizer {
         }
     }
 }
+
+extension W3C.CSS.Tokenizer: Swift.Sendable {}
+extension W3C.CSS.Tokenizer: Swift.Equatable {}
+extension W3C.CSS.Tokenizer: Swift.Hashable {}
