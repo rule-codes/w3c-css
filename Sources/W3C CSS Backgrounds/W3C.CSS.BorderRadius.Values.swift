@@ -87,8 +87,6 @@ extension W3C.CSS.BorderRadius.Values {
     }
 
     fileprivate func formatCSSValues(_ values: [W3C.CSS.LengthPercentage]) -> String {
-        guard !values.isEmpty else { return "" }
-
         if values.count == 4 {
             let topLeft = values[0]
             let topRight = values[1]

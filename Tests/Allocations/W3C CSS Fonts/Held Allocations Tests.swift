@@ -13,10 +13,8 @@
     private enum Sample {
         static let fontFace: W3C.CSS.FontFace = W3C.CSS.FontFace()
         static let string: String = "a"
-        // SAFETY: a value that is written once, before any count reads it.
-        nonisolated(unsafe) static let source: W3C.CSS.FontFace.Source = W3C.CSS.FontFace.Source.local(Sample.string)
-        // SAFETY: a value that is written once, before any count reads it.
-        nonisolated(unsafe) static let sources: [W3C.CSS.FontFace.Source] = [Sample.source]
+        static let source: W3C.CSS.FontFace.Source = W3C.CSS.FontFace.Source.local(Sample.string)
+        static let sources: [W3C.CSS.FontFace.Source] = [Sample.source]
         static let fontDisplay: W3C.CSS.FontFace.FontDisplay = W3C.CSS.FontFace.FontDisplay.auto
         static let strings: [String] = ["a", "b"]
         static let int: Int = 1

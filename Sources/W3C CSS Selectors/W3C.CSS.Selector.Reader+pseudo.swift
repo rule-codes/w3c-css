@@ -3,7 +3,7 @@ internal import W3C_CSS
 extension W3C.CSS.Selector.Reader {
     mutating func pseudo() throws(W3C.CSS.Selector.Error) -> W3C.CSS.Selector.Simple {
         let start = index
-        index += 1
+        advance()
         let isElement = take(.colon)
         switch kind() {
         case .ident(let written):
@@ -13,11 +13,11 @@ extension W3C.CSS.Selector.Reader {
                     index = start
                     throw failure(.misplacedPseudoElement)
                 }
-                index += 1
+                advance()
                 return .pseudoElement(.init(name))
             }
             guard !Self.needsArgument(name) else { throw failure(.missingArgument) }
-            index += 1
+            advance()
             return .pseudoClass(.init(name))
 
         case .function(let written):
@@ -30,7 +30,7 @@ extension W3C.CSS.Selector.Reader {
                 index = start
                 throw failure(.nestedHas)
             }
-            index += 1
+            advance()
             let close = closing()
             let outer = (limit: limit, isNested: isNested, isInsideHas: isInsideHas)
             limit = close ?? limit
@@ -40,8 +40,9 @@ extension W3C.CSS.Selector.Reader {
                 } else {
                     .pseudoClass(.init(name, try classArgument(name, isClosed: close != nil)))
                 }
-            index = close.map { $0 + 1 } ?? limit
+            index = limit
             (limit, isNested, isInsideHas) = outer
+            if close != nil { advance() }
             return part
 
         default:
@@ -85,7 +86,7 @@ extension W3C.CSS.Selector.Reader {
             let spaced = skipWhitespace()
             guard !isAtEnd else { return .nth(nth) }
             guard spaced, case .ident(let word) = kind(), word.lowercased() == "of" else { throw failure(.invalidNth) }
-            index += 1
+            advance()
             isNested = true
             return .nth(nth, of: try whole { reader throws(W3C.CSS.Selector.Error) in try reader.list() })
 
@@ -105,7 +106,7 @@ extension W3C.CSS.Selector.Reader {
                 case .ident(let range), .string(let range): ranges.append(range)
                 default: throw failure(.invalidArgument)
                 }
-                index += 1
+                advance()
                 skipWhitespace()
             } while take(.comma)
             guard isAtEnd else { throw failure(.invalidArgument) }
@@ -124,14 +125,13 @@ extension W3C.CSS.Selector.Reader {
         repeat {
             skipWhitespace()
             relatives.append(try relative())
-            skipWhitespace()
         } while take(.comma)
         return relatives
     }
 
     mutating func identifier() throws(W3C.CSS.Selector.Error) -> String {
         guard case .ident(let name) = kind() else { throw failure(.invalidArgument) }
-        index += 1
+        advance()
         return name
     }
 
@@ -178,7 +178,7 @@ extension W3C.CSS.Selector.Reader {
 
             default: break
             }
-            index += 1
+            advance()
         }
         let value = source(from: start, to: limit)
         guard expected.isEmpty, !value.isEmpty else { throw failure(.invalidArgument) }

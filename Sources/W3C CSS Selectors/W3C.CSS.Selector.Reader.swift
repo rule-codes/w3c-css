@@ -24,22 +24,39 @@ extension W3C.CSS.Selector.Reader {
         Text.Position(_unchecked: Ordinal(UInt(text.utf8.count)))
     }
 
-    func kind(_ distance: Int = 0) -> W3C.CSS.Token.Kind? {
-        let target = index + distance
-        return target < limit ? tokens[target].kind : nil
+    private func token(at position: Int) -> W3C.CSS.Token? {
+        position >= 0 && position < tokens.count ? tokens[position] : nil
+    }
+
+    private func kind(at position: Int) -> W3C.CSS.Token.Kind? {
+        position >= 0 && position < tokens.count ? tokens[position].kind : nil
+    }
+
+    func kind() -> W3C.CSS.Token.Kind? {
+        index < limit ? kind(at: index) : nil
+    }
+
+    func kind(_ distance: UInt8) -> W3C.CSS.Token.Kind? {
+        var position = index
+        for _ in 0..<distance where position < limit { position += 1 }
+        return position < limit ? kind(at: position) : nil
+    }
+
+    mutating func advance() {
+        if index < limit { index += 1 }
     }
 
     var isAtEnd: Bool { index >= limit }
 
     func failure(_ reason: W3C.CSS.Selector.Error.Reason) -> W3C.CSS.Selector.Error {
-        W3C.CSS.Selector.Error(reason, at: index < tokens.count ? tokens[index].position : endPosition)
+        W3C.CSS.Selector.Error(reason, at: token(at: index)?.position ?? endPosition)
     }
 
     @discardableResult
     mutating func skipWhitespace() -> Bool {
         var skipped = false
         while kind() == .whitespace {
-            index += 1
+            advance()
             skipped = true
         }
         return skipped
@@ -47,7 +64,7 @@ extension W3C.CSS.Selector.Reader {
 
     mutating func take(_ wanted: W3C.CSS.Token.Kind) -> Bool {
         guard kind() == wanted else { return false }
-        index += 1
+        advance()
         return true
     }
 
@@ -61,8 +78,8 @@ extension W3C.CSS.Selector.Reader {
 
     func closing() -> Int? {
         var expected: [W3C.CSS.Token.Kind] = []
-        for position in index..<limit {
-            let kind = tokens[position].kind
+        var position = index
+        while position < limit, let kind = kind(at: position) {
             switch kind {
             case .function, .leftParenthesis: expected.append(.rightParenthesis)
             case .leftBracket: expected.append(.rightBracket)
@@ -70,19 +87,20 @@ extension W3C.CSS.Selector.Reader {
 
             default:
                 if kind == expected.last {
-                    expected.removeLast()
+                    _ = expected.popLast()
                 } else if expected.isEmpty, kind == .rightParenthesis {
                     return position
                 }
             }
+            position += 1
         }
         return nil
     }
 
     func endOfItem(from start: Int) -> Int {
         var expected: [W3C.CSS.Token.Kind] = []
-        for position in start..<limit {
-            let kind = tokens[position].kind
+        var position = start
+        while position < limit, let kind = kind(at: position) {
             switch kind {
             case .function, .leftParenthesis: expected.append(.rightParenthesis)
             case .leftBracket: expected.append(.rightBracket)
@@ -92,8 +110,9 @@ extension W3C.CSS.Selector.Reader {
                 return position
 
             default:
-                if kind == expected.last { expected.removeLast() }
+                if kind == expected.last { _ = expected.popLast() }
             }
+            position += 1
         }
         return limit
     }
@@ -101,11 +120,11 @@ extension W3C.CSS.Selector.Reader {
     func source(from start: Int, to end: Int) -> String {
         var first = start
         var last = end
-        while first < last, tokens[first].kind == .whitespace { first += 1 }
-        while last > first, tokens[last - 1].kind == .whitespace { last -= 1 }
-        guard first < last else { return "" }
-        let lower = Int(bitPattern: tokens[first].position)
-        let upper = Int(bitPattern: tokens[last - 1].end)
-        return String(decoding: Array(text.utf8)[lower..<upper], as: UTF8.self)
+        while first < last, kind(at: first) == .whitespace { first += 1 }
+        while first < last, kind(at: last - 1) == .whitespace { last -= 1 }
+        guard first < last, let head = token(at: first), let tail = token(at: last - 1) else { return "" }
+        let lower = Swift.max(0, Int(bitPattern: head.position))
+        let upper = Swift.max(0, Int(bitPattern: tail.end))
+        return String(decoding: text.utf8.prefix(upper).dropFirst(lower), as: UTF8.self)
     }
 }

@@ -57,7 +57,7 @@ extension W3C.CSS.Length: Numeric {
     public var magnitude: Double {
         switch self {
         case .length(let value, _):
-            return abs(value)
+            return value.magnitude
 
         case .calculation, .keyword, .global:
             return 0

@@ -7,8 +7,6 @@ extension W3C.CSS {
 
         case color(W3C.CSS.Color)
 
-        case currentColor
-
         case global(Global)
     }
 }
@@ -22,9 +20,6 @@ extension W3C.CSS.FloodColor: CustomStringConvertible {
         switch self {
         case .color(let color):
             return color.description
-
-        case .currentColor:
-            return "currentcolor"
 
         case .global(let value):
             return value.description

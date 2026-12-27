@@ -14,4 +14,9 @@ import W3C_CSS_Values
         #expect(W3C.CSS.Pixels(exactly: .nan) == nil)
         #expect(W3C.CSS.Pixels(exactly: .infinity) == nil)
     }
+
+    @Test func `a count past the supported range becomes the closest one in it`() {
+        #expect(W3C.CSS.Pixels(UInt64.max) == .init(Int.max))
+        #expect(W3C.CSS.Pixels(Int128.min) == .init(Int.min))
+    }
 }

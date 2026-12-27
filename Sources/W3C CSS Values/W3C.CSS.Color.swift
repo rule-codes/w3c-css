@@ -136,11 +136,11 @@ extension W3C.CSS.Color {
     }
 
     public static func rgb(red: some BinaryInteger, green: some BinaryInteger, blue: some BinaryInteger) -> W3C.CSS.Color {
-        return .rgb(Int(red), Int(green), Int(blue))
+        return .rgb(Int(clamping: red), Int(clamping: green), Int(clamping: blue))
     }
 
     public static func rgba(red: some BinaryInteger, green: some BinaryInteger, blue: some BinaryInteger, alpha: Double) -> W3C.CSS.Color {
-        return .rgba(Int(red), Int(green), Int(blue), alpha)
+        return .rgba(Int(clamping: red), Int(clamping: green), Int(clamping: blue), alpha)
     }
 
     public static func hsl(hue: W3C.CSS.Hue, saturation: Double, lightness: Double) -> W3C.CSS.Color {

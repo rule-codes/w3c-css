@@ -8,7 +8,7 @@ extension W3C.CSS {
         case calculation(W3C.CSS.Calculation)
 
         public init(_ value: some BinaryInteger) {
-            self = .literal(Int(value))
+            self = .literal(Int(clamping: value))
         }
     }
 }
@@ -58,17 +58,19 @@ extension W3C.CSS.Integer {
 
     public static func + (lhs: W3C.CSS.Integer, rhs: W3C.CSS.Integer) -> W3C.CSS.Integer {
         guard case .literal(let left) = lhs, case .literal(let right) = rhs else { return .calculation(.sum(lhs.node, rhs.node)) }
-        return .literal(left + right)
+        let (sum, overflow) = left.addingReportingOverflow(right)
+        return .literal(overflow ? (left < 0 ? .min : .max) : sum)
     }
 
     public static func - (lhs: W3C.CSS.Integer, rhs: W3C.CSS.Integer) -> W3C.CSS.Integer {
         guard case .literal(let left) = lhs, case .literal(let right) = rhs else { return .calculation(.difference(lhs.node, rhs.node)) }
-        return .literal(left - right)
+        let (difference, overflow) = left.subtractingReportingOverflow(right)
+        return .literal(overflow ? (left < 0 ? .min : .max) : difference)
     }
 
     public static prefix func - (operand: W3C.CSS.Integer) -> W3C.CSS.Integer {
         switch operand {
-        case .literal(let value): .literal(-value)
+        case .literal(let value): .literal(value == .min ? .max : -value)
         case .calculation(let calculation): .calculation(.product(.number(-1), calculation))
         }
     }

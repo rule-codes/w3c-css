@@ -46,10 +46,8 @@ extension W3C.CSS.Opacity: CustomStringConvertible {
         case .value(.number(let number)):
             guard case .literal(let value) = number else { return number.description }
             let rounded = (value * 100).rounded() / 100
-            guard rounded.truncatingRemainder(dividingBy: 1) == 0 else {
-                return String(rounded)
-            }
-            return String(Int(rounded))
+            guard let whole = Int(exactly: rounded) else { return String(rounded) }
+            return String(whole)
 
         case .value(.percentage(let percentage)):
             return percentage.description

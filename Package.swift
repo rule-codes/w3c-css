@@ -438,7 +438,7 @@ let package = Package(
             name: "W3C CSS Containment Tests",
             dependencies: [
                 .target(name: "W3C CSS Values"), .target(name: "W3C CSS Syntax"),
-                .target(name: "W3C CSS Containment"),
+                .target(name: "W3C CSS Lists"), .target(name: "W3C CSS Containment"),
                 .target(name: "W3C CSS"),
             ]
         ),

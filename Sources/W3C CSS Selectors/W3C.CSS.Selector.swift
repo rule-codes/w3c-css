@@ -41,8 +41,9 @@ extension W3C.CSS.Selector {
 extension W3C.CSS.Selector {
     public func and(_ simple: Simple) -> Self {
         var copy = self
-        if let last = copy.tail.indices.last {
-            copy.tail[last].compound.parts.append(simple)
+        if var last = copy.tail.popLast() {
+            last.compound.parts.append(simple)
+            copy.tail.append(last)
         } else {
             copy.head.parts.append(simple)
         }

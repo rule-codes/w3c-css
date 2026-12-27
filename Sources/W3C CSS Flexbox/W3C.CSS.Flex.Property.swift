@@ -5,8 +5,6 @@ extension W3C.CSS.Flex {
     // UNFROZEN: the values of a CSS property; later CSS levels add values
     public enum Property: W3C.CSS.Property {
 
-        case initial
-
         case auto
 
         case none
@@ -22,9 +20,6 @@ extension W3C.CSS.Flex.Property {
 
     public var description: String {
         switch self {
-        case .initial:
-            return "initial"
-
         case .auto:
             return "auto"
 

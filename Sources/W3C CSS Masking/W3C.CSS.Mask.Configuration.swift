@@ -77,7 +77,7 @@ extension W3C.CSS.Mask.Configuration {
 
                 if clip != origin {
                     parts.append(geometryBoxDescription(origin))
-                    parts.append(clipDescription(clip))
+                    parts.append(geometryBoxDescription(clip))
                 } else {
 
                     parts.append(geometryBoxDescription(origin))
@@ -86,7 +86,7 @@ extension W3C.CSS.Mask.Configuration {
                 parts.append(geometryBoxDescription(origin))
             }
         } else if let clip {
-            parts.append(clipDescription(clip))
+            parts.append(geometryBoxDescription(clip))
         }
 
         if let composite {
@@ -188,13 +188,6 @@ extension W3C.CSS.Mask.Configuration {
         case .noClip:
             return "no-clip"
         }
-    }
-
-    private func clipDescription(_ clip: W3C.CSS.Mask.GeometryBox) -> String {
-        guard clip == .noClip else {
-            return geometryBoxDescription(clip)
-        }
-        return "no-clip"
     }
 
     private func compositeDescription(_ composite: W3C.CSS.Mask.Composite) -> String {

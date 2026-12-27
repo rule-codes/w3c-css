@@ -22,26 +22,24 @@ extension W3C.CSS.BorderRadius {
         if let vertical, !vertical.isEmpty {
             self = .values(Values(horizontal: horizontal, vertical: vertical))
         } else {
-            switch horizontal.count {
-            case 0:
+            var radii = horizontal.makeIterator()
+            guard let first = radii.next() else {
                 self = .values(Values(.px(0)))
-
-            case 1:
-                self = .values(Values(horizontal[0]))
-
-            case 2:
-                self = .values(Values(horizontal[0], horizontal[1]))
-
-            case 3:
-                self = .values(Values(horizontal[0], horizontal[1], horizontal[2]))
-
-            case 4:
-                self = .values(Values(horizontal[0], horizontal[1], horizontal[2], horizontal[3]))
-
-            default:
-
-                self = .values(Values(horizontal[0], horizontal[1], horizontal[2], horizontal[3]))
+                return
             }
+            guard let second = radii.next() else {
+                self = .values(Values(first))
+                return
+            }
+            guard let third = radii.next() else {
+                self = .values(Values(first, second))
+                return
+            }
+            guard let fourth = radii.next() else {
+                self = .values(Values(first, second, third))
+                return
+            }
+            self = .values(Values(first, second, third, fourth))
         }
     }
 

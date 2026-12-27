@@ -9,7 +9,7 @@ extension W3C.CSS.CounterIncrement {
 
         public init(name: W3C.CSSOM.CustomIdent, value: (some BinaryInteger)? = Int?.none) {
             self.name = name
-            self.value = value.map { value in Int(value) }
+            self.value = value.map { value in Int(clamping: value) }
         }
     }
 }

@@ -6,24 +6,24 @@ extension W3C.CSS.Selector.Reader {
         case .ident(let word):
             let word = word.lowercased()
             if word == "odd" {
-                index += 1
+                advance()
                 return .odd
             }
             if word == "even" {
-                index += 1
+                advance()
                 return .even
             }
             if word.hasPrefix("-") { return try afterN(step: -1, unit: word.dropFirst()) }
             return try afterN(step: 1, unit: Substring(word))
 
         case .delim("+"):
-            index += 1
+            advance()
             guard case .ident(let word) = kind() else { throw failure(.invalidNth) }
             return try afterN(step: 1, unit: Substring(word.lowercased()))
 
         case .number(let number):
             guard number.isInteger, let offset = Int(number.representation) else { throw failure(.invalidNth) }
-            index += 1
+            advance()
             return .init(offset: offset)
 
         case .dimension(let number, let unit):
@@ -39,21 +39,18 @@ extension W3C.CSS.Selector.Reader {
         guard unit.first == "n" else { throw failure(.invalidNth) }
         let rest = unit.dropFirst()
         if rest.isEmpty {
-            index += 1
+            advance()
             return .init(step: step, offset: try offsetAfterN())
         }
         guard rest.first == "-" else { throw failure(.invalidNth) }
-        let digits = rest.dropFirst()
-        if digits.isEmpty {
-            index += 1
+        if rest.dropFirst().isEmpty {
+            advance()
             skipWhitespace()
-            return .init(step: step, offset: try signless(sign: -1))
+            return .init(step: step, offset: try signless(.minus))
         }
-        guard digits.utf8.allSatisfy({ (UInt8(ascii: "0")...UInt8(ascii: "9")).contains($0) }), let offset = Int(digits) else {
-            throw failure(.invalidNth)
-        }
-        index += 1
-        return .init(step: step, offset: -offset)
+        guard let offset = Int(rest) else { throw failure(.invalidNth) }
+        advance()
+        return .init(step: step, offset: offset)
     }
 
     private mutating func offsetAfterN() throws(W3C.CSS.Selector.Error) -> Int {
@@ -62,18 +59,18 @@ extension W3C.CSS.Selector.Reader {
         switch kind() {
         case .number(let number) where number.isSigned:
             guard number.isInteger, let offset = Int(number.representation) else { throw failure(.invalidNth) }
-            index += 1
+            advance()
             return offset
 
         case .delim("+"):
-            index += 1
+            advance()
             skipWhitespace()
-            return try signless(sign: 1)
+            return try signless(.plus)
 
         case .delim("-"):
-            index += 1
+            advance()
             skipWhitespace()
-            return try signless(sign: -1)
+            return try signless(.minus)
 
         default:
             index = start
@@ -81,11 +78,11 @@ extension W3C.CSS.Selector.Reader {
         }
     }
 
-    private mutating func signless(sign: Int) throws(W3C.CSS.Selector.Error) -> Int {
-        guard case .number(let number) = kind(), number.isInteger, !number.isSigned, let value = Int(number.representation) else {
+    private mutating func signless(_ sign: FloatingPointSign) throws(W3C.CSS.Selector.Error) -> Int {
+        guard case .number(let number) = kind(), number.isInteger, !number.isSigned, let value = Int(number.representation), value >= 0 else {
             throw failure(.invalidNth)
         }
-        index += 1
-        return sign * value
+        advance()
+        return sign == .minus ? -value : value
     }
 }

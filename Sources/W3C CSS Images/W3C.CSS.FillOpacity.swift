@@ -25,12 +25,12 @@ extension W3C.CSS.FillOpacity {
 
             let clampedValue = Swift.max(0, Swift.min(1, value))
 
-            guard clampedValue == Double(Int(clampedValue)) else {
+            guard let whole = Int(exactly: clampedValue) else {
 
                 let rounded = (clampedValue * 100).rounded() / 100
                 return String(rounded)
             }
-            return "\(Int(clampedValue))"
+            return String(whole)
 
         case .percentage(let percentage):
             return percentage.description

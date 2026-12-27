@@ -6,7 +6,6 @@ extension W3C.CSS.Selector.Reader {
         repeat {
             skipWhitespace()
             selectors.append(try complex())
-            skipWhitespace()
         } while take(.comma)
         return .init(selectors)
     }
@@ -24,7 +23,7 @@ extension W3C.CSS.Selector.Reader {
             } catch {
             }
             limit = outer
-            if end == outer { break }
+            guard end < outer else { break }
             start = end + 1
         }
         index = outer
@@ -55,19 +54,20 @@ extension W3C.CSS.Selector.Reader {
     mutating func combinator() -> W3C.CSS.Selector.Combinator? {
         switch kind() {
         case .delim(">"):
-            index += 1
+            advance()
             return .child
 
         case .delim("+"):
-            index += 1
+            advance()
             return .next
 
         case .delim("~"):
-            index += 1
+            advance()
             return .subsequent
 
         case .delim("|") where kind(1) == .delim("|"):
-            index += 2
+            advance()
+            advance()
             return .column
 
         default:
@@ -116,17 +116,17 @@ extension W3C.CSS.Selector.Reader {
     private mutating func qualifier() throws(W3C.CSS.Selector.Error) -> W3C.CSS.Selector.Simple? {
         switch kind() {
         case .hash(let name, .id):
-            index += 1
+            advance()
             return .id(name)
 
         case .delim("."):
-            index += 1
+            advance()
             guard case .ident(let name) = kind() else { throw failure(.expectedName) }
-            index += 1
+            advance()
             return .class(name)
 
         case .delim("&"):
-            index += 1
+            advance()
             return .nesting
 
         case .leftBracket:
@@ -144,11 +144,11 @@ extension W3C.CSS.Selector.Reader {
         let namespace = namespace()
         switch kind() {
         case .ident(let name):
-            index += 1
+            advance()
             return .type(.init(name, namespace: namespace))
 
         case .delim("*"):
-            index += 1
+            advance()
             return namespace.map { .namespacedUniversal($0) } ?? .universal
 
         default:
@@ -158,21 +158,23 @@ extension W3C.CSS.Selector.Reader {
     }
 
     mutating func namespace() -> W3C.CSS.Selector.Namespace? {
-        func isSeparator(_ distance: Int) -> Bool {
-            kind(distance) == .delim("|") && kind(distance + 1) != .delim("|") && kind(distance + 1) != .delim("=")
+        func isSeparator(_ bar: W3C.CSS.Token.Kind?, before next: W3C.CSS.Token.Kind?) -> Bool {
+            bar == .delim("|") && next != .delim("|") && next != .delim("=")
         }
-        if isSeparator(0) {
-            index += 1
+        if isSeparator(kind(), before: kind(1)) {
+            advance()
             return .absent
         }
-        guard isSeparator(1) else { return nil }
+        guard isSeparator(kind(1), before: kind(2)) else { return nil }
         switch kind() {
         case .ident(let prefix):
-            index += 2
+            advance()
+            advance()
             return .prefix(prefix)
 
         case .delim("*"):
-            index += 2
+            advance()
+            advance()
             return .any
 
         default:
@@ -181,11 +183,11 @@ extension W3C.CSS.Selector.Reader {
     }
 
     mutating func attribute() throws(W3C.CSS.Selector.Error) -> W3C.CSS.AttributeSelector {
-        index += 1
+        advance()
         skipWhitespace()
         let namespace = namespace()
         guard case .ident(let name) = kind() else { throw failure(.invalidAttribute) }
-        index += 1
+        advance()
         skipWhitespace()
         if isAtEnd || take(.rightBracket) { return .init(attribute: name, namespace: namespace) }
 
@@ -199,7 +201,8 @@ extension W3C.CSS.Selector.Reader {
         case (.delim("*"), .delim("=")): match = .contains
         default: throw failure(.invalidAttribute)
         }
-        index += match == .equal ? 1 : 2
+        advance()
+        if match != .equal { advance() }
         skipWhitespace()
 
         let value: String
@@ -207,7 +210,7 @@ extension W3C.CSS.Selector.Reader {
         case .ident(let text), .string(let text): value = text
         default: throw failure(.invalidAttribute)
         }
-        index += 1
+        advance()
         skipWhitespace()
 
         var modifier: W3C.CSS.AttributeSelector.Modifier?
@@ -216,7 +219,7 @@ extension W3C.CSS.Selector.Reader {
                 throw failure(.invalidAttribute)
             }
             modifier = known
-            index += 1
+            advance()
             skipWhitespace()
         }
         guard isAtEnd || take(.rightBracket) else { throw failure(.invalidAttribute) }

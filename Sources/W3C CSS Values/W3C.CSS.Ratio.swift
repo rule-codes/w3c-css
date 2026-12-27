@@ -54,7 +54,6 @@ extension W3C.CSS.Ratio {
     }
 
     public init(width: UInt, height: UInt) {
-        precondition(width > 0 && height > 0, "A ratio has no zero side")
         self.init(unchecked: Double(width), height: Double(height))
     }
 
@@ -115,23 +114,14 @@ extension W3C.CSS.Ratio {
     public func simplified() -> W3C.CSS.Ratio {
         func gcd(_ a: Double, _ b: Double) -> Double {
             let epsilon = 1e-10
+            guard a - a.rounded(.down) < epsilon, b - b.rounded(.down) < epsilon else { return 1 }
 
-            let isWhole =
-                a.truncatingRemainder(dividingBy: 1) < epsilon
-                && b.truncatingRemainder(dividingBy: 1) < epsilon
-
-            if isWhole {
-                let intA = Int(a.rounded())
-                let intB = Int(b.rounded())
-
-                func gcdInt(_ a: Int, _ b: Int) -> Int {
-                    return b == 0 ? a : gcdInt(b, a % b)
-                }
-
-                return Double(gcdInt(intA, intB))
+            var divisor = a.rounded()
+            var rest = b.rounded()
+            while rest != 0 {
+                (divisor, rest) = (rest, divisor.truncatingRemainder(dividingBy: rest))
             }
-
-            return 1.0
+            return divisor
         }
 
         let divisor = gcd(width, height)

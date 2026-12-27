@@ -8,8 +8,6 @@ extension W3C.CSS {
 
         case color(W3C.CSS.Color)
 
-        case transparent
-
         case global(Global)
     }
 }
@@ -21,9 +19,6 @@ extension W3C.CSS.WebkitTapHighlightColor {
         switch self {
         case .color(let color):
             return color.description
-
-        case .transparent:
-            return "transparent"
 
         case .global(let global):
             return global.description

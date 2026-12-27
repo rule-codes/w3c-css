@@ -7,7 +7,7 @@ extension W3C.CSS {
         public var count: Int
 
         public init(_ count: some BinaryInteger) {
-            self.count = Int(count)
+            self.count = Int(clamping: count)
         }
 
         public init?(exactly value: Double) {

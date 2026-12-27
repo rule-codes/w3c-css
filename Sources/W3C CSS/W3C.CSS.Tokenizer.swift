@@ -4,7 +4,6 @@ extension W3C.CSS {
     public struct Tokenizer {
         private let text: String
         private var index: String.Index
-        private var offset = 0
 
         private init(_ text: some StringProtocol) {
             self.text = String(text)
@@ -20,13 +19,13 @@ extension W3C.CSS.Tokenizer {
         tokens.reserveCapacity(tokenizer.text.utf8.count)
         while true {
             tokenizer.skipComments()
-            let start = tokenizer.offset
+            let start = tokenizer.position
             guard let kind = tokenizer.token() else { return tokens }
             tokens.append(
                 W3C.CSS.Token(
                     kind,
-                    position: Text.Position(_unchecked: Ordinal(UInt(start))),
-                    end: Text.Position(_unchecked: Ordinal(UInt(tokenizer.offset)))
+                    position: start,
+                    end: tokenizer.position
                 )
             )
         }
@@ -34,20 +33,31 @@ extension W3C.CSS.Tokenizer {
 }
 
 extension W3C.CSS.Tokenizer {
-    private func peek(_ distance: Int = 0) -> Unicode.Scalar? {
+    private var position: Text.Position {
+        let offset = text.utf8.distance(from: text.startIndex, to: index)
+        return Text.Position(_unchecked: Ordinal(UInt(bitPattern: offset)))
+    }
+
+    private static func next(in text: String, after index: inout String.Index) -> Unicode.Scalar? {
+        guard index < text.endIndex else { return nil }
+        let scalar = text.unicodeScalars[index]
+        index = text.unicodeScalars.index(after: index)
+        return scalar
+    }
+
+    private func peek() -> Unicode.Scalar? {
+        index < text.endIndex ? text.unicodeScalars[index] : nil
+    }
+
+    private func peek(_ distance: UInt8) -> Unicode.Scalar? {
         var target = index
-        for _ in 0..<distance where target < text.endIndex {
-            text.unicodeScalars.formIndex(after: &target)
-        }
-        return target < text.endIndex ? text.unicodeScalars[target] : nil
+        for _ in 0..<distance { _ = Self.next(in: text, after: &target) }
+        return Self.next(in: text, after: &target)
     }
 
     @discardableResult
-    private mutating func advance() -> Unicode.Scalar {
-        let scalar = text.unicodeScalars[index]
-        text.unicodeScalars.formIndex(after: &index)
-        offset += UTF8.width(scalar)
-        return scalar
+    private mutating func advance() -> Unicode.Scalar? {
+        Self.next(in: text, after: &index)
     }
 
     private static func isNewline(_ scalar: Unicode.Scalar) -> Bool {
@@ -60,12 +70,12 @@ extension W3C.CSS.Tokenizer {
 
     private static func isDigit(_ scalar: Unicode.Scalar?) -> Bool {
         guard let scalar else { return false }
-        return ("0"..."9").contains(scalar)
+        return scalar >= "0" && scalar <= "9"
     }
 
     private static func isNameStart(_ scalar: Unicode.Scalar?) -> Bool {
         guard let scalar else { return false }
-        return ("a"..."z").contains(scalar) || ("A"..."Z").contains(scalar)
+        return scalar >= "a" && scalar <= "z" || scalar >= "A" && scalar <= "Z"
             || scalar == "_" || scalar == "\0" || scalar.value >= 0x80
     }
 
@@ -73,24 +83,28 @@ extension W3C.CSS.Tokenizer {
         isNameStart(scalar) || isDigit(scalar) || scalar == "-"
     }
 
-    private func isEscape(_ distance: Int = 0) -> Bool {
-        guard peek(distance) == "\\" else { return false }
-        guard let next = peek(distance + 1) else { return true }
-        return !Self.isNewline(next)
+    private static func isEscape(_ scalar: Unicode.Scalar?, before next: @autoclosure () -> Unicode.Scalar?) -> Bool {
+        guard scalar == "\\" else { return false }
+        guard let next = next() else { return true }
+        return !isNewline(next)
+    }
+
+    private func isEscape() -> Bool {
+        Self.isEscape(peek(), before: peek(1))
     }
 
     private func startsName() -> Bool {
         if peek() == "-" {
-            return Self.isNameStart(peek(1)) || peek(1) == "-" || isEscape(1)
+            return Self.isNameStart(peek(1)) || peek(1) == "-" || Self.isEscape(peek(1), before: peek(2))
         }
         return Self.isNameStart(peek()) || isEscape()
     }
 
     private func startsNumber() -> Bool {
-        var distance = 0
-        if peek() == "+" || peek() == "-" { distance = 1 }
-        if Self.isDigit(peek(distance)) { return true }
-        return peek(distance) == "." && Self.isDigit(peek(distance + 1))
+        let isSigned = peek() == "+" || peek() == "-"
+        let first = isSigned ? peek(1) : peek()
+        if Self.isDigit(first) { return true }
+        return first == "." && Self.isDigit(isSigned ? peek(2) : peek(1))
     }
 
     private mutating func skipComments() {
@@ -111,30 +125,29 @@ extension W3C.CSS.Tokenizer {
     }
 
     private mutating func escaped() -> Unicode.Scalar {
-        guard index < text.endIndex else { return "\u{FFFD}" }
-        guard text.unicodeScalars[index].properties.isASCIIHexDigit else {
-            let scalar = advance()
-            return scalar == "\0" ? "\u{FFFD}" : scalar
+        guard let first = peek() else { return "\u{FFFD}" }
+        guard first.properties.isASCIIHexDigit else {
+            advance()
+            return first == "\0" ? "\u{FFFD}" : first
         }
-        var value: UInt32 = 0
-        var digits = 0
-        while digits < 6, let next = peek(), next.properties.isASCIIHexDigit {
-            value = value * 16 + UInt32(Character(advance()).hexDigitValue ?? 0)
-            digits += 1
+        var digits = ""
+        while digits.utf8.count < 6, let next = peek(), next.properties.isASCIIHexDigit {
+            digits.unicodeScalars.append(next)
+            advance()
         }
         if let next = peek(), Self.isWhitespace(next) {
             if Self.isNewline(next) { skipNewline() } else { advance() }
         }
-        guard value != 0, let scalar = Unicode.Scalar(value) else { return "\u{FFFD}" }
+        guard let value = UInt32(digits, radix: 16), value != 0, let scalar = Unicode.Scalar(value) else { return "\u{FFFD}" }
         return scalar
     }
 
     private mutating func name() -> String {
         var result = String.UnicodeScalarView()
         while true {
-            if Self.isName(peek()) {
-                let scalar = advance()
-                result.append(scalar == "\0" ? "\u{FFFD}" : scalar)
+            if let next = peek(), Self.isName(next) {
+                advance()
+                result.append(next == "\0" ? "\u{FFFD}" : next)
             } else if isEscape() {
                 advance()
                 result.append(escaped())
@@ -144,25 +157,27 @@ extension W3C.CSS.Tokenizer {
         }
     }
 
+    private mutating func take(into representation: inout String.UnicodeScalarView) {
+        if let scalar = advance() { representation.append(scalar) }
+    }
+
     private mutating func digits(into representation: inout String.UnicodeScalarView) {
-        while Self.isDigit(peek()) {
-            representation.append(advance())
-        }
+        while Self.isDigit(peek()) { take(into: &representation) }
     }
 
     private mutating func numeric() -> W3C.CSS.Token.Kind {
         var representation = String.UnicodeScalarView()
-        if peek() == "+" || peek() == "-" { representation.append(advance()) }
+        if peek() == "+" || peek() == "-" { take(into: &representation) }
         digits(into: &representation)
         if peek() == ".", Self.isDigit(peek(1)) {
-            representation.append(advance())
+            take(into: &representation)
             digits(into: &representation)
         }
         if peek() == "e" || peek() == "E" {
             let signed = peek(1) == "+" || peek(1) == "-"
             if Self.isDigit(peek(signed ? 2 : 1)) {
-                representation.append(advance())
-                if signed { representation.append(advance()) }
+                take(into: &representation)
+                if signed { take(into: &representation) }
                 digits(into: &representation)
             }
         }
@@ -204,7 +219,11 @@ extension W3C.CSS.Tokenizer {
     }
 
     private func firstPastWhitespace() -> Unicode.Scalar? {
-        text.unicodeScalars[index...].first { !Self.isWhitespace($0) }
+        var target = index
+        while let scalar = Self.next(in: text, after: &target) {
+            if !Self.isWhitespace(scalar) { return scalar }
+        }
+        return nil
     }
 
     private mutating func url() -> W3C.CSS.Token.Kind {

@@ -43,11 +43,7 @@ extension W3C.CSS.Keyframes {
             return copy
         }
         for declaration in declarations {
-            if let existing = copy.keyframes[index].declarations.firstIndex(where: { $0.name == declaration.name }) {
-                copy.keyframes[index].declarations[existing] = declaration
-            } else {
-                copy.keyframes[index].declarations.append(declaration)
-            }
+            copy.keyframes[index].declarations.set(declaration)
         }
         return copy
     }

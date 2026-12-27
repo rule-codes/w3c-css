@@ -33,9 +33,11 @@ extension W3C.CSS.Supports.Condition: CustomStringConvertible {
     var inParens: String {
         switch self {
         case .declaration, .selector, .fontTech, .fontFormat: description
-        case .and(let conditions) where conditions.count == 1: conditions[0].inParens
-        case .or(let conditions) where conditions.count == 1: conditions[0].inParens
-        default: "(" + description + ")"
+
+        case .and(let conditions), .or(let conditions):
+            if let only = conditions.first, conditions.count == 1 { only.inParens } else { "(" + description + ")" }
+
+        case .not: "(" + description + ")"
         }
     }
 

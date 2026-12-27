@@ -71,9 +71,6 @@ extension W3C.CSS.WebkitTextStroke.StrokeColor {
         switch self {
         case .color(let color):
             return color.description
-
-        case .currentColor:
-            return "currentColor"
         }
     }
 }

@@ -8,8 +8,6 @@ extension W3C.CSS {
 
         case color(W3C.CSS.Color)
 
-        case currentColor
-
         case global(Global)
 
         public init(_ color: W3C.CSS.Color) {
@@ -25,9 +23,6 @@ extension W3C.CSS.WebkitTextStrokeColor {
         switch self {
         case .color(let color):
             return color.description
-
-        case .currentColor:
-            return "currentColor"
 
         case .global(let global):
             return global.description

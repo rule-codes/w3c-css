@@ -25,6 +25,10 @@ extension W3C.CSS.Selector.Specificity {
     public static let zero = Self()
 
     public static func + (lhs: Self, rhs: Self) -> Self {
-        Self(ids: lhs.ids + rhs.ids, classes: lhs.classes + rhs.classes, types: lhs.types + rhs.types)
+        Self(
+            ids: lhs.ids.add.saturating(rhs.ids),
+            classes: lhs.classes.add.saturating(rhs.classes),
+            types: lhs.types.add.saturating(rhs.types)
+        )
     }
 }

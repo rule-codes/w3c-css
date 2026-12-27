@@ -6,7 +6,7 @@ extension W3C.CSS {
         @usableFromInline let type: LineType
 
         public init(_ number: some BinaryInteger) {
-            self.type = .number(Int(number))
+            self.type = .number(Int(clamping: number))
         }
 
         public init(_ name: String) {
@@ -31,7 +31,7 @@ extension W3C.CSS.GridLine {
 
     public static func end(_ number: some BinaryInteger) -> W3C.CSS.GridLine {
 
-        let number = Int(number)
+        let number = Int(clamping: number)
         let value = number > 0 ? -number : number
         return W3C.CSS.GridLine(value)
     }

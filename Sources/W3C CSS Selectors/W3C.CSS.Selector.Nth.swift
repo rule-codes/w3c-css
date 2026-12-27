@@ -6,8 +6,8 @@ extension W3C.CSS.Selector {
         public var offset: Int
 
         public init(step: some BinaryInteger = Int(0), offset: some BinaryInteger) {
-            self.step = Int(step)
-            self.offset = Int(offset)
+            self.step = Int(clamping: step)
+            self.offset = Int(clamping: offset)
         }
     }
 }

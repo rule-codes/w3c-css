@@ -32,7 +32,8 @@ extension W3C.CSS.Media {
     public func and(_ other: W3C.CSS.Media?) -> W3C.CSS.Media {
         guard let other else { return self }
         var combined: [Query] = []
-        combined.reserveCapacity(queries.count * other.queries.count)
+        let (count, overflow) = queries.count.multipliedReportingOverflow(by: other.queries.count)
+        if !overflow { combined.reserveCapacity(count) }
         for query in queries {
             for second in other.queries { combined.append(query.and(second)) }
         }

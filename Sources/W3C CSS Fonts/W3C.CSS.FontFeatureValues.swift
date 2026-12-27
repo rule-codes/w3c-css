@@ -37,11 +37,7 @@ extension W3C.CSS.FontFeatureValues {
             return copy
         }
         for declaration in declarations {
-            if let existing = copy.blocks[index].declarations.firstIndex(where: { $0.name == declaration.name }) {
-                copy.blocks[index].declarations[existing] = declaration
-            } else {
-                copy.blocks[index].declarations.append(declaration)
-            }
+            copy.blocks[index].declarations.set(declaration)
         }
         return copy
     }

@@ -25,4 +25,21 @@ import W3C_CSS_Values
         #expect((variable + 1).description == "calc(var(--order) + 1)")
         #expect((-variable).description == "calc(-1 * var(--order))")
     }
+
+    @Test func `an integer past the supported range becomes the closest one in it`() {
+        #expect(W3C.CSS.Integer(UInt64.max) == .literal(.max))
+        #expect(W3C.CSS.Integer(Int128.min) == .literal(.min))
+    }
+
+    @Test func `arithmetic stops at the ends of the supported range`() {
+        let largest = W3C.CSS.Integer(Int.max)
+        let smallest = W3C.CSS.Integer(Int.min)
+        #expect(largest + 1 == largest)
+        #expect(smallest + -1 == smallest)
+        #expect(largest - -1 == largest)
+        #expect(smallest - 1 == smallest)
+        #expect(W3C.CSS.Integer.zero - smallest == largest)
+        #expect(-smallest == largest)
+        #expect(-largest == .literal(-Int.max))
+    }
 }

@@ -48,8 +48,8 @@ extension W3C.CSS.ScrollbarColor {
         trackB: some BinaryInteger
     ) -> Self {
         .colors(
-            thumb: .rgb(Int(thumbR), Int(thumbG), Int(thumbB)),
-            track: .rgb(Int(trackR), Int(trackG), Int(trackB))
+            thumb: .rgb(red: thumbR, green: thumbG, blue: thumbB),
+            track: .rgb(red: trackR, green: trackG, blue: trackB)
         )
     }
 }

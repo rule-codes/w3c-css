@@ -70,8 +70,7 @@ extension W3C.CSS.Position: CustomStringConvertible {
             return "\(value1) \(value2)"
 
         case .offsets(let keyword1, let offset1, let keyword2, let offset2):
-            let keywords = [keyword1, keyword2].map { keyword in keyword.rawValue }
-            return "\(keywords[0]) \(offset1) \(keywords[1]) \(offset2)"
+            return "\(Self.keywordValue(keyword1, offset1)) \(Self.keywordValue(keyword2, offset2))"
         }
     }
 }

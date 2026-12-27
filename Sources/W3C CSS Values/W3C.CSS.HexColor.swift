@@ -33,7 +33,8 @@ extension W3C.CSS.HexColor {
         append(UInt8(clamping: red), to: &text)
         append(UInt8(clamping: green), to: &text)
         append(UInt8(clamping: blue), to: &text)
-        append(UInt8((Swift.min(Swift.max(0.0, alpha), 1.0) * 255).rounded()), to: &text)
+        let level = (alpha * 255).rounded()
+        append(level >= 255 ? 255 : level > 0 ? UInt8(level) : 0, to: &text)
         return W3C.CSS.HexColor(text)
     }
 
