@@ -25,4 +25,8 @@ import W3C_CSS_Values
         await #expect(processExitsWith: .failure) { _ = W3C.CSS.Ratio(integerLiteral: -1) }
         await #expect(processExitsWith: .failure) { _ = W3C.CSS.Ratio(floatLiteral: -.leastNonzeroMagnitude) }
     }
+
+    @Test func `a side that is no whole number is left as it is`() throws {
+        #expect(try W3C.CSS.Ratio(1e-10, 4).simplified() == W3C.CSS.Ratio(1e-10, 4))
+    }
 }

@@ -38,4 +38,8 @@ import W3C_CSS_Variables
         #expect(W3C.CSS.FontVariantEastAsian([.ruby]) == .single(.ruby))
         #expect(W3C.CSS.FontVariantEastAsian([.jis78, .ruby]) == .combined([.jis78, .ruby]))
     }
+
+    @Test func `a calculated width is written as its calculation`() {
+        #expect(W3C.CSS.FontStretch.percentage(.substitution(.init("x"))).description == "var(--x)")
+    }
 }

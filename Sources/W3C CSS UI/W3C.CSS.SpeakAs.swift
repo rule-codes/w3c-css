@@ -46,10 +46,6 @@ extension W3C.CSS.SpeakAs.PunctuationMode {
 extension W3C.CSS.SpeakAs.Options {
 
     public var description: String {
-        if mode == .normal && !digits && punctuation == .auto {
-            return "normal"
-        }
-
         var components: [String] = []
 
         if mode != .normal {

@@ -114,4 +114,10 @@ import W3C_CSS
         #expect(Self.kinds("'\\41\nb'") == [.string("Ab")])
         #expect(Self.kinds("'\\41\r\nb'") == [.string("Ab")])
     }
+
+    @Test func `a url that ends early gives the token it has`() {
+        #expect(Self.kinds("url(") == [.url("")])
+        #expect(Self.kinds("url( ") == [.url("")])
+        #expect(Self.kinds("\\\0") == [.ident("\u{FFFD}")])
+    }
 }

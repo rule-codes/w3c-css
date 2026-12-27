@@ -44,7 +44,6 @@ extension W3C.CSS.HexColor {
     }
 
     public var isValid: Bool {
-        guard value.hasPrefix("#") else { return false }
         let hex = value.dropFirst()
 
         guard [3, 4, 6, 8].contains(hex.count) else { return false }

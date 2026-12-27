@@ -76,4 +76,9 @@ import W3C_CSS_Variables
     @Test func `an anchor size falls back`() {
         #expect(W3C.CSS.Anchor.Size(nil, .width, fallback: .px(4)).description == "anchor-size(width, 4px)")
     }
+
+    @Test func `a sum of percentages or of times takes no second calc`() {
+        let sum = W3C.CSS.Calculation.sum(.number(1), .number(2))
+        #expect(W3C.CSS.Calculation.minimum([.percentage(.calculation(sum)), .time(.calculation(sum))]).description == "min(1 + 2, 1 + 2)")
+    }
 }

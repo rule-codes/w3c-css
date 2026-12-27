@@ -13,4 +13,8 @@ import W3C_CSS
         #expect(buffer == text.utf8.map(Byte.init(bitPattern:)))
         #expect(substitution.description == text)
     }
+
+    @Test func `a global value may be a substitution`() {
+        #expect(String(W3C.CSS.Global.substitution(.init("x"))) == "var(--x)")
+    }
 }

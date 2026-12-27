@@ -9,6 +9,6 @@ extension W3C.CSS {
 
         case dark
 
-        case custom(W3C.CSSOM.String)
+        case custom(W3C.CSSOM.CustomIdent)
     }
 }
