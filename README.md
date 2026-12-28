@@ -1,5 +1,7 @@
 # w3c-css
 
+An independent implementation of W3C CSS. Not affiliated with, endorsed by or certified by the W3C.
+
 Use this package when you want to write CSS from Swift with typed values instead of strings: one type per CSS property, such as W3C.CSS.Display, W3C.CSS.FontFamily or W3C.CSS.Color.Property, built from value types such as W3C.CSS.Length, W3C.CSS.Percentage, W3C.CSS.Angle and W3C.CSS.Color.
 
 Class: standard.
@@ -11,7 +13,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `.package(url: "https://github.com/rule-codes/w3c-css", branch: "main")`
 - `.product(name: "W3C CSS", package: "w3c-css")`
 - `.product(name: "W3C CSS Values", package: "w3c-css")`
-- `.product(name: "W3C CSS IEC 61966", package: "w3c-css")`
+- `.product(name: "W3C CSS IEC 61966", package: "w3c-css")`, which needs `traits: ["IEC61966"]` on the `.package` line
 - `.product(name: "W3C CSS Color", package: "w3c-css")`
 - `.product(name: "W3C CSS Syntax", package: "w3c-css")`
 - `.product(name: "W3C CSS Cascade", package: "w3c-css")`
