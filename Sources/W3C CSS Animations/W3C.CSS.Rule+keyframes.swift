@@ -8,6 +8,6 @@ extension W3C.CSS.Rule {
     }
 
     public static func keyframe(_ selectors: [W3C.CSS.Keyframes.KeyframeSelector], _ declarations: [W3C.CSS.Declaration]) -> Self {
-        .qualified(.init(W3C.CSS.Serialization.joined(selectors, separator: ", ", { $0.rawValue }), declarations))
+        .qualified(.init(W3C.CSS.Serialization.joined(selectors, separator: ", ", { $0.description }), declarations))
     }
 }

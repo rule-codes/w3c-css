@@ -33,3 +33,7 @@ extension W3C.CSS.Keyframes.KeyframeSelector {
         }
     }
 }
+
+extension W3C.CSS.Keyframes.KeyframeSelector: CustomStringConvertible {
+    public var description: String { rawValue }
+}
