@@ -11,6 +11,6 @@ extension W3C.CSS.Import {
     }
 
     public func media(_ medias: [W3C.CSS.Media]) -> W3C.CSS.Import {
-        media(W3C.CSS.Media(medias.flatMap(\.queries)))
+        media(W3C.CSS.Media(medias.flatMap { $0.queries }))
     }
 }

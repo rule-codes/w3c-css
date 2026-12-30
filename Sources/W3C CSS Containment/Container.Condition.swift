@@ -60,8 +60,8 @@ extension W3C.CSS.Container.Condition: CustomStringConvertible {
         case .scrollState(let state): "scroll-state(\(state.description))"
         case .style(let declaration): "style(\(declaration.name.text): \(declaration.value))"
         case .not(let condition): "not " + condition.inParens
-        case .and(let conditions): W3C.CSS.Serialization.joined(conditions, separator: " and ", \.inParens)
-        case .or(let conditions): W3C.CSS.Serialization.joined(conditions, separator: " or ", \.inParens)
+        case .and(let conditions): W3C.CSS.Serialization.joined(conditions, separator: " and ", { $0.inParens })
+        case .or(let conditions): W3C.CSS.Serialization.joined(conditions, separator: " or ", { $0.inParens })
         }
     }
 

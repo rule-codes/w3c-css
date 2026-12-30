@@ -17,8 +17,8 @@ extension W3C.CSS.Media.Condition: CustomStringConvertible {
         case .feature(let name, nil): "(\(name))"
         case .feature(let name, let value?): "(\(name): \(value))"
         case .not(let condition): "not " + condition.inParens
-        case .and(let conditions): W3C.CSS.Serialization.joined(conditions, separator: " and ", \.inParens)
-        case .or(let conditions): W3C.CSS.Serialization.joined(conditions, separator: " or ", \.inParens)
+        case .and(let conditions): W3C.CSS.Serialization.joined(conditions, separator: " and ", { $0.inParens })
+        case .or(let conditions): W3C.CSS.Serialization.joined(conditions, separator: " or ", { $0.inParens })
         }
     }
 

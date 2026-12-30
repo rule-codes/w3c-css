@@ -25,8 +25,8 @@ extension W3C.CSS.Supports.Condition: CustomStringConvertible {
         case .fontTech(let fontTechnology): "font-tech(\(fontTechnology.rawValue))"
         case .fontFormat(let fontFormat): "font-format(\(fontFormat.rawValue))"
         case .not(let condition): "not " + condition.inParens
-        case .and(let conditions): W3C.CSS.Serialization.joined(conditions, separator: " and ", \.inParens)
-        case .or(let conditions): W3C.CSS.Serialization.joined(conditions, separator: " or ", \.inParens)
+        case .and(let conditions): W3C.CSS.Serialization.joined(conditions, separator: " and ", { $0.inParens })
+        case .or(let conditions): W3C.CSS.Serialization.joined(conditions, separator: " or ", { $0.inParens })
         }
     }
 

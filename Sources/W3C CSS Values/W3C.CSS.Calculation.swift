@@ -89,8 +89,8 @@ extension W3C.CSS.Calculation {
         case .difference(let left, let right): "\(left.argument) - \(right.term)"
         case .product(let left, let right): "\(left.term) * \(right.term)"
         case .quotient(let left, let right): "\(left.term) / \(right.term)"
-        case .minimum(let values): "min(\(W3C.CSS.Serialization.joined(values, separator: ", ", \.argument)))"
-        case .maximum(let values): "max(\(W3C.CSS.Serialization.joined(values, separator: ", ", \.argument)))"
+        case .minimum(let values): "min(\(W3C.CSS.Serialization.joined(values, separator: ", ", { $0.argument })))"
+        case .maximum(let values): "max(\(W3C.CSS.Serialization.joined(values, separator: ", ", { $0.argument })))"
 
         case .clamp(let minimum, let preferred, let maximum):
             "clamp(\(minimum.argument), \(preferred.argument), \(maximum.argument))"
