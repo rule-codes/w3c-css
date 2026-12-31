@@ -67,7 +67,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
-        .package(url: "https://github.com/rule-codes/w3c", branch: "main"),
+        .package(url: "https://github.com/rule-codes/w3c-publications", branch: "main"),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/ordinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/w3c-compositing", branch: "main"),
@@ -97,7 +97,7 @@ let package = Package(
         .target(
             name: "W3C CSS",
             dependencies: [
-                .product(name: "W3C", package: "w3c"),
+                .product(name: "W3C", package: "w3c-publications"),
                 .product(name: "W3C Compositing", package: "w3c-compositing"),
                 .product(name: "W3C CSSOM", package: "w3c-cssom"),
                 .product(name: "ASCII", package: "ascii"),
@@ -114,7 +114,7 @@ let package = Package(
         .target(
             name: "W3C CSS Values",
             dependencies: [
-                .product(name: "W3C", package: "w3c"), .product(name: "Formatter", package: "formatter"), .product(name: "ASCII", package: "ascii"),
+                .product(name: "W3C", package: "w3c-publications"), .product(name: "Formatter", package: "formatter"), .product(name: "ASCII", package: "ascii"),
                 .target(name: "W3C CSS"),
                 .target(name: "W3C CSS Variables"),
             ]
@@ -123,7 +123,7 @@ let package = Package(
         .target(
             name: "W3C CSS IEC 61966",
             dependencies: [
-                .product(name: "W3C", package: "w3c", condition: .when(traits: ["IEC61966"])),
+                .product(name: "W3C", package: "w3c-publications", condition: .when(traits: ["IEC61966"])),
                 .target(name: "W3C CSS"),
                 .target(name: "W3C CSS Values"),
                 .product(name: "IEC", package: "iec-publications", condition: .when(traits: ["IEC61966"])),
@@ -150,7 +150,7 @@ let package = Package(
         .target(
             name: "W3C CSS Selectors",
             dependencies: [
-                .product(name: "W3C", package: "w3c"), .product(name: "Text", package: "text"), .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "W3C", package: "w3c-publications"), .product(name: "Text", package: "text"), .product(name: "Cardinal", package: "cardinal"),
                 .target(name: "W3C CSS"),
             ]
         ),
@@ -162,7 +162,7 @@ let package = Package(
 
         .target(
             name: "W3C CSS Display",
-            dependencies: [.product(name: "W3C", package: "w3c"), .target(name: "W3C CSS"), .target(name: "W3C CSS Values")]
+            dependencies: [.product(name: "W3C", package: "w3c-publications"), .target(name: "W3C CSS"), .target(name: "W3C CSS Values")]
         ),
 
         .target(
@@ -177,7 +177,7 @@ let package = Package(
 
         .target(
             name: "W3C CSS Positioning",
-            dependencies: [.product(name: "W3C", package: "w3c"), .target(name: "W3C CSS"), .target(name: "W3C CSS Values"), .target(name: "W3C CSS Syntax")]
+            dependencies: [.product(name: "W3C", package: "w3c-publications"), .target(name: "W3C CSS"), .target(name: "W3C CSS Values"), .target(name: "W3C CSS Syntax")]
         ),
 
         .target(
@@ -199,14 +199,15 @@ let package = Package(
         .target(
             name: "W3C CSS Text",
             dependencies: [
-                .product(name: "W3C", package: "w3c"), .product(name: "Cardinal", package: "cardinal"), .target(name: "W3C CSS"), .target(name: "W3C CSS Values"), .target(name: "W3C CSS Color"),
+                .product(name: "W3C", package: "w3c-publications"), .product(name: "Cardinal", package: "cardinal"), .target(name: "W3C CSS"), .target(name: "W3C CSS Values"),
+                .target(name: "W3C CSS Color"),
             ]
         ),
 
         .target(
             name: "W3C CSS Fonts",
             dependencies: [
-                .product(name: "W3C", package: "w3c"), .product(name: "Ordinal", package: "ordinal"),
+                .product(name: "W3C", package: "w3c-publications"), .product(name: "Ordinal", package: "ordinal"),
                 .target(name: "W3C CSS Variables"),
                 .target(name: "W3C CSS"),
                 .target(name: "W3C CSS Values"),
@@ -235,7 +236,9 @@ let package = Package(
 
         .target(
             name: "W3C CSS Images",
-            dependencies: [.target(name: "W3C CSS Variables"), .product(name: "W3C", package: "w3c"), .target(name: "W3C CSS"), .target(name: "W3C CSS Values"), .target(name: "W3C CSS Color")]
+            dependencies: [
+                .target(name: "W3C CSS Variables"), .product(name: "W3C", package: "w3c-publications"), .target(name: "W3C CSS"), .target(name: "W3C CSS Values"), .target(name: "W3C CSS Color"),
+            ]
         ),
 
         .target(
@@ -292,7 +295,7 @@ let package = Package(
 
         .target(
             name: "W3C CSS Media Queries",
-            dependencies: [.product(name: "W3C", package: "w3c"), .target(name: "W3C CSS"), .target(name: "W3C CSS Values"), .target(name: "W3C CSS Syntax")]
+            dependencies: [.product(name: "W3C", package: "w3c-publications"), .target(name: "W3C CSS"), .target(name: "W3C CSS Values"), .target(name: "W3C CSS Syntax")]
         ),
 
         .target(
@@ -302,12 +305,12 @@ let package = Package(
 
         .target(
             name: "W3C CSS Pseudo Elements",
-            dependencies: [.product(name: "W3C", package: "w3c"), .target(name: "W3C CSS"), .target(name: "W3C CSS Selectors")]
+            dependencies: [.product(name: "W3C", package: "w3c-publications"), .target(name: "W3C CSS"), .target(name: "W3C CSS Selectors")]
         ),
 
         .target(
             name: "W3C CSS Pseudo Classes",
-            dependencies: [.product(name: "W3C", package: "w3c"), .target(name: "W3C CSS"), .target(name: "W3C CSS Selectors")]
+            dependencies: [.product(name: "W3C", package: "w3c-publications"), .target(name: "W3C CSS"), .target(name: "W3C CSS Selectors")]
         ),
 
         .target(
@@ -327,7 +330,7 @@ let package = Package(
 
         .target(
             name: "W3C CSS Alignment",
-            dependencies: [.product(name: "W3C", package: "w3c"), .target(name: "W3C CSS"), .target(name: "W3C CSS Values")]
+            dependencies: [.product(name: "W3C", package: "w3c-publications"), .target(name: "W3C CSS"), .target(name: "W3C CSS Values")]
         ),
 
         .target(
@@ -362,7 +365,7 @@ let package = Package(
         .testTarget(
             name: "W3C CSS Alignment Tests",
             dependencies: [
-                .target(name: "W3C CSS Values"), .product(name: "W3C", package: "w3c"),
+                .target(name: "W3C CSS Values"), .product(name: "W3C", package: "w3c-publications"),
                 .target(name: "W3C CSS Alignment"),
                 .target(name: "W3C CSS"),
             ]
@@ -380,7 +383,7 @@ let package = Package(
             name: "W3C CSS Backgrounds Tests",
             dependencies: [
                 .target(name: "W3C CSS Color"), .target(name: "W3C CSS Images"),
-                .target(name: "W3C CSS Variables"), .target(name: "W3C CSS"), .product(name: "W3C", package: "w3c"),
+                .target(name: "W3C CSS Variables"), .target(name: "W3C CSS"), .product(name: "W3C", package: "w3c-publications"),
                 .target(name: "W3C CSS Backgrounds"),
                 .target(name: "W3C CSS Values"),
             ]
@@ -388,7 +391,7 @@ let package = Package(
         .testTarget(
             name: "W3C CSS Box Model Tests",
             dependencies: [
-                .target(name: "W3C CSS Values"), .product(name: "W3C", package: "w3c"),
+                .target(name: "W3C CSS Values"), .product(name: "W3C", package: "w3c-publications"),
                 .target(name: "W3C CSS Box Model"),
                 .target(name: "W3C CSS"),
             ]
@@ -422,7 +425,7 @@ let package = Package(
             name: "W3C CSS Color Tests",
             dependencies: [
                 .target(name: "W3C CSS Syntax"),
-                .target(name: "W3C CSS"), .product(name: "W3C", package: "w3c"),
+                .target(name: "W3C CSS"), .product(name: "W3C", package: "w3c-publications"),
                 .target(name: "W3C CSS Color"),
                 .target(name: "W3C CSS Values"), .target(name: "W3C CSS Variables"),
             ]
@@ -453,7 +456,7 @@ let package = Package(
         .testTarget(
             name: "W3C CSS Display Tests",
             dependencies: [
-                .product(name: "W3C", package: "w3c"),
+                .product(name: "W3C", package: "w3c-publications"),
                 .target(name: "W3C CSS Display"),
                 .target(name: "W3C CSS"),
             ]
@@ -461,7 +464,7 @@ let package = Package(
         .testTarget(
             name: "W3C CSS Easing Tests",
             dependencies: [
-                .target(name: "W3C CSS"), .product(name: "W3C", package: "w3c"),
+                .target(name: "W3C CSS"), .product(name: "W3C", package: "w3c-publications"),
                 .target(name: "W3C CSS Easing"),
                 .target(name: "W3C CSS Values"),
             ]
@@ -469,7 +472,7 @@ let package = Package(
         .testTarget(
             name: "W3C CSS Filters Tests",
             dependencies: [
-                .target(name: "W3C CSS"), .product(name: "W3C", package: "w3c"),
+                .target(name: "W3C CSS"), .product(name: "W3C", package: "w3c-publications"),
                 .target(name: "W3C CSS Filters"),
                 .target(name: "W3C CSS Values"),
             ]
@@ -477,7 +480,7 @@ let package = Package(
         .testTarget(
             name: "W3C CSS Flexbox Tests",
             dependencies: [
-                .product(name: "W3C", package: "w3c"), .target(name: "W3C CSS Values"),
+                .product(name: "W3C", package: "w3c-publications"), .target(name: "W3C CSS Values"),
                 .target(name: "W3C CSS Flexbox"),
                 .target(name: "W3C CSS"),
             ]
@@ -486,7 +489,7 @@ let package = Package(
             name: "W3C CSS Fonts Tests",
             dependencies: [
                 .target(name: "W3C CSS Color"), .target(name: "W3C CSS Text"), .target(name: "W3C CSS Values"), .target(name: "W3C CSS Variables"),
-                .target(name: "W3C CSS Syntax"), .product(name: "W3C", package: "w3c"), .product(name: "Ordinal", package: "ordinal"),
+                .target(name: "W3C CSS Syntax"), .product(name: "W3C", package: "w3c-publications"), .product(name: "Ordinal", package: "ordinal"),
                 .target(name: "W3C CSS Fonts"),
                 .target(name: "W3C CSS"),
             ]
@@ -502,7 +505,7 @@ let package = Package(
         .testTarget(
             name: "W3C CSS Images Tests",
             dependencies: [
-                .target(name: "W3C CSS Variables"), .product(name: "W3C", package: "w3c"),
+                .target(name: "W3C CSS Variables"), .product(name: "W3C", package: "w3c-publications"),
                 .target(name: "W3C CSS Images"),
                 .target(name: "W3C CSS Color"),
                 .target(name: "W3C CSS Values"),
@@ -528,7 +531,7 @@ let package = Package(
         .testTarget(
             name: "W3C CSS Masking Tests",
             dependencies: [
-                .target(name: "W3C CSS Variables"), .target(name: "W3C CSS Images"), .target(name: "W3C CSS"), .product(name: "W3C", package: "w3c"),
+                .target(name: "W3C CSS Variables"), .target(name: "W3C CSS Images"), .target(name: "W3C CSS"), .product(name: "W3C", package: "w3c-publications"),
                 .target(name: "W3C CSS Masking"),
                 .target(name: "W3C CSS Values"),
             ]
@@ -537,7 +540,7 @@ let package = Package(
             name: "W3C CSS Media Queries Tests",
             dependencies: [
                 .target(name: "W3C CSS Syntax"),
-                .target(name: "W3C CSS"), .product(name: "W3C", package: "w3c"),
+                .target(name: "W3C CSS"), .product(name: "W3C", package: "w3c-publications"),
                 .target(name: "W3C CSS Media Queries"),
                 .target(name: "W3C CSS Values"),
             ]
@@ -562,7 +565,7 @@ let package = Package(
         .testTarget(
             name: "W3C CSS Positioning Tests",
             dependencies: [
-                .target(name: "W3C CSS Values"), .product(name: "W3C", package: "w3c"), .target(name: "W3C CSS Syntax"),
+                .target(name: "W3C CSS Values"), .product(name: "W3C", package: "w3c-publications"), .target(name: "W3C CSS Syntax"),
                 .target(name: "W3C CSS Positioning"),
                 .target(name: "W3C CSS"),
             ]
@@ -571,7 +574,7 @@ let package = Package(
             name: "W3C CSS Pseudo Classes Tests",
             dependencies: [
                 .target(name: "W3C CSS Selectors"),
-                .product(name: "W3C", package: "w3c"),
+                .product(name: "W3C", package: "w3c-publications"),
                 .target(name: "W3C CSS Pseudo Classes"),
                 .target(name: "W3C CSS"),
             ]
@@ -579,7 +582,7 @@ let package = Package(
         .testTarget(
             name: "W3C CSS Pseudo Elements Tests",
             dependencies: [
-                .target(name: "W3C CSS Selectors"), .product(name: "W3C", package: "w3c"),
+                .target(name: "W3C CSS Selectors"), .product(name: "W3C", package: "w3c-publications"),
                 .target(name: "W3C CSS Pseudo Elements"),
                 .target(name: "W3C CSS"),
             ]
@@ -595,7 +598,7 @@ let package = Package(
         .testTarget(
             name: "W3C CSS Selectors Tests",
             dependencies: [
-                .product(name: "W3C", package: "w3c"), .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "W3C", package: "w3c-publications"), .product(name: "Cardinal", package: "cardinal"),
                 .target(name: "W3C CSS Selectors"),
                 .target(name: "W3C CSS"),
             ]
@@ -619,7 +622,7 @@ let package = Package(
             name: "W3C CSS Text Tests",
             dependencies: [
                 .target(name: "W3C CSS Values"),
-                .product(name: "W3C", package: "w3c"),
+                .product(name: "W3C", package: "w3c-publications"),
                 .target(name: "W3C CSS Text"),
                 .target(name: "W3C CSS"),
             ]
@@ -635,7 +638,7 @@ let package = Package(
         .testTarget(
             name: "W3C CSS Transforms Tests",
             dependencies: [
-                .target(name: "W3C CSS"), .product(name: "W3C", package: "w3c"),
+                .target(name: "W3C CSS"), .product(name: "W3C", package: "w3c-publications"),
                 .target(name: "W3C CSS Transforms"),
                 .target(name: "W3C CSS Values"),
             ]
@@ -662,7 +665,8 @@ let package = Package(
         .testTarget(
             name: "W3C CSS UI Tests",
             dependencies: [
-                .target(name: "W3C CSS Values"), .product(name: "W3C", package: "w3c"), .target(name: "W3C CSS Backgrounds"), .target(name: "W3C CSS Color"), .target(name: "W3C CSS Images"),
+                .target(name: "W3C CSS Values"), .product(name: "W3C", package: "w3c-publications"), .target(name: "W3C CSS Backgrounds"), .target(name: "W3C CSS Color"),
+                .target(name: "W3C CSS Images"),
                 .target(name: "W3C CSS Syntax"),
                 .target(name: "W3C CSS UI"),
                 .target(name: "W3C CSS"),
@@ -671,7 +675,7 @@ let package = Package(
         .testTarget(
             name: "W3C CSS Values Tests",
             dependencies: [
-                .target(name: "W3C CSS Variables"), .product(name: "W3C CSSOM", package: "w3c-cssom"), .product(name: "W3C", package: "w3c"),
+                .target(name: "W3C CSS Variables"), .product(name: "W3C CSSOM", package: "w3c-cssom"), .product(name: "W3C", package: "w3c-publications"),
                 .target(name: "W3C CSS Values"),
                 .target(name: "W3C CSS"),
             ]
