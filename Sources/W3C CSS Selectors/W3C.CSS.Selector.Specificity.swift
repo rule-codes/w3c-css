@@ -2,7 +2,7 @@ public import Cardinal
 public import W3C_CSS
 
 extension W3C.CSS.Selector {
-    @frozen public struct Specificity: Sendable, Hashable {
+    @frozen public struct Specificity: Hashable {
         public var ids: Cardinal
         public var classes: Cardinal
         public var types: Cardinal

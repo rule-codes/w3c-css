@@ -2,7 +2,7 @@ public import W3C_CSS
 
 extension W3C.CSS {
     // UNFROZEN: the values of a CSS property; later CSS levels add values
-    public enum OverflowWrap: Property, Sendable, Hashable, CustomStringConvertible {
+    public enum OverflowWrap: Property, Hashable, CustomStringConvertible {
 
         case normal
 

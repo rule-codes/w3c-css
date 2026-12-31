@@ -3,7 +3,7 @@ import W3C_CSS_Syntax
 public import W3C_CSS_Values
 
 extension W3C.CSS.Container {
-    @frozen public enum SizeComparison: Sendable, Hashable {
+    @frozen public enum SizeComparison: Hashable {
         case equalTo(W3C.CSS.LengthPercentage)
         case greaterThan(W3C.CSS.LengthPercentage)
         case lessThan(W3C.CSS.LengthPercentage)

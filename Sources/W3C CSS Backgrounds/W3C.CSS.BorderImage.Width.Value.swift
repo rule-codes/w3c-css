@@ -3,7 +3,7 @@ public import W3C_CSS_Values
 
 extension W3C.CSS.BorderImage.Width {
     @frozen
-    public enum Value: Sendable, Hashable, CustomStringConvertible,
+    public enum Value: Hashable, CustomStringConvertible,
         W3C.CSS.LengthPercentageConvertible
     {
 

@@ -2,7 +2,7 @@ public import W3C_CSS
 
 extension W3C.CSS {
 
-    @frozen public struct Pixels: Sendable, Hashable, Comparable {
+    @frozen public struct Pixels: Hashable, Comparable {
 
         public var count: Int
 

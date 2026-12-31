@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS {
-    @frozen public struct Variable<Value>: Sendable, Hashable {
+    @frozen public struct Variable<Value>: Hashable {
         public let name: W3C.CSSOM.DashedIdent
 
         public init(_ name: W3C.CSSOM.DashedIdent) {

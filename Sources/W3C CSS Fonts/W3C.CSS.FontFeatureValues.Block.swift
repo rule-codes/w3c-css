@@ -2,7 +2,7 @@ public import W3C_CSS
 import W3C_CSS_Syntax
 
 extension W3C.CSS.FontFeatureValues {
-    @frozen public struct Block: Sendable, Hashable {
+    @frozen public struct Block: Hashable {
         public var name: String
         public var declarations: [W3C.CSS.Declaration]
 

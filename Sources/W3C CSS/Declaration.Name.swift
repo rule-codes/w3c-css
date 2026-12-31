@@ -1,5 +1,5 @@
 extension W3C.CSS.Declaration {
-    @frozen public struct Name: Sendable, Hashable {
+    @frozen public struct Name: Hashable {
         public let text: String
 
         public init<Named: W3C.CSS.Property>(_ property: Named.Type) {

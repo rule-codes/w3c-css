@@ -1,5 +1,5 @@
 extension W3C.CSS.Quotes {
-    @frozen public struct Pair: Sendable, Hashable {
+    @frozen public struct Pair: Hashable {
         let first: String
         let second: String
 

@@ -2,7 +2,7 @@ public import Cardinal
 public import W3C_CSS
 
 extension W3C.CSS {
-    @frozen public struct GridLine: Sendable, Hashable, CustomStringConvertible {
+    @frozen public struct GridLine: Hashable, CustomStringConvertible {
         @usableFromInline let type: LineType
 
         public init(_ number: some BinaryInteger) {

@@ -3,7 +3,7 @@ public import W3C_CSS
 
 extension W3C.CSS {
     @frozen
-    public enum AnglePercentage: Sendable, Hashable, ExpressibleByIntegerLiteral,
+    public enum AnglePercentage: Hashable, ExpressibleByIntegerLiteral,
         ExpressibleByFloatLiteral, PercentageConvertible, AngleConvertible
     {
 

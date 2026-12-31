@@ -2,7 +2,7 @@ public import Text
 public import W3C_CSS
 
 extension W3C.CSS.Selector {
-    @frozen public struct Error: Swift.Error, Sendable, Hashable {
+    @frozen public struct Error: Swift.Error, Hashable {
         public var reason: Reason
         public var position: Text.Position
 

@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS.Selector {
-    @frozen public enum Namespace: Sendable, Hashable {
+    @frozen public enum Namespace: Hashable {
         case any
         case absent
         case prefix(String)

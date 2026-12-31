@@ -2,7 +2,7 @@ public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS.BorderImage {
-    @frozen public struct Width: Sendable, Hashable {
+    @frozen public struct Width: Hashable {
 
         public let top: Value
 

@@ -4,7 +4,7 @@ import W3C_CSS_Positioning
 import W3C_CSS_Values
 
 extension W3C.CSS.Mask.Position {
-    @frozen public enum Horizontal: String, Sendable {
+    @frozen public enum Horizontal: String {
         case left
         case center
         case right

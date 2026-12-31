@@ -1,5 +1,5 @@
 extension W3C.CSS {
-    @frozen public struct Substitution: Sendable, Hashable {
+    @frozen public struct Substitution: Hashable {
         public let name: W3C.CSSOM.DashedIdent
 
         public let fallback: String?

@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS.Rule {
-    @frozen public struct Qualified: Sendable, Hashable {
+    @frozen public struct Qualified: Hashable {
         public var prelude: String
         public var declarations: [W3C.CSS.Declaration]
 

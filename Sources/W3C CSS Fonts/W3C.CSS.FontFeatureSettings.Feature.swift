@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS.FontFeatureSettings {
-    @frozen public struct Feature: Sendable, Hashable {
+    @frozen public struct Feature: Hashable {
         public let tag: String
         public let value: W3C.CSS.FeatureValue?
 

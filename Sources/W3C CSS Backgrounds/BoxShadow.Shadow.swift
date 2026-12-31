@@ -5,7 +5,7 @@ public import W3C_CSS_Values
 
 extension W3C.CSS.BoxShadow {
     @Memberwise
-    @frozen public struct Shadow: Sendable, Hashable, CustomStringConvertible {
+    @frozen public struct Shadow: Hashable, CustomStringConvertible {
 
         public let offsetX: W3C.CSS.Length
 

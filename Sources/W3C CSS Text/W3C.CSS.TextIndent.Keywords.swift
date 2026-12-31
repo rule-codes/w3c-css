@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS.TextIndent {
-    @frozen public struct Keywords: OptionSet, Sendable, Hashable {
+    @frozen public struct Keywords: OptionSet, Hashable {
         public let rawValue: UInt8
 
         public init(rawValue: UInt8) {

@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS.MaskBorderSlice {
-    @frozen public enum Middle: Sendable, Hashable {
+    @frozen public enum Middle: Hashable {
 
         case discarded
 

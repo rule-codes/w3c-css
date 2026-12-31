@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS.Selector.Pseudo {
-    @frozen public struct Element: Sendable, Hashable {
+    @frozen public struct Element: Hashable {
         public var name: String
         public var argument: String?
 

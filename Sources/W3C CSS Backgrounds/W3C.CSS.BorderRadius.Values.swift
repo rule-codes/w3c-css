@@ -2,7 +2,7 @@ public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS.BorderRadius {
-    @frozen public struct Values: Sendable, Hashable, CustomStringConvertible {
+    @frozen public struct Values: Hashable, CustomStringConvertible {
 
         public let horizontal: [W3C.CSS.LengthPercentage]
 

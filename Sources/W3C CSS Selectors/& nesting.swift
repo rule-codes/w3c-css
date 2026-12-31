@@ -2,7 +2,7 @@ public import W3C
 public import W3C_CSS
 
 extension W3C.CSS {
-    @frozen public struct NestingSelector: Sendable, Hashable {
+    @frozen public struct NestingSelector: Hashable {
 
         public init() {}
 

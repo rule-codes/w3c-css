@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS {
-    @frozen public struct TypeSelector: Sendable, Hashable {
+    @frozen public struct TypeSelector: Hashable {
 
         public let element: W3C.CSSOM.Ident
 

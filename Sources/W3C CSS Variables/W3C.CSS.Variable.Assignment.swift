@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS.Variable {
-    @frozen public struct Assignment: Sendable, Hashable {
+    @frozen public struct Assignment: Hashable {
 
         public let variable: W3C.CSS.Variable<Value>
 

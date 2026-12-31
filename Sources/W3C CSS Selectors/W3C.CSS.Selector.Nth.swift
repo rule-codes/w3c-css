@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS.Selector {
-    @frozen public struct Nth: Sendable, Hashable {
+    @frozen public struct Nth: Hashable {
         public var step: Int
         public var offset: Int
 

@@ -2,7 +2,7 @@ import Formatter
 public import W3C_CSS
 
 extension W3C.CSS {
-    @frozen public enum Angle: Sendable, Hashable, ExpressibleByIntegerLiteral, ExpressibleByFloatLiteral {
+    @frozen public enum Angle: Hashable, ExpressibleByIntegerLiteral, ExpressibleByFloatLiteral {
 
         case deg(Double)
 

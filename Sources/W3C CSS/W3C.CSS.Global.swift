@@ -1,6 +1,6 @@
 extension W3C.CSS {
     // UNFROZEN: a list of CSS keywords or forms; later CSS levels add to it
-    public enum Global: Sendable, Hashable {
+    public enum Global: Hashable {
 
         case inherit
 

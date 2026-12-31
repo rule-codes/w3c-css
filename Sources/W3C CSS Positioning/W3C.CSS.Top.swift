@@ -3,7 +3,7 @@ public import W3C_CSS_Values
 
 extension W3C.CSS {
     // UNFROZEN: the values of a CSS property; later CSS levels add values
-    public enum Top: Sendable, Hashable, LengthPercentageConvertible, Property {
+    public enum Top: Hashable, LengthPercentageConvertible, Property {
         case lengthPercentage(LengthPercentage)
 
         case auto

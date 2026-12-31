@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS {
-    @frozen public struct ColorInterpolationMethod: Sendable, Hashable, CustomStringConvertible {
+    @frozen public struct ColorInterpolationMethod: Hashable, CustomStringConvertible {
 
         private let colorSpace: String
         private let hueMethod: String?

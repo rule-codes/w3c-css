@@ -2,7 +2,7 @@ public import W3C
 public import W3C_CSS
 
 extension W3C.CSS {
-    @frozen public enum NamedColor: String, Sendable, Hashable, CaseIterable {
+    @frozen public enum NamedColor: String, Hashable, CaseIterable {
 
         case black, silver, gray, white, maroon, red, purple, fuchsia
         case green, lime, olive, yellow, navy, blue, teal, aqua

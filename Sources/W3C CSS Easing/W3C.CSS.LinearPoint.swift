@@ -2,7 +2,7 @@ public import W3C_CSS
 public import W3C_CSS_Values
 
 extension W3C.CSS {
-    @frozen public struct LinearPoint: Sendable, Hashable {
+    @frozen public struct LinearPoint: Hashable {
 
         public let value: Double
 

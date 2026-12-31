@@ -3,7 +3,7 @@ import W3C_CSS_Syntax
 import W3C_CSS_Values
 
 extension W3C.CSS.Container {
-    @frozen public enum SizeFeature: String, Sendable, Hashable {
+    @frozen public enum SizeFeature: String, Hashable {
         case width
         case height
         case inlineSize = "inline-size"

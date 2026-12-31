@@ -2,7 +2,7 @@ import Formatter
 public import W3C_CSS
 
 extension W3C.CSS {
-    @frozen public enum Flex: Sendable, Hashable {
+    @frozen public enum Flex: Hashable {
 
         case fr(Double)
 

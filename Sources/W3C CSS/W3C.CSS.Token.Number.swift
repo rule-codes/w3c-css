@@ -1,5 +1,5 @@
 extension W3C.CSS.Token {
-    @frozen public struct Number: Sendable, Hashable {
+    @frozen public struct Number: Hashable {
         public var representation: String
 
         public init(_ representation: String) {

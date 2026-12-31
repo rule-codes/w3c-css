@@ -1,7 +1,7 @@
 public import W3C_CSS
 
 extension W3C.CSS {
-    @frozen public enum FeatureValue: Sendable, Hashable, CustomStringConvertible {
+    @frozen public enum FeatureValue: Hashable, CustomStringConvertible {
 
         case integer(Int)
 
