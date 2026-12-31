@@ -77,7 +77,7 @@ let package = Package(
             branch: "main",
             traits: ["Number", "Conversions", "Tagged"]
         ),
-        .package(url: "https://github.com/rule-codes/iec", branch: "main"),
+        .package(url: "https://github.com/rule-codes/iec-publications", branch: "main"),
         .package(url: "https://github.com/rule-codes/iec-61966", branch: "main"),
         .package(url: "https://github.com/rule-codes/iec-61966-2-1", branch: "main"),
         .package(
@@ -126,7 +126,7 @@ let package = Package(
                 .product(name: "W3C", package: "w3c", condition: .when(traits: ["IEC61966"])),
                 .target(name: "W3C CSS"),
                 .target(name: "W3C CSS Values"),
-                .product(name: "IEC", package: "iec", condition: .when(traits: ["IEC61966"])),
+                .product(name: "IEC", package: "iec-publications", condition: .when(traits: ["IEC61966"])),
                 .product(name: "IEC 61966", package: "iec-61966", condition: .when(traits: ["IEC61966"])),
                 .product(name: "IEC 61966-2-1", package: "iec-61966-2-1", condition: .when(traits: ["IEC61966"])),
             ]
@@ -406,7 +406,7 @@ let package = Package(
             dependencies: [
                 .target(name: "W3C CSS"), .target(name: "W3C CSS Values"),
                 .target(name: "W3C CSS IEC 61966"),
-                .product(name: "IEC", package: "iec", condition: .when(traits: ["IEC61966"])),
+                .product(name: "IEC", package: "iec-publications", condition: .when(traits: ["IEC61966"])),
                 .product(name: "IEC 61966", package: "iec-61966", condition: .when(traits: ["IEC61966"])),
                 .product(name: "IEC 61966-2-1", package: "iec-61966-2-1", condition: .when(traits: ["IEC61966"])),
             ]
