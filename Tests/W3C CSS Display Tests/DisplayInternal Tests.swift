@@ -333,6 +333,3 @@ extension `DisplayInternal Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

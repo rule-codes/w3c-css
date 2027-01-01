@@ -141,6 +141,3 @@ extension `DisplayBox Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

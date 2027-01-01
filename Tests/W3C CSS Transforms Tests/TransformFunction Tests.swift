@@ -557,6 +557,3 @@ extension `TransformFunction Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

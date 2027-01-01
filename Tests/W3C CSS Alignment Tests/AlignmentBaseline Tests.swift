@@ -224,6 +224,3 @@ extension `AlignmentBaseline Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

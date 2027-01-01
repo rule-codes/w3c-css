@@ -276,6 +276,3 @@ extension `W3C.Compositing.BlendMode Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

@@ -108,6 +108,3 @@ extension `AnimationComposition Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

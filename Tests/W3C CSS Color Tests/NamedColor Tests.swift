@@ -152,6 +152,3 @@ extension `NamedColor Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

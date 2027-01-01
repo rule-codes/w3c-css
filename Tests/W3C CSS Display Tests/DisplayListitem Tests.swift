@@ -331,6 +331,3 @@ extension `DisplayListitem Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

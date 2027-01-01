@@ -190,6 +190,3 @@ extension `Hue Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

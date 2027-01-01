@@ -216,6 +216,3 @@ extension `AbsoluteSize Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

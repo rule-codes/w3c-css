@@ -139,6 +139,3 @@ extension `Frequency Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

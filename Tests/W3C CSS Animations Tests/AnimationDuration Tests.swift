@@ -161,6 +161,3 @@ extension `AnimationDuration Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

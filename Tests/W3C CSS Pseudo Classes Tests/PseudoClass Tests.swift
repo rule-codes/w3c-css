@@ -546,6 +546,3 @@ extension `PseudoClass Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

@@ -132,6 +132,3 @@ extension `AnimationDelay Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

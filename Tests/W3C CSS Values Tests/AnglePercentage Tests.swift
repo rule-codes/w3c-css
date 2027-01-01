@@ -184,6 +184,3 @@ extension `AnglePercentage Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

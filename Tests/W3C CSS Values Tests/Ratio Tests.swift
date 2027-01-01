@@ -261,9 +261,6 @@ extension `Ratio Tests` {
     }
 }
 
-extension `Performance Tests` {
-}
-
 extension Double {
     func rounded(toPlaces places: Int) -> Double {
 

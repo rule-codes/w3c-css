@@ -234,6 +234,3 @@ extension `HexColor Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

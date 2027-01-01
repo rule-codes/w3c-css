@@ -187,6 +187,3 @@ extension `AlignContent Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

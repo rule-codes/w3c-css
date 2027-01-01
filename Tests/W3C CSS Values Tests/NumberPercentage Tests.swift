@@ -194,6 +194,3 @@ extension `NumberPercentage Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

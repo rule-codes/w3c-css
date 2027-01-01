@@ -88,9 +88,6 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
         .package(url: "https://github.com/rule-codes/linear", branch: "main"),
         .package(url: "https://github.com/rule-codes/text", branch: "main"),
-        .package(url: "https://github.com/rule-codes/benchmark", branch: "main"),
-        .package(url: "https://github.com/rule-codes/apple-darwin", branch: "main"),
-        .package(url: "https://github.com/rule-codes/linux-kernel", branch: "main"),
         .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
     ],
     targets: [
@@ -657,15 +654,6 @@ let package = Package(
                 .target(name: "W3C CSS"),
                 .target(name: "W3C CSS Values"),
                 .target(name: "W3C CSS Easing"),
-                .product(name: "Benchmark", package: "benchmark"),
-                .product(name: "Apple Darwin", package: "apple-darwin", condition: .when(platforms: [.macOS])),
-                .product(name: "Apple Darwin Memory", package: "apple-darwin", condition: .when(platforms: [.macOS])),
-                .product(name: "Linux Kernel", package: "linux-kernel", condition: .when(platforms: [.linux])),
-                .product(
-                    name: "Linux Kernel Memory Standard",
-                    package: "linux-kernel",
-                    condition: .when(platforms: [.linux])
-                ),
             ]
         ),
         .testTarget(

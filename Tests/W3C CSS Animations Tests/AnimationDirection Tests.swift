@@ -115,6 +115,3 @@ extension `AnimationDirection Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

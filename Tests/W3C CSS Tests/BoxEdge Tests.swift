@@ -237,6 +237,3 @@ extension `BoxEdge Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

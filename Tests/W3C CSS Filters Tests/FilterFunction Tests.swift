@@ -432,6 +432,3 @@ extension `FilterFunction Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

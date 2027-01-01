@@ -162,6 +162,3 @@ extension `AnimationPlayState Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

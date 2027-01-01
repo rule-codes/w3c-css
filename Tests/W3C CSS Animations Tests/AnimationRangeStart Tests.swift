@@ -273,6 +273,3 @@ extension `AnimationRangeStart Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

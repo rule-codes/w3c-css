@@ -227,6 +227,3 @@ extension `SystemColor Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

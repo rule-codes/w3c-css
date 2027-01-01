@@ -469,6 +469,3 @@ extension `PositionArea Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

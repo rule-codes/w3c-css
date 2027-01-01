@@ -231,6 +231,3 @@ extension `AlignItems Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

@@ -301,6 +301,3 @@ extension `TextEdge Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

@@ -129,6 +129,3 @@ extension `Global Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

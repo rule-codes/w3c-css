@@ -245,6 +245,3 @@ extension `TimePercentage Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

@@ -276,6 +276,3 @@ extension `DisplayLegacy Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

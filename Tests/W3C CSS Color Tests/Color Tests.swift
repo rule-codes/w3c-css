@@ -284,9 +284,6 @@ extension `Color Tests` {
     }
 }
 
-extension `Performance Tests` {
-}
-
 extension `Color Tests` {
     @Suite
     struct `Color - light-dark` {

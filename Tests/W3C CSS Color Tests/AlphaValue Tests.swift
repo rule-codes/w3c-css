@@ -205,6 +205,3 @@ extension `AlphaValue Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

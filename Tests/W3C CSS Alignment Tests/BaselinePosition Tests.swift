@@ -120,6 +120,3 @@ extension `BaselinePosition Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

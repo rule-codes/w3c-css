@@ -365,6 +365,3 @@ extension `Media Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

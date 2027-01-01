@@ -220,6 +220,3 @@ extension `ContentPosition Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

@@ -249,6 +249,3 @@ extension `LineStyle Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

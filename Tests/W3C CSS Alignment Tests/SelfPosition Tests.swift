@@ -262,6 +262,3 @@ extension `SelfPosition Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

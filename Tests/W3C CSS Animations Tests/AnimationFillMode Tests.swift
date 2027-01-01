@@ -144,6 +144,3 @@ extension `AnimationFillMode Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

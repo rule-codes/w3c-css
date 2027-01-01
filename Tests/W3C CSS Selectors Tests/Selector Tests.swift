@@ -347,6 +347,3 @@ extension `Selector Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

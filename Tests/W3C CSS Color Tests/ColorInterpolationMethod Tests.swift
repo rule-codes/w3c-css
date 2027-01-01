@@ -206,6 +206,3 @@ extension `ColorInterpolationMethod Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

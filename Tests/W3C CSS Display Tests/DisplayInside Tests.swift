@@ -227,6 +227,3 @@ extension `DisplayInside Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

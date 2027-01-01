@@ -418,6 +418,3 @@ extension `PseudoElement Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

@@ -196,6 +196,3 @@ extension `Position Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

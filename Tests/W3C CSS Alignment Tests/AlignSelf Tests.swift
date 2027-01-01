@@ -236,6 +236,3 @@ extension `AlignSelf Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

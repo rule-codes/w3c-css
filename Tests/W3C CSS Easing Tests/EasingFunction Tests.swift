@@ -354,6 +354,3 @@ extension `EasingFunction Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

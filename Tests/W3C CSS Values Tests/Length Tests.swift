@@ -265,6 +265,3 @@ extension `Length Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

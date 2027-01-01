@@ -145,6 +145,3 @@ extension `AnimationName Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

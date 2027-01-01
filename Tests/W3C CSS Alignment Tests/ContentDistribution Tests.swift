@@ -171,6 +171,3 @@ extension `ContentDistribution Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

@@ -363,6 +363,3 @@ extension `Image Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

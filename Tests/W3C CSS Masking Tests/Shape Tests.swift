@@ -111,6 +111,3 @@ extension `Shape Tests` {
 
     }
 }
-
-extension `Performance Tests` {
-}

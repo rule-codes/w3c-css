@@ -214,6 +214,3 @@ extension `AnimationRange Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

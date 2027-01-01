@@ -195,6 +195,3 @@ extension `AnimationIterationCount Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

@@ -195,6 +195,3 @@ extension `FrequencyPercentage Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

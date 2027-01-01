@@ -226,6 +226,3 @@ extension `DisplayOutside Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

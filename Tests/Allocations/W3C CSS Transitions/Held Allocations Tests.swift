@@ -65,5 +65,22 @@
         func `W3C.CSS.ViewTransition allocates what its result holds`() {
             Self.record("W3C.CSS.ViewTransition.navigation(_:)", expected: 1) { Benchmark.consume(Sample.viewTransition.navigation(Sample.navigationType)) }
         }
+
+        @Test
+        func `a description makes its buffer and its string`() {
+            let behavior = W3C.CSS.TransitionBehavior.allowDiscrete
+            let property = W3C.CSS.TransitionProperty("opacity")
+            let duration = W3C.CSS.TransitionDuration(.ms(150), .s(0.3))
+            let timing = W3C.CSS.TransitionTimingFunction(.ease, .cubicBezier(0.4, 0, 0.2, 1))
+            Self.record("W3C.CSS.TransitionBehavior.description", expected: 2) { Benchmark.consume(behavior.description) }
+            Self.record("W3C.CSS.TransitionProperty.description", expected: 2) { Benchmark.consume(property.description) }
+            Self.record("W3C.CSS.TransitionDuration.description", expected: 2) { Benchmark.consume(duration.description) }
+            Self.record("W3C.CSS.TransitionTimingFunction.description", expected: 2) { Benchmark.consume(timing.description) }
+        }
+
+        @Test
+        func `a keyword every property accepts is a literal`() {
+            Self.record("W3C.CSS.Global.description", expected: 0) { Benchmark.consume(W3C.CSS.Global.inherit.description) }
+        }
     }
 #endif

@@ -338,6 +338,3 @@ extension `BasicShape Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

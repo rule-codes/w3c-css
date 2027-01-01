@@ -454,6 +454,3 @@ extension `Combinator Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

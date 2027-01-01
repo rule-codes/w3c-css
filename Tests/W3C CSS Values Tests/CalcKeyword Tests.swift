@@ -156,6 +156,3 @@ extension `CalcKeyword Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

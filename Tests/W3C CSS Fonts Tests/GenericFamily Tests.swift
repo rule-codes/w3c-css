@@ -236,6 +236,3 @@ extension `GenericFamily Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

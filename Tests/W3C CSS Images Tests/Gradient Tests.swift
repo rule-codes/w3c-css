@@ -539,6 +539,3 @@ extension `Gradient Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

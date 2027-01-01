@@ -223,6 +223,3 @@ extension `Angle Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

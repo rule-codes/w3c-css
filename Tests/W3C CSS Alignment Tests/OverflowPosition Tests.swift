@@ -204,6 +204,3 @@ extension `OverflowPosition Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}

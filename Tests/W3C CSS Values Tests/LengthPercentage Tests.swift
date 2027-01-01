@@ -199,6 +199,3 @@ extension `LengthPercentage Tests` {
         }
     }
 }
-
-extension `Performance Tests` {
-}
