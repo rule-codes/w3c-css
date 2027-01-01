@@ -10,7 +10,7 @@
     }
 
     extension Allocations {
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `W3C.CSS.Container is counted by hand`() {
             Self.record("W3C.CSS.Container.&&(_:_:)", expected: 1) { Benchmark.consume(Sample.container && Sample.container) }
             Self.record("W3C.CSS.Container.and(_:)", expected: 1) { Benchmark.consume(Sample.container.and(Sample.condition)) }

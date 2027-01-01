@@ -91,6 +91,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/benchmark", branch: "main"),
         .package(url: "https://github.com/rule-codes/apple-darwin", branch: "main"),
         .package(url: "https://github.com/rule-codes/linux-kernel", branch: "main"),
+        .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
     ],
     targets: [
 
@@ -386,6 +387,7 @@ let package = Package(
                 .target(name: "W3C CSS Variables"), .target(name: "W3C CSS"), .product(name: "W3C", package: "w3c-publications"),
                 .target(name: "W3C CSS Backgrounds"),
                 .target(name: "W3C CSS Values"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ]
         ),
         .testTarget(
@@ -443,6 +445,7 @@ let package = Package(
                 .target(name: "W3C CSS Values"), .target(name: "W3C CSS Syntax"),
                 .target(name: "W3C CSS Lists"), .target(name: "W3C CSS Containment"),
                 .target(name: "W3C CSS"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ]
         ),
         .testTarget(
@@ -577,6 +580,7 @@ let package = Package(
                 .product(name: "W3C", package: "w3c-publications"),
                 .target(name: "W3C CSS Pseudo Classes"),
                 .target(name: "W3C CSS"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ]
         ),
         .testTarget(
@@ -585,6 +589,7 @@ let package = Package(
                 .target(name: "W3C CSS Selectors"), .product(name: "W3C", package: "w3c-publications"),
                 .target(name: "W3C CSS Pseudo Elements"),
                 .target(name: "W3C CSS"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ]
         ),
         .testTarget(
@@ -601,6 +606,7 @@ let package = Package(
                 .product(name: "W3C", package: "w3c-publications"), .product(name: "Cardinal", package: "cardinal"),
                 .target(name: "W3C CSS Selectors"),
                 .target(name: "W3C CSS"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ]
         ),
         .testTarget(

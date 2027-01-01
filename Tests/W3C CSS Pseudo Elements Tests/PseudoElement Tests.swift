@@ -1,3 +1,4 @@
+import Standard_Library_Extensions_Test_Support
 import Testing
 import W3C
 import W3C_CSS
@@ -298,7 +299,7 @@ extension `PseudoElement Tests` {
 extension `PseudoElement Tests` {
     @Suite
     struct `PseudoElement - Sendable Conformance` {
-        @Test(.timeLimit(.minutes(1))) func `pseudo elements are sendable`() async {
+        @Test(.hang) func `pseudo elements are sendable`() async {
             let before = W3C.CSS.Before()
 
             await Task {

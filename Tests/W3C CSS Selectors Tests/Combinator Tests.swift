@@ -1,3 +1,4 @@
+import Standard_Library_Extensions_Test_Support
 import Testing
 import W3C
 import W3C_CSS
@@ -394,7 +395,7 @@ extension `Combinator Tests` {
 extension `Combinator Tests` {
     @Suite
     struct `Combinator - Sendable Conformance` {
-        @Test(.timeLimit(.minutes(1))) func `combinators are sendable`() async {
+        @Test(.hang) func `combinators are sendable`() async {
             let combinator = W3C.CSS.ChildCombinator()
 
             await Task {
