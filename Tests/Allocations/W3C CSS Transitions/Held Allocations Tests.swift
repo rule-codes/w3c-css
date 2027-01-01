@@ -72,10 +72,15 @@
             let property = W3C.CSS.TransitionProperty("opacity")
             let duration = W3C.CSS.TransitionDuration(.ms(150), .s(0.3))
             let timing = W3C.CSS.TransitionTimingFunction(.ease, .cubicBezier(0.4, 0, 0.2, 1))
+            let both = W3C.CSS.Transition.list(
+                .custom("opacity", duration: .ms(150)),
+                .custom("transform", duration: .s(0.3), timingFunction: .easeOut, delay: .ms(50))
+            )
+            Self.record("W3C.CSS.Transition.description", expected: 4) { Benchmark.consume(both.description) }
             Self.record("W3C.CSS.TransitionBehavior.description", expected: 2) { Benchmark.consume(behavior.description) }
             Self.record("W3C.CSS.TransitionProperty.description", expected: 2) { Benchmark.consume(property.description) }
             Self.record("W3C.CSS.TransitionDuration.description", expected: 2) { Benchmark.consume(duration.description) }
-            Self.record("W3C.CSS.TransitionTimingFunction.description", expected: 2) { Benchmark.consume(timing.description) }
+            Self.record("W3C.CSS.TransitionTimingFunction.description", expected: 4) { Benchmark.consume(timing.description) }
         }
 
         @Test
