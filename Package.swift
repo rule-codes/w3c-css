@@ -61,6 +61,8 @@ let package = Package(
         .library(name: "W3C CSS Paged", targets: ["W3C CSS Paged"]),
 
         .library(name: "W3C CSS Visual", targets: ["W3C CSS Visual"]),
+
+        .library(name: "W3C CSS Test Support", targets: ["W3C CSS Test Support"]),
     ],
     traits: [
         .trait(name: "IEC61966", description: "The sRGB values of the named colors, from IEC 61966-2-1")
@@ -360,6 +362,36 @@ let package = Package(
             ]
         ),
 
+        .target(
+            name: "W3C CSS Test Support",
+            dependencies: [
+                .target(name: "W3C CSS"),
+                .target(name: "W3C CSS Color"),
+                .target(name: "W3C CSS Pseudo Classes"),
+                .target(name: "W3C CSS Pseudo Elements"),
+                .target(name: "W3C CSS Syntax"),
+                .target(name: "W3C CSS Values"),
+            ],
+            path: "Tests/Support"
+        ),
+        .testTarget(
+            name: "W3C CSS Test Support Tests",
+            dependencies: [
+                .target(name: "W3C CSS Test Support"),
+                .target(name: "W3C CSS"),
+                .target(name: "W3C CSS Color"),
+                .target(name: "W3C CSS Pseudo Classes"),
+                .target(name: "W3C CSS Pseudo Elements"),
+                .target(name: "W3C CSS Syntax"),
+                .target(name: "W3C CSS Values"),
+                .target(name: "W3C CSS Alignment"),
+                .target(name: "W3C CSS Box Model"),
+                .target(name: "W3C CSS Multicolumn"),
+                .target(name: "W3C CSS Positioning"),
+                .target(name: "W3C CSS Transforms"),
+                .product(name: "W3C", package: "w3c-publications"),
+            ]
+        ),
         .testTarget(
             name: "W3C CSS Alignment Tests",
             dependencies: [
